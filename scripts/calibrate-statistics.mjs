@@ -6,7 +6,12 @@ import { jointBootstrap, wrapDegrees } from '../src/dsp/statistics/index.ts';
 import { seededRandom } from '../src/dsp/statistics/random.ts';
 
 const mode = process.argv[2] ?? 'development';
-if (!['development', 'holdout', 'uncertainty'].includes(mode)) throw new Error('Unknown calibration mode');
+const seeds = {
+  development: 0x41fd2217, holdout: 0xdc718a34, uncertainty: 0x2aa78091,
+  'hardening-development': 0x532ef4b1, 'hardening-holdout': 0x954a27ce,
+  'hardening-uncertainty': 0xd293871c, 'independent-diagnostic': 0xa63f1179,
+};
+if (!Object.hasOwn(seeds, mode)) throw new Error('Unknown calibration mode');
 const output = process.argv[3] ?? `evidence/statistics-${mode}.json`;
 const start = performance.now();
 const tau = 2 * Math.PI;
@@ -18,7 +23,9 @@ const productionSources = [
 const hashes = Object.fromEntries(await Promise.all(productionSources.map(async (path) =>
   [path.slice(3), createHash('sha256').update(await import('node:fs/promises').then((fs) => fs.readFile(new URL(path, import.meta.url)))).digest('hex')],
 )));
-const random = seededRandom(mode === 'development' ? 0x41fd2217 : mode === 'holdout' ? 0xdc718a34 : 0x2aa78091);
+const seed = seeds[mode];
+const random = seededRandom(seed);
+const hardening = mode.startsWith('hardening-');
 
 function wilson(k, n) {
   if (!n) return null;
@@ -42,10 +49,22 @@ function ar(n, rho, sigma) {
   });
 }
 
+function exactNoise(times, fs, rho, sigma) {
+  let value = random.gaussian() * sigma;
+  return times.map((pts, i) => {
+    if (i) {
+      const decay = rho ** ((pts - times[i - 1]) * fs / 1e6);
+      value = decay * value + sigma * Math.sqrt(1 - decay * decay) * random.gaussian();
+    }
+    return value;
+  });
+}
+
 function phaseTime(times, i) { return (times[i] - times[0]) / 1e6; }
 
-const trialLimit = mode === 'holdout' ? 200 : 20;
-const positiveLimit = mode === 'holdout' ? 40 : 12;
+const isHoldout = mode.endsWith('holdout');
+const trialLimit = isHoldout ? 200 : hardening ? 40 : 20;
+const positiveLimit = isHoldout ? 40 : hardening ? 24 : 12;
 const nullControls = [
   { id: 'no-motion', noise: () => 0 },
   { id: 'white', sigma: 0.04, rho: 0 },
@@ -71,21 +90,38 @@ const positiveControls = [10, 10.25, 12.103, 14.2, 23.5].flatMap((toneHz) => [
   { toneHz: 17.41, sigma: 0.06, rho: 0, n: 240, jitter: 0.24, missing: 0.12 },
   { toneHz: 11.33, sigma: 0.02, rho: 0, n: 120, fs: 36, toneAmplitudePx: 0.20 },
 ]);
+const additionalNulls = [
+  { id: 'irregular-ou-moderate', sigma: 0.08, rho: 0.5, jitter: 0.24, missing: 0.12, exactTime: true },
+  { id: 'irregular-ou-strong', sigma: 0.10, rho: 0.84, jitter: 0.27, missing: 0.10, exactTime: true },
+  { id: 'irregular-alternating-residual', sigma: 0.05, rho: -0.63, jitter: 0.20 },
+  { id: 'irregular-weak-tone', sigma: 0.07, rho: 0, jitter: 0.29, missing: 0.10, toneAmplitudePx: 0.004, toneHz: 21.13 },
+];
+const additionalPositives = [
+  { id: 'irregular-colored-tone', toneHz: 13.83, sigma: 0.07, rho: 0.61,
+    jitter: 0.26, missing: 0.09, exactTime: true },
+  { id: 'irregular-near-nyquist', toneHz: 26.86, sigma: 0.08, rho: 0.45,
+    jitter: 0.18, missing: 0.05, exactTime: true },
+  { id: 'unsupported-large-outage', toneHz: 17.41, sigma: 0.06, rho: 0, jitter: 0.20,
+    excluded: [80, 88], expectedAbstention: 'TIMESTAMP_GAPS' },
+];
 function runCell(control, trials, positive) {
   const n = control.n ?? 240;
   const fs = control.fs ?? baseline;
   const toneAmplitudePx = control.toneAmplitudePx ?? (positive ? 0.5 : 0);
   const sigma = control.sigma ?? 0;
   const rho = control.rho ?? 0;
+  const stationaryScale = control.exactTime ? sigma : sigma / Math.sqrt(1 - rho ** 2);
   const whiteEquivalentSnrDb = sigma > 0 && toneAmplitudePx > 0
-    ? 20 * Math.log10(toneAmplitudePx * Math.sqrt(1 - rho ** 2) / (Math.SQRT2 * sigma)) : null;
+    ? 20 * Math.log10(toneAmplitudePx / (Math.SQRT2 * stationaryScale)) : null;
   let detected = 0;
   let withinTolerance = 0;
   let abstained = 0;
   const reasons = {};
+  const frequencyErrorsHz = [];
   for (let trial = 0; trial < trials; trial++) {
     const timing = timestamps(n, fs, control.jitter);
-    const noise = ar(n, rho, sigma);
+    const noise = mode === 'independent-diagnostic' ? timing.map(() => sigma * random.gaussian())
+      : control.exactTime ? exactNoise(timing, fs, rho, sigma) : ar(n, rho, sigma);
     const p = tau * random.uniform();
     const data = Float64Array.from(timing, (_, i) => {
       const t = phaseTime(timing, i);
@@ -94,22 +130,29 @@ function runCell(control, trials, positive) {
       if (toneAmplitudePx) value += toneAmplitudePx * Math.cos(tau * control.toneHz * t + p);
       return value;
     });
-    const valid = control.missing ? Uint8Array.from(timing, (_, i) => Number(!i || random.uniform() >= control.missing)) : undefined;
+    const valid = control.excluded
+      ? Uint8Array.from(timing, (_, i) => Number(i < control.excluded[0] || i >= control.excluded[1]))
+      : control.missing ? Uint8Array.from(timing, (_, i) => Number(!i || random.uniform() >= control.missing)) : undefined;
     const estimate = analyzeSpectrum({ timestampsUs: timing, values: data, valid }, { minHz: control.minHz });
     if (estimate.status === 'DETECTED') {
       detected++;
-      if (positive && Math.abs(estimate.frequencyHz - control.toneHz) <= 1.5 / ((n - 1) / fs)) withinTolerance++;
+      if (positive) {
+        const errorHz = estimate.frequencyHz - control.toneHz;
+        frequencyErrorsHz.push(errorHz);
+        if (Math.abs(errorHz) <= 1.5 / ((n - 1) / fs)) withinTolerance++;
+      }
     }
     if (estimate.status === 'ABSTAINED') abstained++;
     if (estimate.reason) reasons[estimate.reason] = (reasons[estimate.reason] ?? 0) + 1;
   }
-  const successful = positive ? withinTolerance : detected;
+  const successful = control.expectedAbstention ? (reasons[control.expectedAbstention] ?? 0) : positive ? withinTolerance : detected;
   const rate = successful / trials;
   return {
     ...control, noise: undefined, n, fs, toneAmplitudePx, sigma, rho, whiteEquivalentSnrDb, trials,
     detected, withinTolerance: positive ? withinTolerance : undefined, abstained, reasons, rate,
-    wilson95: wilson(successful, trials), target: positive ? '>=0.90' : '<=0.05',
-    targetMet: positive ? rate >= 0.90 : rate <= 0.05,
+    frequencyErrorsHz: (hardening || mode === 'independent-diagnostic') && positive ? frequencyErrorsHz : undefined,
+    wilson95: wilson(successful, trials), target: control.expectedAbstention ? 'all trials abstain' : positive ? '>=0.90' : '<=0.05',
+    targetMet: control.expectedAbstention ? successful === trials : positive ? rate >= 0.90 : rate <= 0.05,
   };
 }
 function runUncertainty() {
@@ -117,6 +160,12 @@ function runUncertainty() {
   const cells = [6, 9, 12, 18, 24].map((snrDb) => ({ snrDb, phaseDeg: 57, trials: 120 })).concat([
     { snrDb: 15, phaseDeg: 179.2, trials: 160 }, { snrDb: -23, phaseDeg: 45, trials: 120 },
   ]);
+  if (hardening) cells.push(
+    { id: 'independent-reproduction-irregular-pair', snrDb: 15.41, phaseDeg: 72, trials: 160,
+      toneHz: 17.41, amplitude: 0.5, jitter: 0.24, missing: 0.12 },
+    { id: 'irregular-colored-pair', snrDb: 12, phaseDeg: -174.4, trials: 160,
+      toneHz: 13.83, amplitude: 0.5, jitter: 0.26, missing: 0.09, exactRho: 0.61 }
+  );
   for (const cell of cells) {
     const { snrDb, phaseDeg, trials } = cell;
     let phaseCovered = 0;
@@ -124,19 +173,29 @@ function runUncertainty() {
     let phaseAvailable = 0;
     let frequencyAvailable = 0;
     let totalHalfWidth = 0;
-    const frequencyHz = 14.37;
+    let toneDetected = 0;
+    const abstentionReasons = {};
+    const frequencyHz = cell.toneHz ?? 14.37;
     for (let trial = 0; trial < trials; trial++) {
-      const t = timestamps(240, 60);
-      const amp = snrDb < 0 ? 0.003 : 0.22;
+      const t = timestamps(240, 60, cell.jitter);
+      const amp = cell.amplitude ?? (snrDb < 0 ? 0.003 : 0.22);
       const sigma = amp / (Math.SQRT2 * 10 ** (snrDb / 20));
-      const a = Float64Array.from(t, (_, i) => amp * Math.cos(tau * frequencyHz * phaseTime(t, i)) + sigma * random.gaussian());
+      const noiseA = cell.exactRho ? exactNoise(t, 60, cell.exactRho, sigma) : null;
+      const noiseB = cell.exactRho ? exactNoise(t, 60, cell.exactRho, sigma) : null;
+      const a = Float64Array.from(t, (_, i) => amp * Math.cos(tau * frequencyHz * phaseTime(t, i)) + (noiseA?.[i] ?? sigma * random.gaussian()));
       const b = Float64Array.from(t, (_, i) =>
-        amp * Math.cos(tau * frequencyHz * phaseTime(t, i) + phaseDeg / 180 * Math.PI) + sigma * random.gaussian());
-      const traceA = { timestampsUs: t, values: a };
-      const traceB = { timestampsUs: t, values: b };
+        amp * Math.cos(tau * frequencyHz * phaseTime(t, i) + phaseDeg / 180 * Math.PI) + (noiseB?.[i] ?? sigma * random.gaussian()));
+      const valid = cell.missing ? Uint8Array.from(t, (_, i) => Number(!i || random.uniform() >= cell.missing)) : undefined;
+      const traceA = { timestampsUs: t, values: a, valid };
+      const traceB = { timestampsUs: t, values: b, valid };
       const discovery = analyzeSpectrum(traceA);
-      if (discovery.frequencyHz === null) continue;
+      if (discovery.frequencyHz === null) {
+        abstentionReasons[discovery.reason] = (abstentionReasons[discovery.reason] ?? 0) + 1;
+        continue;
+      }
+      toneDetected++;
       const fit = jointBootstrap(traceA, traceB, discovery.frequencyHz, { seed: Math.floor(random.uniform() * 2 ** 32) });
+      if (fit.status !== 'AVAILABLE') abstentionReasons[fit.status] = (abstentionReasons[fit.status] ?? 0) + 1;
       if (fit.frequencyCi95Hz !== null) {
         frequencyAvailable++;
         if (frequencyHz >= fit.frequencyCi95Hz[0] && frequencyHz <= fit.frequencyCi95Hz[1]) frequencyCovered++;
@@ -149,6 +208,10 @@ function runUncertainty() {
     result.push({
       ...cell, frequencyHz, frequencyCovered, phaseCovered, frequencyAvailable, phaseAvailable,
       frequencyAbstained: trials - frequencyAvailable, phaseAbstained: trials - phaseAvailable,
+      toneDetected: hardening ? toneDetected : undefined,
+      abstentionReasons: hardening ? abstentionReasons : undefined,
+      unconditionalFrequencyCoverage: hardening ? frequencyCovered / trials : undefined,
+      unconditionalPhaseCoverage: hardening ? phaseCovered / trials : undefined,
       frequencyCoverage: frequencyAvailable ? frequencyCovered / frequencyAvailable : null,
       phaseCoverage: phaseAvailable ? phaseCovered / phaseAvailable : null,
       frequencyCoverageWilson95: wilson(frequencyCovered, frequencyAvailable),
@@ -158,19 +221,21 @@ function runUncertainty() {
   }
   return result;
 }
-const data = mode === 'uncertainty'
+const data = mode.endsWith('uncertainty')
   ? { pairedResidualJointCoverage: runUncertainty() }
-  : {
-    nullControls: nullControls.map((control) => runCell(control, trialLimit, false)),
-    positiveControls: positiveControls.map((control) => runCell(control, positiveLimit, true)),
-  };
+  : mode === 'independent-diagnostic'
+    ? { nullControls: [], positiveControls: [runCell(positiveControls.find(({ toneHz }) => toneHz === 17.41), 40, true)] }
+    : {
+      nullControls: [...nullControls, ...(hardening ? additionalNulls : [])].map((control) => runCell(control, trialLimit, false)),
+      positiveControls: [...positiveControls, ...(hardening ? additionalPositives : [])].map((control) => runCell(control, positiveLimit, true)),
+    };
 writeFileSync(output, JSON.stringify({
   mode, method: 'Production exact-time regression with AR(1) sensitivity and paired joint circular block residual bootstrap',
-  calibrationSeed: mode === 'development' ? '0x41fd2217' : mode === 'holdout' ? '0xdc718a34' : '0x2aa78091',
+  calibrationSeed: '0x' + seed.toString(16),
   nominalThreshold: 0.05, timingUnits: 'integer-presentation-microseconds', hashes, runtime: process.version,
   ...data, wallMs: Math.round(performance.now() - start),
 }, null, 2) + '\n');
-if (mode !== 'uncertainty') console.log(JSON.stringify({
+if (!mode.endsWith('uncertainty')) console.log(JSON.stringify({
   failedNulls: data.nullControls.filter((cell) => !cell.targetMet).map((cell) => [cell.id, cell.rate]),
   failedPositives: data.positiveControls.filter((cell) => !cell.targetMet).map((cell) => [cell.toneHz, cell.rate]),
 }));

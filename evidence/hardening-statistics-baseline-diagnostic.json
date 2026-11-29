@@ -1,0 +1,76 @@
+{
+  "mode": "independent-diagnostic",
+  "method": "Production exact-time regression with AR(1) sensitivity and paired joint circular block residual bootstrap",
+  "calibrationSeed": "0xa63f1179",
+  "nominalThreshold": 0.05,
+  "timingUnits": "integer-presentation-microseconds",
+  "hashes": {
+    "src/dsp/spectral/index.ts": "f5930228f9079163005557d0b4a38323667ad7145bdc07b30e7d37d39a3c8409",
+    "src/dsp/spectral/tone.ts": "dfd39df60b72ca1dbb78d71110e8a6ccf2ccfd4e37f17936a2ac9e7e3e76c320",
+    "src/dsp/spectral/fft.ts": "80f203636fc271fd145e77a6f8055dbb30512105a408b15f88d0539683b3b5cc",
+    "src/dsp/acoustic/index.ts": "9c0dbad7dbfcc1c73e91aac16ffd64b81c22ed8072c1f02cc4cec97a6cc17692",
+    "src/dsp/statistics/index.ts": "01eba0d7384aa243836a12fe0ce73d9fd4a9e623710a50c2b5d1f9224477a53a",
+    "src/dsp/statistics/random.ts": "730a0301c0f439ddf3e98b208e9f5785f23b333ed82c023967486c14426791b8"
+  },
+  "runtime": "v22.23.4",
+  "nullControls": [],
+  "positiveControls": [
+    {
+      "toneHz": 17.41,
+      "sigma": 0.06,
+      "rho": 0,
+      "n": 240,
+      "jitter": 0.24,
+      "missing": 0.12,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 15.406075122407689,
+      "trials": 40,
+      "detected": 28,
+      "withinTolerance": 28,
+      "abstained": 12,
+      "reasons": {
+        "NULL_MODEL_UNSUPPORTED": 10,
+        "TIMESTAMP_GAPS": 2
+      },
+      "rate": 0.7,
+      "frequencyErrorsHz": [
+        -0.0003932855571022742,
+        0.0016562791240914976,
+        -0.0021451887239400946,
+        -0.00046625670644218076,
+        0.0033241428306034493,
+        -0.00007359508251525426,
+        -0.000022255955684613582,
+        -0.0016869066967686308,
+        -0.0009275425933807924,
+        0.0025348323701663844,
+        0.00008448220116363814,
+        0.00011104268253347982,
+        0.001643127548778267,
+        0.0007688545380730716,
+        0.0004186803191821298,
+        0.00002540793453320589,
+        -0.0005301195950728754,
+        -0.0021243658102214624,
+        0.0003681528492762709,
+        -0.001032717845269815,
+        -0.000599320343091847,
+        -0.00016633515599551174,
+        -0.0001873488217540853,
+        -0.0017018345437236349,
+        -0.0008320753023838279,
+        0.0003899673350886701,
+        0.001998717627991198,
+        0.000369017938950833
+      ],
+      "wilson95": [
+        0.5456998118185507,
+        0.8192515477025347
+      ],
+      "target": ">=0.90",
+      "targetMet": false
+    }
+  ],
+  "wallMs": 1692
+}

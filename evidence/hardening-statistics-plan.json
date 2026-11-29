@@ -1,0 +1,17 @@
+{
+  "baselineRevision": "422b578697076ce3d916030a30172ed63877bab5",
+  "declaredBeforeAlgorithmChanges": true,
+  "developmentSeed": "0x532ef4b1",
+  "frozenHoldoutSeed": "0x954a27ce",
+  "uncertaintySeed": "0xd293871c",
+  "independentReproductionSeed": "0xa63f1179",
+  "freezeRule": "Use only baseline and development results to choose the estimator. Run the fresh holdout once for the final source hashes and retain every cell.",
+  "matrix": "All original controls followed by exact-time OU nulls (moderate and strong), alternating irregular residual, weak irregular tone, irregular colored tone, near-Nyquist irregular tone and explicit unsupported outage.",
+  "primaryPositiveTrialsPerCell": 40,
+  "primaryNullTrialsPerCell": 200,
+  "applicableStrongPositiveMinimumCorrect": 0.90,
+  "applicableNullMaximumDetection": 0.05,
+  "frequencyAccuracyTolerance": "1.5 times inverse scheduled duration",
+  "confidenceReporting": "Wilson 95 percent intervals for finite-trial cell outcomes. Nominal interval coverage reported conditionally on availability and unconditionally.",
+  "uncertaintyExtensions": "Two independently simulated irregular pairs, each 160 trials. One matches the independent 17.41 Hz jitter recipe and one adds physical-time OU noise and a near-wrap phase."
+}

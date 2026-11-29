@@ -1,0 +1,265 @@
+{
+  "mode": "development",
+  "seed": "0x6180a77",
+  "runtime": "v22.23.4",
+  "hashes": {
+    "src/dsp/spectral/index.ts": "15fa5f32397430ddd2a12b58dbd84029a79a2f66b043c0b4c5d7d51c26a83216",
+    "scripts/calibrate-secondary-prototype.ts": "8db5035aa407eb65bab034ffff300fbb1608d5a5716b97a088d8b194c48160b0",
+    "src/dsp/spectral/tone.ts": "dfd39df60b72ca1dbb78d71110e8a6ccf2ccfd4e37f17936a2ac9e7e3e76c320",
+    "scripts/calibrate-secondary-experiment.mjs": "580d88907d27127c60517f5fc43147b362355bde50ecc71706ffe7e30c96951e"
+  },
+  "controlsResults": [
+    {
+      "id": "stationary-pure-tone",
+      "trials": 24,
+      "primaryRecognized": 24,
+      "recognized": 0,
+      "accurate": 0,
+      "rate": 0,
+      "wilson95": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "targetMet": true,
+      "reasons": {
+        "UNRESOLVED_RESIDUAL": 24
+      },
+      "frequencyErrorsHz": []
+    },
+    {
+      "id": "colored-null",
+      "rho": 0.8,
+      "trials": 24,
+      "primaryRecognized": 24,
+      "recognized": 0,
+      "accurate": 0,
+      "rate": 0,
+      "wilson95": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "targetMet": true,
+      "reasons": {
+        "CONDITIONAL_NULL_NOT_REJECTED": 3,
+        "UNRESOLVED_RESIDUAL": 21
+      },
+      "frequencyErrorsHz": []
+    },
+    {
+      "id": "irregular-colored-null",
+      "rho": 0.76,
+      "jitter": 0.23,
+      "missing": 0.04,
+      "trials": 24,
+      "primaryRecognized": 24,
+      "recognized": 0,
+      "accurate": 0,
+      "rate": 0,
+      "wilson95": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "targetMet": true,
+      "reasons": {
+        "UNSUPPORTED_PRIMARY_OR_TIMING": 5,
+        "UNRESOLVED_RESIDUAL": 15,
+        "CARRIER_AMBIGUITY": 1,
+        "CONDITIONAL_NULL_NOT_REJECTED": 3
+      },
+      "frequencyErrorsHz": []
+    },
+    {
+      "id": "linear-drift",
+      "trend": 0.18,
+      "trials": 24,
+      "primaryRecognized": 24,
+      "recognized": 0,
+      "accurate": 0,
+      "rate": 0,
+      "wilson95": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "targetMet": true,
+      "reasons": {
+        "UNRESOLVED_RESIDUAL": 24
+      },
+      "frequencyErrorsHz": []
+    },
+    {
+      "id": "quantization-modulation",
+      "quantize": true,
+      "trials": 24,
+      "primaryRecognized": 24,
+      "recognized": 0,
+      "accurate": 0,
+      "rate": 0,
+      "wilson95": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "targetMet": true,
+      "reasons": {
+        "UNRESOLVED_RESIDUAL": 24
+      },
+      "frequencyErrorsHz": []
+    },
+    {
+      "id": "amplitude-modulation",
+      "envelopeHz": 0.91,
+      "trials": 24,
+      "primaryRecognized": 24,
+      "recognized": 0,
+      "accurate": 0,
+      "rate": 0,
+      "wilson95": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "targetMet": true,
+      "reasons": {
+        "CARRIER_AMBIGUITY": 24
+      },
+      "frequencyErrorsHz": []
+    },
+    {
+      "id": "far-symmetric-sidebands",
+      "envelopeHz": 4.17,
+      "trials": 24,
+      "primaryRecognized": 0,
+      "recognized": 0,
+      "accurate": 0,
+      "rate": 0,
+      "wilson95": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "targetMet": true,
+      "reasons": {
+        "NULL_MODEL_UNSUPPORTED": 24
+      },
+      "frequencyErrorsHz": []
+    },
+    {
+      "id": "harmonic",
+      "amplitude": 0.15,
+      "secondaryHz": 24.18,
+      "trials": 24,
+      "primaryRecognized": 0,
+      "recognized": 0,
+      "accurate": 0,
+      "rate": 0,
+      "wilson95": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "targetMet": true,
+      "reasons": {
+        "NULL_MODEL_UNSUPPORTED": 24
+      },
+      "frequencyErrorsHz": []
+    },
+    {
+      "id": "close-unresolved-two-tone",
+      "amplitude": 0.14,
+      "secondaryHz": 12.3,
+      "trials": 24,
+      "primaryRecognized": 5,
+      "recognized": 0,
+      "accurate": 0,
+      "rate": 0,
+      "wilson95": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "targetMet": true,
+      "reasons": {
+        "NULL_MODEL_UNSUPPORTED": 19,
+        "CARRIER_AMBIGUITY": 5
+      },
+      "frequencyErrorsHz": []
+    },
+    {
+      "id": "below-effect-secondary",
+      "amplitude": 0.014,
+      "secondaryHz": 18.38,
+      "trials": 24,
+      "primaryRecognized": 24,
+      "recognized": 0,
+      "accurate": 0,
+      "rate": 0,
+      "wilson95": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "targetMet": true,
+      "reasons": {
+        "UNRESOLVED_RESIDUAL": 24
+      },
+      "frequencyErrorsHz": []
+    },
+    {
+      "id": "strong-two-tone",
+      "amplitude": 0.22,
+      "secondaryHz": 18.38,
+      "positive": true,
+      "trials": 24,
+      "primaryRecognized": 0,
+      "recognized": 0,
+      "accurate": 0,
+      "rate": 0,
+      "wilson95": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "targetMet": false,
+      "reasons": {
+        "NULL_MODEL_UNSUPPORTED": 24
+      },
+      "frequencyErrorsHz": []
+    },
+    {
+      "id": "moderate-two-tone",
+      "amplitude": 0.1,
+      "secondaryHz": 18.38,
+      "positive": true,
+      "trials": 24,
+      "primaryRecognized": 0,
+      "recognized": 0,
+      "accurate": 0,
+      "rate": 0,
+      "wilson95": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "targetMet": false,
+      "reasons": {
+        "NULL_MODEL_UNSUPPORTED": 24
+      },
+      "frequencyErrorsHz": []
+    },
+    {
+      "id": "irregular-colored-two-tone",
+      "amplitude": 0.12,
+      "secondaryHz": 18.38,
+      "rho": 0.52,
+      "jitter": 0.2,
+      "missing": 0.04,
+      "positive": true,
+      "trials": 24,
+      "primaryRecognized": 0,
+      "recognized": 0,
+      "accurate": 0,
+      "rate": 0,
+      "wilson95": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "targetMet": false,
+      "reasons": {
+        "NULL_MODEL_UNSUPPORTED": 24
+      },
+      "frequencyErrorsHz": []
+    }
+  ]
+}

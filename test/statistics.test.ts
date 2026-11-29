@@ -76,6 +76,62 @@ describe('exact-time tone discovery, signed phase, and bootstrap', () => {
     expect(analyzeSpectrum({ ...trace, timestampsUs: gap.reverse() }).reason).toBe('INVALID_TRACE_OR_TIMING');
   });
 
+  it('fits irregular residuals across every observed interval and leaves large gaps unmeasured', () => {
+    const rng = seededRandom(0xa63f1179);
+    const expectedHz = 17.41;
+    let accurate = 0;
+    let timingAbstentions = 0;
+    for (let replicate = 0; replicate < 40; replicate++) {
+      const timestampsUs = Float64Array.from({ length: 240 }, (_, i) =>
+        12_000_000 + Math.round((i + (i ? 0.24 * (2 * rng.uniform() - 1) : 0)) * 1e6 / 60));
+      const noise = timestampsUs.map(() => 0.06 * rng.gaussian());
+      const phase = tau * rng.uniform();
+      const values = timestampsUs.map((pts, i) =>
+        0.5 * Math.cos(tau * expectedHz * (pts - timestampsUs[0]) / 1e6 + phase) + noise[i]);
+      const valid = Uint8Array.from(timestampsUs, (_, i) => Number(!i || rng.uniform() >= 0.12));
+      const result = analyzeSpectrum({ timestampsUs, values, valid });
+      if (result.reason === 'TIMESTAMP_GAPS') {
+        timingAbstentions++;
+        expect(result.frequencyHz).toBeNull();
+      } else {
+        expect(result.nullModel?.method).toBe('EXACT_TIME_GAUSSIAN_OU_PROFILE');
+        if (result.frequencyHz !== null && Math.abs(result.frequencyHz - expectedHz) <= 90 / 239) accurate++;
+      }
+    }
+    expect(accurate).toBe(38);
+    expect(timingAbstentions).toBe(2);
+  }, 20_000);
+
+  it('fits the transition model when no observed intervals match the nominal period', () => {
+    const rng = seededRandom(0xb651d080);
+    const timestampsUs = Float64Array.from({ length: 200 }, (_, i) =>
+      timeOrigin + Math.round((i + (i % 2 ? 0.30 : 0)) * 1e6 / 60));
+    let residual = 0.075 * rng.gaussian();
+    const values = timestampsUs.map((pts, i) => {
+      if (i) {
+        const decay = 0.62 ** ((pts - timestampsUs[i - 1]) * 60 / 1e6);
+        residual = residual * decay + 0.075 * Math.sqrt(1 - decay ** 2) * rng.gaussian();
+      }
+      return 0.47 * Math.cos(tau * 13.83 * (pts - timeOrigin) / 1e6 - 0.6) + residual;
+    });
+    const result = analyzeSpectrum({ timestampsUs, values });
+    expect(result.nullModel?.method).toBe('EXACT_TIME_GAUSSIAN_OU_PROFILE');
+    expect(result.nullModel?.rho).toBeGreaterThan(0.40);
+    expect(result.nullModel?.rho).toBeLessThan(0.82);
+    expect(result.frequencyHz).toBeCloseTo(13.83, 1);
+  });
+
+  it('withholds strongly alternating residuals outside a continuous-time OU model', () => {
+    const random = seededRandom(0x8326c3);
+    const timestampsUs = Float64Array.from({ length: 240 }, (_, i) =>
+      Math.round((i + (i ? 0.20 * (2 * random.uniform() - 1) : 0)) * 1e6 / 60));
+    let state = 0;
+    const values = timestampsUs.map(() => state = -0.72 * state + 0.06 * random.gaussian());
+    const result = analyzeSpectrum({ timestampsUs, values });
+    expect(result.reason).toBe('NULL_MODEL_UNSUPPORTED');
+    expect(result.frequencyHz).toBeNull();
+  });
+
   it('retains multiple discovery peaks and labels only the global test winner detected', () => {
     const trace = motion(11.4, 0.1, 0, 0, 0.04);
     const second = motion(13.0, -1.6, 0, 0, 0.04, 3307);

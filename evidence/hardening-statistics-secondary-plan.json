@@ -1,0 +1,20 @@
+{
+  "stage": "development-only until all nested acceptance gates close",
+  "developmentSeed": "0x06180a77",
+  "candidateHoldoutSeed": "0x9e1f103b",
+  "family": "At most one secondary maximum conditioned on a strongly detected primary. Full search and primary refit repeat for each null replicate.",
+  "calibration": "Primary-only stationary Gaussian residual null with existing fitted AR1 or OU sensitivity, plus a conservative full-residual estimated variance and the established 0.01 nuisance allowance.",
+  "support": "At least 120 observed samples spanning at least 2 seconds, maximum retained gap <= 3 periods, primary power >= 0.5, residual maximum power >= 0.13, separation >= max(2 Hz, 4/windowDuration). Withhold when a candidate can be explained by harmonics, paired carrier sidebands, or an unobserved mirror frequency.",
+  "developmentTrialsPerCell": 24,
+  "holdoutTrialsPerNullCell": 200,
+  "holdoutTrialsPerPositiveCell": 80,
+  "applicablePositiveMinimumCorrect": 0.90,
+  "applicableNullMaximumDetection": 0.05,
+  "accuracyTolerance": "1.5 / scheduled duration in seconds",
+  "controls": [
+    "stationary pure carrier", "strong regularly sampled AR1", "strong exact-time OU with jitter and misses",
+    "linear drift", "quantized amplitude", "carrier amplitude modulation", "far symmetric carrier sidebands",
+    "harmonic", "unresolved close tone", "below-effect secondary", "strong separated two-tone with white noise",
+    "moderate separated two-tone with white noise", "separated two-tone under exact-time OU with jitter"
+  ]
+}

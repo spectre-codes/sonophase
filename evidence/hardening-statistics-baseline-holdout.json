@@ -1,0 +1,691 @@
+{
+  "mode": "holdout",
+  "method": "Production exact-time regression with AR(1) sensitivity and paired joint circular block residual bootstrap",
+  "calibrationSeed": "0xdc718a34",
+  "nominalThreshold": 0.05,
+  "timingUnits": "integer-presentation-microseconds",
+  "hashes": {
+    "src/dsp/spectral/index.ts": "f5930228f9079163005557d0b4a38323667ad7145bdc07b30e7d37d39a3c8409",
+    "src/dsp/spectral/tone.ts": "dfd39df60b72ca1dbb78d71110e8a6ccf2ccfd4e37f17936a2ac9e7e3e76c320",
+    "src/dsp/spectral/fft.ts": "80f203636fc271fd145e77a6f8055dbb30512105a408b15f88d0539683b3b5cc",
+    "src/dsp/acoustic/index.ts": "9c0dbad7dbfcc1c73e91aac16ffd64b81c22ed8072c1f02cc4cec97a6cc17692",
+    "src/dsp/statistics/index.ts": "01eba0d7384aa243836a12fe0ce73d9fd4a9e623710a50c2b5d1f9224477a53a",
+    "src/dsp/statistics/random.ts": "730a0301c0f439ddf3e98b208e9f5785f23b333ed82c023967486c14426791b8"
+  },
+  "runtime": "v22.23.4",
+  "nullControls": [
+    {
+      "id": "no-motion",
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0,
+      "sigma": 0,
+      "rho": 0,
+      "whiteEquivalentSnrDb": null,
+      "trials": 200,
+      "detected": 0,
+      "abstained": 200,
+      "reasons": {
+        "NO_RESOLVABLE_VARIATION": 200
+      },
+      "rate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "target": "<=0.05",
+      "targetMet": true
+    },
+    {
+      "id": "white",
+      "sigma": 0.04,
+      "rho": 0,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0,
+      "whiteEquivalentSnrDb": null,
+      "trials": 200,
+      "detected": 1,
+      "abstained": 0,
+      "reasons": {
+        "GLOBAL_NULL_NOT_REJECTED": 199
+      },
+      "rate": 0.005,
+      "wilson95": [
+        0.0008831687156009814,
+        0.02777370439789293
+      ],
+      "target": "<=0.05",
+      "targetMet": true
+    },
+    {
+      "id": "positive-ar1-moderate",
+      "sigma": 0.04,
+      "rho": 0.35,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0,
+      "whiteEquivalentSnrDb": null,
+      "trials": 200,
+      "detected": 1,
+      "abstained": 0,
+      "reasons": {
+        "GLOBAL_NULL_NOT_REJECTED": 199
+      },
+      "rate": 0.005,
+      "wilson95": [
+        0.0008831687156009814,
+        0.02777370439789293
+      ],
+      "target": "<=0.05",
+      "targetMet": true
+    },
+    {
+      "id": "positive-ar1-strong",
+      "sigma": 0.04,
+      "rho": 0.82,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0,
+      "whiteEquivalentSnrDb": null,
+      "trials": 200,
+      "detected": 9,
+      "abstained": 0,
+      "reasons": {
+        "GLOBAL_NULL_NOT_REJECTED": 191
+      },
+      "rate": 0.045,
+      "wilson95": [
+        0.023852543001492997,
+        0.0832967040018196
+      ],
+      "target": "<=0.05",
+      "targetMet": true
+    },
+    {
+      "id": "negative-ar1",
+      "sigma": 0.04,
+      "rho": -0.45,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0,
+      "whiteEquivalentSnrDb": null,
+      "trials": 200,
+      "detected": 2,
+      "abstained": 0,
+      "reasons": {
+        "GLOBAL_NULL_NOT_REJECTED": 198
+      },
+      "rate": 0.01,
+      "wilson95": [
+        0.0027466581335444384,
+        0.0357217617161768
+      ],
+      "target": "<=0.05",
+      "targetMet": true
+    },
+    {
+      "id": "shifted-ar1-plus-out-of-band-drift",
+      "sigma": 0.04,
+      "rho": 0.82,
+      "driftAmpPx": 0.25,
+      "driftHz": 1.1,
+      "minHz": 4,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0,
+      "whiteEquivalentSnrDb": null,
+      "trials": 200,
+      "detected": 0,
+      "abstained": 120,
+      "reasons": {
+        "GLOBAL_NULL_NOT_REJECTED": 80,
+        "NULL_MODEL_UNSUPPORTED": 120
+      },
+      "rate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "target": "<=0.05",
+      "targetMet": true
+    },
+    {
+      "id": "linear-drift-plus-white",
+      "sigma": 0.04,
+      "rho": 0,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0,
+      "whiteEquivalentSnrDb": null,
+      "trials": 200,
+      "detected": 0,
+      "abstained": 0,
+      "reasons": {
+        "GLOBAL_NULL_NOT_REJECTED": 200
+      },
+      "rate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "target": "<=0.05",
+      "targetMet": true
+    },
+    {
+      "id": "compression-like-quantization",
+      "sigma": 0.04,
+      "rho": 0.35,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0,
+      "whiteEquivalentSnrDb": null,
+      "trials": 200,
+      "detected": 2,
+      "abstained": 0,
+      "reasons": {
+        "GLOBAL_NULL_NOT_REJECTED": 198
+      },
+      "rate": 0.01,
+      "wilson95": [
+        0.0027466581335444384,
+        0.0357217617161768
+      ],
+      "target": "<=0.05",
+      "targetMet": true
+    },
+    {
+      "id": "weak-unresolved-tone",
+      "sigma": 0.04,
+      "rho": 0,
+      "toneAmplitudePx": 0.0015,
+      "toneHz": 14.37,
+      "n": 240,
+      "fs": 60,
+      "whiteEquivalentSnrDb": -31.529674602085436,
+      "trials": 200,
+      "detected": 2,
+      "abstained": 0,
+      "reasons": {
+        "GLOBAL_NULL_NOT_REJECTED": 198
+      },
+      "rate": 0.01,
+      "wilson95": [
+        0.0027466581335444384,
+        0.0357217617161768
+      ],
+      "target": "<=0.05",
+      "targetMet": true
+    },
+    {
+      "id": "white-with-timestamp-jitter-and-missing-samples",
+      "sigma": 0.04,
+      "rho": 0,
+      "jitter": 0.19,
+      "missing": 0.11,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0,
+      "whiteEquivalentSnrDb": null,
+      "trials": 200,
+      "detected": 0,
+      "abstained": 42,
+      "reasons": {
+        "GLOBAL_NULL_NOT_REJECTED": 158,
+        "NULL_MODEL_UNSUPPORTED": 36,
+        "TIMESTAMP_GAPS": 6
+      },
+      "rate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "target": "<=0.05",
+      "targetMet": true
+    }
+  ],
+  "positiveControls": [
+    {
+      "toneHz": 10,
+      "sigma": 0.035,
+      "rho": 0,
+      "core": true,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 20.08773924307505,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 10,
+      "sigma": 0.09,
+      "rho": 0,
+      "core": true,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 11.884249941294067,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 10,
+      "sigma": 0.065,
+      "rho": 0.6,
+      "core": true,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 12.772632737062324,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 10.25,
+      "sigma": 0.035,
+      "rho": 0,
+      "core": true,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 20.08773924307505,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 10.25,
+      "sigma": 0.09,
+      "rho": 0,
+      "core": true,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 11.884249941294067,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 10.25,
+      "sigma": 0.065,
+      "rho": 0.6,
+      "core": true,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 12.772632737062324,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 12.103,
+      "sigma": 0.035,
+      "rho": 0,
+      "core": true,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 20.08773924307505,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 12.103,
+      "sigma": 0.09,
+      "rho": 0,
+      "core": true,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 11.884249941294067,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 12.103,
+      "sigma": 0.065,
+      "rho": 0.6,
+      "core": true,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 12.772632737062324,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 14.2,
+      "sigma": 0.035,
+      "rho": 0,
+      "core": true,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 20.08773924307505,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 14.2,
+      "sigma": 0.09,
+      "rho": 0,
+      "core": true,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 11.884249941294067,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 14.2,
+      "sigma": 0.065,
+      "rho": 0.6,
+      "core": true,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 12.772632737062324,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 23.5,
+      "sigma": 0.035,
+      "rho": 0,
+      "core": true,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 20.08773924307505,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 23.5,
+      "sigma": 0.09,
+      "rho": 0,
+      "core": true,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 11.884249941294067,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 23.5,
+      "sigma": 0.065,
+      "rho": 0.6,
+      "core": true,
+      "n": 240,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 12.772632737062324,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 4.1,
+      "sigma": 0.07,
+      "rho": 0,
+      "minHz": 4,
+      "n": 180,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 14.067139329795426,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 29.1,
+      "sigma": 0.05,
+      "rho": 0,
+      "n": 297,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 16.989700043360187,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 7.29,
+      "sigma": 0.03,
+      "rho": 0,
+      "n": 96,
+      "toneAmplitudePx": 0.12,
+      "fs": 60,
+      "whiteEquivalentSnrDb": 9.030899869919436,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    },
+    {
+      "toneHz": 17.41,
+      "sigma": 0.06,
+      "rho": 0,
+      "n": 240,
+      "jitter": 0.24,
+      "missing": 0.12,
+      "fs": 60,
+      "toneAmplitudePx": 0.5,
+      "whiteEquivalentSnrDb": 15.406075122407689,
+      "trials": 40,
+      "detected": 29,
+      "withinTolerance": 29,
+      "abstained": 11,
+      "reasons": {
+        "NULL_MODEL_UNSUPPORTED": 9,
+        "TIMESTAMP_GAPS": 2
+      },
+      "rate": 0.725,
+      "wilson95": [
+        0.5716504419378943,
+        0.8389198375233267
+      ],
+      "target": ">=0.90",
+      "targetMet": false
+    },
+    {
+      "toneHz": 11.33,
+      "sigma": 0.02,
+      "rho": 0,
+      "n": 120,
+      "fs": 36,
+      "toneAmplitudePx": 0.2,
+      "whiteEquivalentSnrDb": 16.989700043360187,
+      "trials": 40,
+      "detected": 40,
+      "withinTolerance": 40,
+      "abstained": 0,
+      "reasons": {},
+      "rate": 1,
+      "wilson95": [
+        0.9123783988027135,
+        1
+      ],
+      "target": ">=0.90",
+      "targetMet": true
+    }
+  ],
+  "wallMs": 172380
+}

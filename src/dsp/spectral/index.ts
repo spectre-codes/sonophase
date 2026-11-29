@@ -27,7 +27,7 @@ export interface SpectrumAnalysis {
   maxIntervalErrorFraction: number | null;
   uniformGrid: boolean | null;
   falseAlarmP: number | null;
-  nullModel: { method: 'EXACT_TIME_GAUSSIAN_AR1_SENSITIVITY'; simulationsPerRho: number; rho: number; rhoSensitivity: number[] } | null;
+  nullModel: { method: 'EXACT_TIME_GAUSSIAN_AR1_SENSITIVITY' | 'EXACT_TIME_GAUSSIAN_OU_PROFILE'; simulationsPerRho: number; rho: number; rhoSensitivity: number[] } | null;
   candidates: SpectrumPoint[];
   spectrum: { frequenciesHz: Float64Array; power: Float64Array; scale: 'FRACTION_OF_DETRENDED_VARIANCE' };
   selected: ToneFit | null;
@@ -160,7 +160,7 @@ function modulationResidual(data: TraceData, primary: ToneFit): Float64Array | n
   return energy < 0.6 * initialEnergy ? best : null;
 }
 
-function diagnostics(innovations: Float64Array): boolean {
+function diagnostics(innovations: Float64Array, firstLag = 2): boolean {
   const n = innovations.length;
   const mean = innovations.reduce((a, b) => a + b, 0) / n;
   const centered = innovations.map((x) => x - mean);
@@ -177,7 +177,7 @@ function diagnostics(innovations: Float64Array): boolean {
   }
   let kurtosis = 0;
   for (const x of centered) kurtosis += x ** 4;
-  for (let lag = 2; lag <= 7; lag++) {
+  for (let lag = firstLag; lag <= 7; lag++) {
     let cov = 0;
     for (let i = lag; i < n; i++) cov += centered[i] * centered[i - lag];
     cumulative += (cov / energy) ** 2 / (n - lag);
@@ -190,23 +190,94 @@ function coefficients(rho: number, intervalPeriods: number): number {
   return rho >= 0 ? rho ** intervalPeriods : Math.abs(rho) ** Math.round(intervalPeriods) * (Math.round(intervalPeriods) % 2 ? -1 : 1);
 }
 
-function arModel(data: TraceData, residual: Float64Array, total: number): { rho: number; testRhos: number[] } | null {
+interface NoiseModel { rho: number; testRhos: number[] }
+
+function samplingPeriods(data: TraceData): Float64Array {
+  return data.timestampsUs.map((x, i) => i ? (x - data.timestampsUs[i - 1]) * data.sampleRateHz / 1e6 : 0);
+}
+
+function irregularNoise(periods: Float64Array, residual: Float64Array): NoiseModel | null {
+  // For a stationary OU covariance, a transition across an observed gap d
+  // has mean rho^d times the last residual and variance sigma² (1-rho^(2d)).
+  // The initial observation has stationary variance sigma². Profile sigma²
+  // out of the Gaussian likelihood and include every observed transition.
+  // rho=0 is the exact independent-noise boundary of this model.
+  const n = residual.length;
+  const profile = (rho: number) => {
+    const logRho = Math.log(rho);
+    let sum = residual[0] ** 2;
+    let determinant = 0;
+    for (let i = 1; i < n; i++) {
+      const transition = periods[i] * logRho;
+      const variance = -Math.expm1(2 * transition);
+      const error = residual[i] - Math.exp(transition) * residual[i - 1];
+      sum += error * error / variance;
+      determinant += Math.log(variance);
+    }
+    return n * Math.log(sum / n) + determinant;
+  };
+  const maxRho = 0.97;
+  const grid = Array.from({ length: 25 }, (_, i) => maxRho * i / 24);
+  const losses = grid.map(profile);
+  let best = 0;
+  for (let i = 1; i < grid.length; i++) if (losses[i] < losses[best]) best = i;
+  let left = grid[Math.max(0, best - 1)];
+  let right = grid[Math.min(grid.length - 1, best + 1)];
+  for (let i = 0; i < 30; i++) {
+    const a = (2 * left + right) / 3;
+    const b = (left + 2 * right) / 3;
+    if (profile(a) <= profile(b)) right = b;
+    else left = a;
+  }
+  const interior = (left + right) / 2;
+  const fitted = profile(interior) < losses[best] - 1e-10 ? interior : grid[best];
+  if (fitted >= maxRho - 1e-7) return null;
+
+  const innovations = residual.map((value, i) => {
+    if (i === 0) return value;
+    const logDecay = Math.log(fitted) * periods[i];
+    return (value - Math.exp(logDecay) * residual[i - 1]) / Math.sqrt(-Math.expm1(2 * logDecay));
+  });
+  // Unlike discrete signed AR(1), the OU family cannot absorb negative lag-1
+  // dependence. Test that lag along with the existing residual diagnostics.
+  if (!diagnostics(innovations, 1)) return null;
+
+  const minLoss = profile(fitted);
+  // Nominal 99% one-parameter likelihood profile. The 0.01 screening
+  // cushion remains in the max-discovery calibration. This finite grid is
+  // an empirical nuisance sensitivity analysis, not a distribution-free CI.
+  const withinProfile = (rho: number) => profile(rho) - minLoss <= 6.635;
+  const endpoint = (limit: number) => {
+    if (withinProfile(limit)) return limit;
+    let inside = fitted;
+    let outside = limit;
+    for (let i = 0; i < 24; i++) {
+      const middle = (inside + outside) / 2;
+      if (withinProfile(middle)) inside = middle;
+      else outside = middle;
+    }
+    return outside;
+  };
+  const lower = endpoint(0);
+  const upper = endpoint(maxRho);
+  return { rho: fitted, testRhos: [...new Set([fitted, lower, upper])] };
+}
+
+function arModel(data: TraceData, residual: Float64Array, total: number): NoiseModel | null {
   const n = residual.length;
   if (dot(residual, residual) < 1e-10 * total) return { rho: 0, testRhos: [0, 0.22] };
-  const periods = new Float64Array(n);
+  const periods = samplingPeriods(data);
+  if (!data.negativeLagsSupported) return irregularNoise(periods, residual);
   let e = 0;
   let cov = 0;
   for (let i = 1; i < n; i++) {
-    periods[i] = (data.timestampsUs[i] - data.timestampsUs[i - 1]) * data.sampleRateHz / 1e6;
-    if (periods[i] > 1.1 || periods[i] < 0.9) continue;
     e += residual[i - 1] ** 2;
     cov += residual[i - 1] * residual[i];
   }
   if (!(e > 0)) return null;
   const rho = cov / e;
-  if (Math.abs(rho) >= 0.98 || (rho < -0.10 && !data.negativeLagsSupported)) return null;
-  const lowLimit = data.negativeLagsSupported ? -0.97 : 0;
-  const modeledRho = Math.max(lowLimit, rho);
+  if (Math.abs(rho) >= 0.98) return null;
+  const modeledRho = Math.max(-0.97, rho);
   const innovations = new Float64Array(n - 1);
   for (let i = 1; i < n; i++) {
     const step = coefficients(modeledRho, periods[i]);
@@ -214,7 +285,7 @@ function arModel(data: TraceData, residual: Float64Array, total: number): { rho:
   }
   if (!diagnostics(innovations)) return null;
   const width = Math.max(0.09, 2.576 * Math.sqrt((1 - modeledRho ** 2) / n));
-  const lower = Math.max(lowLimit, modeledRho - width);
+  const lower = Math.max(-0.97, modeledRho - width);
   const upper = Math.min(0.97, modeledRho + width);
   return { rho: modeledRho, testRhos: Array.from(new Set([modeledRho, lower, upper])) };
 }
@@ -228,7 +299,7 @@ function screenAgainstNull(
   observed: number,
   options: SpectrumOptions,
 ): number {
-  const periods = data.timestampsUs.map((x, i) => i ? (x - data.timestampsUs[i - 1]) * data.sampleRateHz / 1e6 : 0);
+  const periods = samplingPeriods(data);
   const values = new Float64Array(periods.length);
   const trend = makeTrendBasis(data.timestampsUs)!;
   let largestP = 0;
@@ -319,7 +390,8 @@ export function analyzeSpectrum(trace: SignalTrace, options: SpectrumOptions = {
   }
   if (!model) return { ...result, reason: 'NULL_MODEL_UNSUPPORTED' };
   result.nullModel = {
-    method: 'EXACT_TIME_GAUSSIAN_AR1_SENSITIVITY', simulationsPerRho: SIMULATIONS_PER_RHO,
+    method: data.negativeLagsSupported ? 'EXACT_TIME_GAUSSIAN_AR1_SENSITIVITY' : 'EXACT_TIME_GAUSSIAN_OU_PROFILE',
+    simulationsPerRho: SIMULATIONS_PER_RHO,
     rho: model.rho, rhoSensitivity: model.testRhos,
   };
   const p = screenAgainstNull(data, search.tones, model.testRhos, maximum, options);
