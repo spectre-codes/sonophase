@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SessionEvidenceExportV3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "exportedAtIso",
+    "engineVersions",
+    "units",
+    "takes",
+    "comparison",
+    "aiProvenance",
+    "limitations"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "sonophase.evidence.v3" },
+    "exportedAtIso": { "type": "string", "format": "date-time" },
+    "engineVersions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["media", "tracking", "lockin", "coherence", "uq", "claimVerifier"],
+      "properties": {
+        "media": { "type": "string" },
+        "tracking": { "type": "string" },
+        "lockin": { "type": "string" },
+        "coherence": { "type": "string" },
+        "uq": { "type": "string" },
+        "claimVerifier": { "type": "string" }
+      }
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frequency", "phase", "displacement", "timestamp", "readout"],
+      "properties": {
+        "frequency": { "const": "Hz" },
+        "phase": { "const": "deg" },
+        "displacement": { "const": "analysis-px" },
+        "timestamp": { "const": "us" },
+        "readout": { "const": "ms" }
+      }
+    },
+    "takes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["before", "after"],
+      "properties": {
+        "before": { "type": ["object", "null"] },
+        "after": { "type": ["object", "null"] }
+      }
+    },
+    "comparison": { "type": ["object", "null"] },
+    "aiProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "requestedMode", "rawSdkInferenceSource", "sdkVersion", "modelId", "networkBytesSent", "rejectionCode", "note"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["NOT_REQUESTED", "VERIFIED_ON_DEVICE", "VERIFIED_IN_CLOUD", "FALLBACK_DETERMINISTIC", "REJECTED_BY_CLAIM_VERIFIER", "UNAVAILABLE_LOCAL_API", "CONSENT_DECLINED", "ERROR"]
+        },
+        "requestedMode": { "type": ["string", "null"] },
+        "rawSdkInferenceSource": { "type": ["string", "null"], "enum": ["on_device", "in_cloud", null] },
+        "sdkVersion": { "type": ["string", "null"] },
+        "modelId": { "type": ["string", "null"] },
+        "networkBytesSent": { "type": "integer", "minimum": 0 },
+        "rejectionCode": { "type": ["string", "null"] },
+        "note": { "type": ["string", "null"] }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    }
+  }
+}

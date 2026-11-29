@@ -1,0 +1,18 @@
+# Migration Notes: `contracts.v3.ts` vs Carbon `contracts.v2.ts` & PhaseWitness `src/contracts.ts`
+
+## 1. Breaking Changes from Carbon `contracts.v2.ts` & `ai-schemas.json`
+
+| Legacy / Carbon Element | Problem Fixed in `v3` | Replacement in `contracts.v3.ts` / `ai-schemas.v3.json` |
+|---|---|---|
+| `ProvenanceMode` (`ON_DEVICE` / `IN_CLOUD` mixed with `DETERMINISTIC_ONLY` / `LABELED_FIXTURE`) | Conflated optical processing source with AI execution provenance; used uppercase `'ON_DEVICE'` which never matches `@firebase/ai` `InferenceSource.ON_DEVICE` (`'on_device'`). | Split into `AnalysisProvenance` (`DETERMINISTIC_*`) and `AiInferenceProvenance` (`status`, `rawSdkInferenceSource: 'on_device' \| 'in_cloud' \| null`, `networkBytesSent`, `sdkVersion`). |
+| `MediaAVBatch.estimatedAvOffsetUs` & `exposureSeconds` | Implicit single scalars lacked admission diagnostics, crop/orientation/edit-list state, audio start PTS, and rolling-shutter calibration assumptions. | Replaced with `MediaAdmissionReport`, explicit `audioStartPtsUs`, and `SensorCalibrationMeta` (`RS_NONE_BOUND_ONLY`, `RS_SUPPLIED_PARAMETER`, `RS_CALIBRATED_SINGLE_PHASE_STRIP`). |
+| `LockInModeResult` scalar `fieldRealPx`, `fieldImagPx` | Ignored 2D vector nature of motion; only stored 1 component without principal axis or aperture status. | `SpatialLockInFieldV3` stores 2D vector phasors `(uxRealPx, uxImagPx, uyRealPx, uyImagPx)` + `projectedAmpPx`, `projectedPhaseRad`, and `ProbeVectorTrace2D.trackingMode` (`2D_FULL` vs `1D_APERTURE_NORMAL`). |
+| `LockInModeResult` single `frequencyHz` & `blindReadoutMs` | Hid alias candidate competition and uncalibrated RS non-identifiability. | `FrequencyCandidateV3[]` with `nyquistZoneIndex`, `carrierMultipleM`, `sidebandSignS`, `resolutionStatus`, `surrogateNullPValue`, plus `InterProbePhaseMeasurementV3` combining `bootstrapCi95HalfWidthDeg`, `circularConcentrationR`, and `rollingShutterSystematicBoundDeg`. |
+| `FalsificationVerdict` (`H1_RESONANCE_SUPPORTED` vs `H2_FORCED_OR_FLICKER_SUPPORTED` via `h1BoundaryHz`) | Hardcoded a single frequency-shift boundary (`<= -10 Hz`) as universal causal proof of structural resonance vs flicker. | `TwoTakeComparisonV3` enforces PhaseWitness compatibility preconditions (`src/comparison.ts`) and outputs `SHIFT_DETECTED \| NO_SIGNIFICANT_SHIFT \| INCOMPARABLE` plus epistemic `CONSISTENT_WITH \| INCONSISTENT_WITH \| AMBIGUOUS` flags. |
+| `ai-schemas.json` top-level `$schema` + `definitions` wrapper & free-text numbers | Could not be passed directly as `responseConstraint`; allowed unreferenced prose numbers, `reversible_action` directives, and unverified delta bounds. | Unwrapped standalone schemas `LocalSceneContextResponseV3` & `CloudCrossTakeSynthesisResponseV3` with typed `claims[]` referencing `EvidenceSummaryV3.metrics[metricId]` and non-invasive `follow_up_questions[]`. |
+| Carbon `app.js` / `shaders-spec.md` UI coupling | Mixed optical math contracts with visual tab names, colors, and reticle styles. | Removed all visual layout/CSS coupling; added pure `HeadlessFrontendSeamV3` with `UI_UX_STATUS = 'OWNER_RESERVED_NOT_DESIGNED'`. |
+
+## 2. Preserved & Generalized from `PhaseWitness/src/contracts.ts`
+
+- Integer-$\mu\text{s}$ `timestampsUs`, `sourceToAnalysis` affine mapping, explicit `null` abstention semantics, `clipBasename` sanitization (`export.ts`), and cross-take comparability preconditions (`comparison.ts`) are retained and upgraded from `v1` to `v3`.
+- Added zero-ground-truth invariant: **no fixture `trueF*` or `trueReadoutMs` field exists anywhere in `MediaAVBatchV3` or `TakeAnalysisResultV3`.**

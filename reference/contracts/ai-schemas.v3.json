@@ -1,0 +1,136 @@
+{
+  "schemaNote": "SONOPHASE v3.0 standalone response schemas. Extract LocalSceneContextResponseV3 or CloudCrossTakeSynthesisResponseV3 directly as JSON Schema for onDeviceParams.promptOptions.responseConstraint and mirror via @firebase/ai Schema for inCloudParams.generationConfig.responseSchema. Never pass a $schema+definitions wrapper directly to the model API.",
+  "LocalSceneContextResponseV3": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "scene_summary",
+      "probe_a_object",
+      "probe_b_object",
+      "anchor_r_assessment",
+      "claims",
+      "follow_up_questions"
+    ],
+    "properties": {
+      "scene_summary": { "type": "string", "maxLength": 240 },
+      "probe_a_object": { "type": "string", "maxLength": 80 },
+      "probe_b_object": { "type": "string", "maxLength": 80 },
+      "anchor_r_assessment": {
+        "type": "string",
+        "enum": ["RIGID_STATIONARY_APPEARANCE", "POSSIBLE_MOTION_OR_LOW_TEXTURE", "NOT_VISIBLE_OR_UNCHECKED"]
+      },
+      "claims": {
+        "type": "array",
+        "maxItems": 6,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["claimText", "statusCategory", "metricRefs"],
+          "properties": {
+            "claimText": { "type": "string", "maxLength": 220 },
+            "statusCategory": {
+              "type": "string",
+              "enum": ["OBSERVATION", "DERIVED", "HYPOTHESIS", "PROPOSED_QUESTION"]
+            },
+            "metricRefs": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["metricId", "citedValue", "unit"],
+                "properties": {
+                  "metricId": { "type": "string", "maxLength": 48 },
+                  "citedValue": { "type": "number" },
+                  "unit": {
+                    "type": "string",
+                    "enum": ["Hz", "deg", "analysis-px", "ms", "us", "dB", "unitless", "ratio"]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "follow_up_questions": {
+        "type": "array",
+        "maxItems": 3,
+        "items": { "type": "string", "maxLength": 160 }
+      }
+    }
+  },
+  "CloudCrossTakeSynthesisResponseV3": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "hypothesis_table",
+      "claims",
+      "assumptions_and_limitations",
+      "follow_up_questions"
+    ],
+    "properties": {
+      "hypothesis_table": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 5,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["hypothesisId", "description", "status", "basis"],
+          "properties": {
+            "hypothesisId": { "type": "string", "maxLength": 40 },
+            "description": { "type": "string", "maxLength": 140 },
+            "status": {
+              "type": "string",
+              "enum": ["CONSISTENT_WITH", "INCONSISTENT_WITH", "AMBIGUOUS"]
+            },
+            "basis": { "type": "string", "maxLength": 200 }
+          }
+        }
+      },
+      "claims": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["claimText", "statusCategory", "metricRefs"],
+          "properties": {
+            "claimText": { "type": "string", "maxLength": 220 },
+            "statusCategory": {
+              "type": "string",
+              "enum": ["OBSERVATION", "DERIVED", "HYPOTHESIS", "PROPOSED_QUESTION"]
+            },
+            "metricRefs": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["metricId", "citedValue", "unit"],
+                "properties": {
+                  "metricId": { "type": "string", "maxLength": 48 },
+                  "citedValue": { "type": "number" },
+                  "unit": {
+                    "type": "string",
+                    "enum": ["Hz", "deg", "analysis-px", "ms", "us", "dB", "unitless", "ratio"]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "assumptions_and_limitations": {
+        "type": "array",
+        "maxItems": 4,
+        "items": { "type": "string", "maxLength": 200 }
+      },
+      "follow_up_questions": {
+        "type": "array",
+        "maxItems": 3,
+        "items": { "type": "string", "maxLength": 160 }
+      }
+    }
+  }
+}

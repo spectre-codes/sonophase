@@ -1,0 +1,25 @@
+{
+  "name": "sonophase",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "test": "vitest run --maxWorkers=1",
+    "browser": "playwright test",
+    "dev": "vite --host 127.0.0.1"
+  },
+  "dependencies": {
+    "firebase": "13.4.0",
+    "mediabunny": "1.66.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.1.0"
+  }
+}

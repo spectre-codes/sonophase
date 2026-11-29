@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvidenceSummaryV3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "clipBasename",
+    "provenance",
+    "nominalFps",
+    "frameCount",
+    "resolutionStatus",
+    "coherenceRegime",
+    "rollingShutterMode",
+    "metrics",
+    "activeAbstentions",
+    "comparisonOutcome"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "sonophase.evidence.v3" },
+    "clipBasename": { "type": "string", "maxLength": 96 },
+    "provenance": {
+      "type": "string",
+      "enum": ["DETERMINISTIC_SYNTHETIC_FIXTURE", "DETERMINISTIC_LOCAL_FILE", "DETERMINISTIC_LIVE_CAPTURE"]
+    },
+    "nominalFps": { "type": "number", "minimum": 1, "maximum": 1000 },
+    "frameCount": { "type": "integer", "minimum": 2, "maximum": 300 },
+    "resolutionStatus": {
+      "type": "string",
+      "enum": [
+        "SUB_NYQUIST_RESOLVED",
+        "AUDIO_GUIDED_SUPER_NYQUIST_LOCKED",
+        "CONDITIONAL_STATIONARY_TONE_MATCH",
+        "AMBIGUOUS_ALIAS_CANDIDATES",
+        "OPTICAL_AUDIO_MISMATCH",
+        "ABSTAINED"
+      ]
+    },
+    "coherenceRegime": {
+      "type": "string",
+      "enum": ["MODULATED_WELCH_MSC", "STATIONARY_TONE_FREQUENCY_MATCH_ONLY", "NO_AUDIO"]
+    },
+    "rollingShutterMode": {
+      "type": "string",
+      "enum": ["RS_NONE_BOUND_ONLY", "RS_SUPPLIED_PARAMETER", "RS_CALIBRATED_SINGLE_PHASE_STRIP"]
+    },
+    "metrics": {
+      "type": "object",
+      "maxProperties": 20,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["metricId", "label", "value", "unit", "uncertaintyHalfWidth", "valid", "abstentionCode"],
+        "properties": {
+          "metricId": { "type": "string", "maxLength": 48 },
+          "label": { "type": "string", "maxLength": 80 },
+          "value": { "type": ["number", "null"] },
+          "unit": { "type": "string", "enum": ["Hz", "deg", "analysis-px", "ms", "us", "dB", "unitless", "ratio"] },
+          "uncertaintyHalfWidth": { "type": ["number", "null"] },
+          "valid": { "type": "boolean" },
+          "abstentionCode": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "activeAbstentions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "comparisonOutcome": {
+      "type": ["string", "null"],
+      "enum": ["SHIFT_DETECTED", "NO_SIGNIFICANT_SHIFT", "INCOMPARABLE", null]
+    }
+  }
+}
