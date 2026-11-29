@@ -13,7 +13,13 @@ export interface MediaMetadata {
   readonly kind: MediaKind
   readonly container: string
   readonly sourceSize: Size
+  /** Clockwise track rotation before horizontal flip. Image EXIF is applied by the browser. */
   readonly orientation: QuarterTurn
+  readonly orientationSource?: 'container' | 'image-decoder-applied'
+  readonly codedSize?: Size
+  readonly codedVisibleRect?: Rect
+  readonly flipped?: boolean
+  readonly pixelAspectRatio?: { readonly numerator: number; readonly denominator: number }
   readonly durationUs: number
   readonly timeline: Timeline
   readonly videoCodec?: string
@@ -48,6 +54,7 @@ export interface NativeAudio {
 export interface MediaSource {
   readonly metadata: MediaMetadata
   frame(index: number, signal?: AbortSignal): Promise<ColorFrame>
+  colorFrames?(startIndex: number, endIndex: number, signal?: AbortSignal): AsyncIterable<ColorFrame>
   analysisWindow(selection: WindowSelection, signal?: AbortSignal): Promise<AnalysisWindow>
   audio(signal?: AbortSignal, interval?: { readonly startUs: number; readonly endUs: number }): Promise<NativeAudio | null>
   dispose(): void

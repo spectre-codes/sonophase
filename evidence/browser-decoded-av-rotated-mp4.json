@@ -1,0 +1,359 @@
+{
+  "metadata": {
+    "id": "sha256:f8482ff361b0bfe14f7ac002751384b33b321743e7ea7fa5b77ee6dbbe8d5ee5",
+    "label": "local media",
+    "kind": "video",
+    "container": "video/mp4; codecs=\"avc1.64000a, mp4a.40.2\"",
+    "sourceSize": {
+      "width": 90,
+      "height": 160
+    },
+    "orientation": 270,
+    "orientationSource": "container",
+    "codedSize": {
+      "width": 160,
+      "height": 90
+    },
+    "codedVisibleRect": {
+      "x": 0,
+      "y": 0,
+      "width": 160,
+      "height": 90
+    },
+    "flipped": false,
+    "pixelAspectRatio": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "durationUs": 1999999,
+    "timeline": {
+      "origin": "decoded-pts",
+      "frames": [
+        {
+          "index": 0,
+          "ptsUs": 0,
+          "durationUs": 41666
+        },
+        {
+          "index": 1,
+          "ptsUs": 41666,
+          "durationUs": 41666
+        },
+        {
+          "index": 2,
+          "ptsUs": 83333,
+          "durationUs": 41666
+        },
+        {
+          "index": 3,
+          "ptsUs": 125000,
+          "durationUs": 41666
+        },
+        {
+          "index": 4,
+          "ptsUs": 166666,
+          "durationUs": 41666
+        },
+        {
+          "index": 5,
+          "ptsUs": 208333,
+          "durationUs": 41666
+        },
+        {
+          "index": 6,
+          "ptsUs": 250000,
+          "durationUs": 41666
+        },
+        {
+          "index": 7,
+          "ptsUs": 291666,
+          "durationUs": 41666
+        },
+        {
+          "index": 8,
+          "ptsUs": 333333,
+          "durationUs": 41666
+        },
+        {
+          "index": 9,
+          "ptsUs": 375000,
+          "durationUs": 41666
+        },
+        {
+          "index": 10,
+          "ptsUs": 416666,
+          "durationUs": 41666
+        },
+        {
+          "index": 11,
+          "ptsUs": 458333,
+          "durationUs": 41666
+        },
+        {
+          "index": 12,
+          "ptsUs": 500000,
+          "durationUs": 41666
+        },
+        {
+          "index": 13,
+          "ptsUs": 541666,
+          "durationUs": 41666
+        },
+        {
+          "index": 14,
+          "ptsUs": 583333,
+          "durationUs": 41666
+        },
+        {
+          "index": 15,
+          "ptsUs": 625000,
+          "durationUs": 41666
+        },
+        {
+          "index": 16,
+          "ptsUs": 666666,
+          "durationUs": 41666
+        },
+        {
+          "index": 17,
+          "ptsUs": 708333,
+          "durationUs": 41666
+        },
+        {
+          "index": 18,
+          "ptsUs": 750000,
+          "durationUs": 41666
+        },
+        {
+          "index": 19,
+          "ptsUs": 791666,
+          "durationUs": 41666
+        },
+        {
+          "index": 20,
+          "ptsUs": 833333,
+          "durationUs": 41666
+        },
+        {
+          "index": 21,
+          "ptsUs": 875000,
+          "durationUs": 41666
+        },
+        {
+          "index": 22,
+          "ptsUs": 916666,
+          "durationUs": 41666
+        },
+        {
+          "index": 23,
+          "ptsUs": 958333,
+          "durationUs": 41666
+        },
+        {
+          "index": 24,
+          "ptsUs": 1000000,
+          "durationUs": 41666
+        },
+        {
+          "index": 25,
+          "ptsUs": 1041666,
+          "durationUs": 41666
+        },
+        {
+          "index": 26,
+          "ptsUs": 1083333,
+          "durationUs": 41666
+        },
+        {
+          "index": 27,
+          "ptsUs": 1125000,
+          "durationUs": 41666
+        },
+        {
+          "index": 28,
+          "ptsUs": 1166666,
+          "durationUs": 41666
+        },
+        {
+          "index": 29,
+          "ptsUs": 1208333,
+          "durationUs": 41666
+        },
+        {
+          "index": 30,
+          "ptsUs": 1250000,
+          "durationUs": 41666
+        },
+        {
+          "index": 31,
+          "ptsUs": 1291666,
+          "durationUs": 41666
+        },
+        {
+          "index": 32,
+          "ptsUs": 1333333,
+          "durationUs": 41666
+        },
+        {
+          "index": 33,
+          "ptsUs": 1375000,
+          "durationUs": 41666
+        },
+        {
+          "index": 34,
+          "ptsUs": 1416666,
+          "durationUs": 41666
+        },
+        {
+          "index": 35,
+          "ptsUs": 1458333,
+          "durationUs": 41666
+        },
+        {
+          "index": 36,
+          "ptsUs": 1500000,
+          "durationUs": 41666
+        },
+        {
+          "index": 37,
+          "ptsUs": 1541666,
+          "durationUs": 41666
+        },
+        {
+          "index": 38,
+          "ptsUs": 1583333,
+          "durationUs": 41666
+        },
+        {
+          "index": 39,
+          "ptsUs": 1625000,
+          "durationUs": 41666
+        },
+        {
+          "index": 40,
+          "ptsUs": 1666666,
+          "durationUs": 41666
+        },
+        {
+          "index": 41,
+          "ptsUs": 1708333,
+          "durationUs": 41666
+        },
+        {
+          "index": 42,
+          "ptsUs": 1750000,
+          "durationUs": 41666
+        },
+        {
+          "index": 43,
+          "ptsUs": 1791666,
+          "durationUs": 41666
+        },
+        {
+          "index": 44,
+          "ptsUs": 1833333,
+          "durationUs": 41666
+        },
+        {
+          "index": 45,
+          "ptsUs": 1875000,
+          "durationUs": 41666
+        },
+        {
+          "index": 46,
+          "ptsUs": 1916666,
+          "durationUs": 41666
+        },
+        {
+          "index": 47,
+          "ptsUs": 1958333,
+          "durationUs": 41666
+        }
+      ]
+    },
+    "videoCodec": "avc",
+    "audio": {
+      "state": "available",
+      "codec": "aac",
+      "sampleRate": 48000,
+      "channels": 1
+    }
+  },
+  "times": [
+    0,
+    41666,
+    83333,
+    125000,
+    166666,
+    208333,
+    250000,
+    291666,
+    333333,
+    375000,
+    416666,
+    458333,
+    500000,
+    541666,
+    583333,
+    625000,
+    666666,
+    708333,
+    750000,
+    791666,
+    833333,
+    875000,
+    916666,
+    958333,
+    1000000,
+    1041666,
+    1083333,
+    1125000,
+    1166666,
+    1208333,
+    1250000,
+    1291666,
+    1333333,
+    1375000,
+    1416666,
+    1458333,
+    1500000,
+    1541666,
+    1583333,
+    1625000,
+    1666666,
+    1708333,
+    1750000,
+    1791666,
+    1833333,
+    1875000,
+    1916666,
+    1958333
+  ],
+  "frame": [
+    90,
+    160,
+    1958333
+  ],
+  "window": [
+    83333,
+    125000,
+    166666,
+    208333,
+    250000,
+    291666,
+    333333,
+    375000,
+    416666,
+    458333,
+    500000,
+    541666,
+    583333,
+    625000,
+    666666,
+    708333,
+    750000,
+    791666,
+    833333
+  ],
+  "audioStart": 253000
+}

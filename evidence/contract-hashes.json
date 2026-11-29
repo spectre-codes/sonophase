@@ -1,0 +1,14 @@
+[
+  {
+    "path": "package-lock.json",
+    "sha256": "cec1273d7535e60a0411b17eb9e4084496f2ede875c92f227fb5d1fc498172c3"
+  },
+  {
+    "path": "src/contracts.v3.ts",
+    "sha256": "268cfe7bcce17073966cabb47057acdbf61aeed4abf89ece87605b465d383977"
+  },
+  {
+    "path": "src/contracts.product.ts",
+    "sha256": "fe3a089a5c73aad8a7ccc18391deee9cb35ae7b08aaae5048a7eb3a11dd25c81"
+  }
+]

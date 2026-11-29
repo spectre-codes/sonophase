@@ -1,0 +1,243 @@
+{
+  "seed": "0x91ac2d04",
+  "preservedReferenceSha256": "548ac5793f95948652060e86ecf48151f3a8c0af457f218c4eaa638f213c46fa",
+  "signalAmplitudePx": 0.5,
+  "frameCount": 240,
+  "sampleRateHz": 60,
+  "surrogatesPerTrial": 199,
+  "positiveControls": [
+    {
+      "frequencyHz": 10.0,
+      "innovationSigmaPx": 0.035,
+      "rho": 0.0,
+      "rmsSnrDb": 20.08773924307505,
+      "accepted": 1,
+      "trials": 30,
+      "rate": 0.03333333333333333,
+      "wilson95Percent": [
+        0.59,
+        16.67
+      ]
+    },
+    {
+      "frequencyHz": 10.0,
+      "innovationSigmaPx": 0.09,
+      "rho": 0.0,
+      "rmsSnrDb": 11.884249941294067,
+      "accepted": 2,
+      "trials": 30,
+      "rate": 0.06666666666666667,
+      "wilson95Percent": [
+        1.85,
+        21.32
+      ]
+    },
+    {
+      "frequencyHz": 10.0,
+      "innovationSigmaPx": 0.065,
+      "rho": 0.6,
+      "rmsSnrDb": 12.772632737062324,
+      "accepted": 2,
+      "trials": 30,
+      "rate": 0.06666666666666667,
+      "wilson95Percent": [
+        1.85,
+        21.32
+      ]
+    },
+    {
+      "frequencyHz": 10.25,
+      "innovationSigmaPx": 0.035,
+      "rho": 0.0,
+      "rmsSnrDb": 20.08773924307505,
+      "accepted": 1,
+      "trials": 30,
+      "rate": 0.03333333333333333,
+      "wilson95Percent": [
+        0.59,
+        16.67
+      ]
+    },
+    {
+      "frequencyHz": 10.25,
+      "innovationSigmaPx": 0.09,
+      "rho": 0.0,
+      "rmsSnrDb": 11.884249941294067,
+      "accepted": 3,
+      "trials": 30,
+      "rate": 0.1,
+      "wilson95Percent": [
+        3.46,
+        25.62
+      ]
+    },
+    {
+      "frequencyHz": 10.25,
+      "innovationSigmaPx": 0.065,
+      "rho": 0.6,
+      "rmsSnrDb": 12.772632737062324,
+      "accepted": 3,
+      "trials": 30,
+      "rate": 0.1,
+      "wilson95Percent": [
+        3.46,
+        25.62
+      ]
+    },
+    {
+      "frequencyHz": 12.103,
+      "innovationSigmaPx": 0.035,
+      "rho": 0.0,
+      "rmsSnrDb": 20.08773924307505,
+      "accepted": 30,
+      "trials": 30,
+      "rate": 1.0,
+      "wilson95Percent": [
+        88.65,
+        100.0
+      ]
+    },
+    {
+      "frequencyHz": 12.103,
+      "innovationSigmaPx": 0.09,
+      "rho": 0.0,
+      "rmsSnrDb": 11.884249941294067,
+      "accepted": 19,
+      "trials": 30,
+      "rate": 0.6333333333333333,
+      "wilson95Percent": [
+        45.51,
+        78.13
+      ]
+    },
+    {
+      "frequencyHz": 12.103,
+      "innovationSigmaPx": 0.065,
+      "rho": 0.6,
+      "rmsSnrDb": 12.772632737062324,
+      "accepted": 30,
+      "trials": 30,
+      "rate": 1.0,
+      "wilson95Percent": [
+        88.65,
+        100.0
+      ]
+    },
+    {
+      "frequencyHz": 14.2,
+      "innovationSigmaPx": 0.035,
+      "rho": 0.0,
+      "rmsSnrDb": 20.08773924307505,
+      "accepted": 30,
+      "trials": 30,
+      "rate": 1.0,
+      "wilson95Percent": [
+        88.65,
+        100.0
+      ]
+    },
+    {
+      "frequencyHz": 14.2,
+      "innovationSigmaPx": 0.09,
+      "rho": 0.0,
+      "rmsSnrDb": 11.884249941294067,
+      "accepted": 8,
+      "trials": 30,
+      "rate": 0.26666666666666666,
+      "wilson95Percent": [
+        14.18,
+        44.45
+      ]
+    },
+    {
+      "frequencyHz": 14.2,
+      "innovationSigmaPx": 0.065,
+      "rho": 0.6,
+      "rmsSnrDb": 12.772632737062324,
+      "accepted": 26,
+      "trials": 30,
+      "rate": 0.8666666666666667,
+      "wilson95Percent": [
+        70.32,
+        94.69
+      ]
+    },
+    {
+      "frequencyHz": 23.5,
+      "innovationSigmaPx": 0.035,
+      "rho": 0.0,
+      "rmsSnrDb": 20.08773924307505,
+      "accepted": 0,
+      "trials": 30,
+      "rate": 0.0,
+      "wilson95Percent": [
+        0.0,
+        11.35
+      ]
+    },
+    {
+      "frequencyHz": 23.5,
+      "innovationSigmaPx": 0.09,
+      "rho": 0.0,
+      "rmsSnrDb": 11.884249941294067,
+      "accepted": 1,
+      "trials": 30,
+      "rate": 0.03333333333333333,
+      "wilson95Percent": [
+        0.59,
+        16.67
+      ]
+    },
+    {
+      "frequencyHz": 23.5,
+      "innovationSigmaPx": 0.065,
+      "rho": 0.6,
+      "rmsSnrDb": 12.772632737062324,
+      "accepted": 0,
+      "trials": 30,
+      "rate": 0.0,
+      "wilson95Percent": [
+        0.0,
+        11.35
+      ]
+    }
+  ],
+  "negativeControls": [
+    {
+      "rho": 0.35,
+      "innovationSigmaPx": 0.04,
+      "outOfBandDriftAmplitudePx": 0.0,
+      "outOfBandDriftHz": 1.1,
+      "fixedCarbonAccepted": 17,
+      "fixedCarbonWilson95Percent": [
+        2.67,
+        6.7
+      ],
+      "accepted": 25,
+      "trials": 400,
+      "rate": 0.0625,
+      "wilson95Percent": [
+        4.27,
+        9.06
+      ]
+    },
+    {
+      "rho": 0.82,
+      "innovationSigmaPx": 0.04,
+      "outOfBandDriftAmplitudePx": 0.25,
+      "outOfBandDriftHz": 1.1,
+      "fixedCarbonAccepted": 400,
+      "fixedCarbonWilson95Percent": [
+        99.05,
+        100.0
+      ],
+      "accepted": 17,
+      "trials": 400,
+      "rate": 0.0425,
+      "wilson95Percent": [
+        2.67,
+        6.7
+      ]
+    }
+  ]
+}

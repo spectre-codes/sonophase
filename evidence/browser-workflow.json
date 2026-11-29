@@ -1,0 +1,840 @@
+{
+  "first": 0,
+  "second": 17000,
+  "playback": {
+    "index": 4,
+    "ptsUs": 67000,
+    "rate": 0.5,
+    "playing": true
+  },
+  "a": {
+    "contract": "sonophase.product.v1",
+    "version": "0.1.0",
+    "mediaId": "sha256:a28f259b11b274af30c345b7d171a86fd8e8322360592cd48585ac431df88cae",
+    "settings": {
+      "window": {
+        "startIndex": 0,
+        "endIndex": 119
+      },
+      "regions": [
+        {
+          "id": "A",
+          "role": "probe",
+          "rect": {
+            "x": 0.16,
+            "y": 0.12,
+            "width": 0.44,
+            "height": 0.29
+          }
+        },
+        {
+          "id": "B",
+          "role": "probe",
+          "rect": {
+            "x": 0.16,
+            "y": 0.59,
+            "width": 0.44,
+            "height": 0.27
+          }
+        }
+      ]
+    },
+    "revision": 1,
+    "timing": "decoded-pts",
+    "size": {
+      "width": 160,
+      "height": 96
+    },
+    "sourceSize": {
+      "width": 160,
+      "height": 96
+    },
+    "timestampsUs": [
+      0,
+      17000,
+      33000,
+      50000,
+      67000,
+      83000,
+      100000,
+      117000,
+      133000,
+      150000,
+      167000,
+      183000,
+      200000,
+      217000,
+      233000,
+      250000,
+      267000,
+      283000,
+      300000,
+      317000,
+      333000,
+      350000,
+      367000,
+      383000,
+      400000,
+      417000,
+      433000,
+      450000,
+      467000,
+      483000,
+      500000,
+      517000,
+      533000,
+      550000,
+      567000,
+      583000,
+      600000,
+      617000,
+      633000,
+      650000,
+      667000,
+      683000,
+      700000,
+      717000,
+      733000,
+      750000,
+      767000,
+      783000,
+      800000,
+      817000,
+      833000,
+      850000,
+      867000,
+      883000,
+      900000,
+      917000,
+      933000,
+      950000,
+      967000,
+      983000,
+      1000000,
+      1017000,
+      1033000,
+      1050000,
+      1067000,
+      1083000,
+      1100000,
+      1117000,
+      1133000,
+      1150000,
+      1167000,
+      1183000,
+      1200000,
+      1217000,
+      1233000,
+      1250000,
+      1267000,
+      1283000,
+      1300000,
+      1317000,
+      1333000,
+      1350000,
+      1367000,
+      1383000,
+      1400000,
+      1417000,
+      1433000,
+      1450000,
+      1467000,
+      1483000,
+      1500000,
+      1517000,
+      1533000,
+      1550000,
+      1567000,
+      1583000,
+      1600000,
+      1617000,
+      1633000,
+      1650000,
+      1667000,
+      1683000,
+      1700000,
+      1717000,
+      1733000,
+      1750000,
+      1767000,
+      1783000,
+      1800000,
+      1817000,
+      1833000,
+      1850000,
+      1867000,
+      1883000,
+      1900000,
+      1917000,
+      1933000,
+      1950000,
+      1967000,
+      1983000
+    ],
+    "frameCount": 120,
+    "intervalUs": [
+      0,
+      1983000
+    ],
+    "status": "ANALYZED",
+    "metrics": [
+      {
+        "id": "A.frequency",
+        "region": "A",
+        "kind": "frequency",
+        "unit": "Hz",
+        "value": 8.270950507573284,
+        "reason": null,
+        "interpretation": "optical-baseband",
+        "interval95": [
+          8.269399166667418,
+          8.275024042472626
+        ],
+        "systematicDeg": null
+      },
+      {
+        "id": "A.peak-component",
+        "region": "A",
+        "kind": "peak-component",
+        "unit": "analysis-px",
+        "value": 0.634337884444952,
+        "reason": null,
+        "interpretation": "observed",
+        "interval95": [
+          0.6274249788897481,
+          0.6403774140809039
+        ],
+        "systematicDeg": null
+      },
+      {
+        "id": "B.frequency",
+        "region": "B",
+        "kind": "frequency",
+        "unit": "Hz",
+        "value": 8.268704843654954,
+        "reason": null,
+        "interpretation": "optical-baseband",
+        "interval95": [
+          8.266545982619293,
+          8.272141923124405
+        ],
+        "systematicDeg": null
+      },
+      {
+        "id": "B.peak-component",
+        "region": "B",
+        "kind": "peak-component",
+        "unit": "analysis-px",
+        "value": 0.6329000977359835,
+        "reason": null,
+        "interpretation": "observed",
+        "interval95": [
+          0.6272403765986605,
+          0.6394721963923707
+        ],
+        "systematicDeg": null
+      },
+      {
+        "id": "relative-phase",
+        "region": null,
+        "kind": "relative-phase",
+        "unit": "deg",
+        "value": 40.97536563354822,
+        "reason": null,
+        "interpretation": "observed",
+        "interval95": [
+          39.94957525977493,
+          42.00115600732151
+        ],
+        "systematicDeg": 34.47680422104232
+      }
+    ],
+    "limitations": [
+      "Displacement is projected in the oriented image plane, in analysis pixels.",
+      "Cross-modal association may reflect shared excitation.",
+      "Intervals are nominal and depend on the noise model and recording.",
+      "AUDIO_ABSENT",
+      "Image-plane motion may contain camera motion."
+    ],
+    "stageMs": {
+      "decode and luma conversion": 36.100000001490116,
+      "native audio decode": 0,
+      "analysis wall time": 123.5,
+      "anchor": 0,
+      "native audio spectrum": 0.10000000149011612,
+      "tracking": 28.299999997019768,
+      "tone discovery and significance": 25.300000000745058,
+      "acoustic association": 0.10000000149011612,
+      "joint bootstrap": 10.800000000745058,
+      "spatial lock-in": 29.300000000745058,
+      "paired phase bootstrap": 8.5
+    }
+  },
+  "b": {
+    "contract": "sonophase.product.v1",
+    "version": "0.1.0",
+    "mediaId": "sha256:be5d272073a321194e62eff4fd1b595f8bdcc399b533964e989d49c253357a04",
+    "settings": {
+      "window": {
+        "startIndex": 0,
+        "endIndex": 119
+      },
+      "regions": [
+        {
+          "id": "A",
+          "role": "probe",
+          "rect": {
+            "x": 0.16,
+            "y": 0.12,
+            "width": 0.44,
+            "height": 0.29
+          }
+        },
+        {
+          "id": "B",
+          "role": "probe",
+          "rect": {
+            "x": 0.16,
+            "y": 0.59,
+            "width": 0.44,
+            "height": 0.27
+          }
+        }
+      ]
+    },
+    "revision": 2,
+    "timing": "decoded-pts",
+    "size": {
+      "width": 160,
+      "height": 96
+    },
+    "sourceSize": {
+      "width": 160,
+      "height": 96
+    },
+    "timestampsUs": [
+      0,
+      17000,
+      33000,
+      50000,
+      67000,
+      83000,
+      100000,
+      117000,
+      133000,
+      150000,
+      167000,
+      183000,
+      200000,
+      217000,
+      233000,
+      250000,
+      267000,
+      283000,
+      300000,
+      317000,
+      333000,
+      350000,
+      367000,
+      383000,
+      400000,
+      417000,
+      433000,
+      450000,
+      467000,
+      483000,
+      500000,
+      517000,
+      533000,
+      550000,
+      567000,
+      583000,
+      600000,
+      617000,
+      633000,
+      650000,
+      667000,
+      683000,
+      700000,
+      717000,
+      733000,
+      750000,
+      767000,
+      783000,
+      800000,
+      817000,
+      833000,
+      850000,
+      867000,
+      883000,
+      900000,
+      917000,
+      933000,
+      950000,
+      967000,
+      983000,
+      1000000,
+      1017000,
+      1033000,
+      1050000,
+      1067000,
+      1083000,
+      1100000,
+      1117000,
+      1133000,
+      1150000,
+      1167000,
+      1183000,
+      1200000,
+      1217000,
+      1233000,
+      1250000,
+      1267000,
+      1283000,
+      1300000,
+      1317000,
+      1333000,
+      1350000,
+      1367000,
+      1383000,
+      1400000,
+      1417000,
+      1433000,
+      1450000,
+      1467000,
+      1483000,
+      1500000,
+      1517000,
+      1533000,
+      1550000,
+      1567000,
+      1583000,
+      1600000,
+      1617000,
+      1633000,
+      1650000,
+      1667000,
+      1683000,
+      1700000,
+      1717000,
+      1733000,
+      1750000,
+      1767000,
+      1783000,
+      1800000,
+      1817000,
+      1833000,
+      1850000,
+      1867000,
+      1883000,
+      1900000,
+      1917000,
+      1933000,
+      1950000,
+      1967000,
+      1983000
+    ],
+    "frameCount": 120,
+    "intervalUs": [
+      0,
+      1983000
+    ],
+    "status": "ANALYZED",
+    "metrics": [
+      {
+        "id": "A.frequency",
+        "region": "A",
+        "kind": "frequency",
+        "unit": "Hz",
+        "value": 11.428494614786427,
+        "reason": null,
+        "interpretation": "optical-baseband",
+        "interval95": [
+          11.425452450875245,
+          11.430706342181166
+        ],
+        "systematicDeg": null
+      },
+      {
+        "id": "A.peak-component",
+        "region": "A",
+        "kind": "peak-component",
+        "unit": "analysis-px",
+        "value": 0.626193611030152,
+        "reason": null,
+        "interpretation": "observed",
+        "interval95": [
+          0.6189597455760373,
+          0.6325942947502426
+        ],
+        "systematicDeg": null
+      },
+      {
+        "id": "B.frequency",
+        "region": "B",
+        "kind": "frequency",
+        "unit": "Hz",
+        "value": 11.429654620134453,
+        "reason": null,
+        "interpretation": "optical-baseband",
+        "interval95": [
+          11.428071797101161,
+          11.432800833367942
+        ],
+        "systematicDeg": null
+      },
+      {
+        "id": "B.peak-component",
+        "region": "B",
+        "kind": "peak-component",
+        "unit": "analysis-px",
+        "value": 0.6263434617517005,
+        "reason": null,
+        "interpretation": "observed",
+        "interval95": [
+          0.6195335967267974,
+          0.6328047497885823
+        ],
+        "systematicDeg": null
+      },
+      {
+        "id": "relative-phase",
+        "region": null,
+        "kind": "relative-phase",
+        "unit": "deg",
+        "value": 41.40448069952913,
+        "reason": null,
+        "interpretation": "observed",
+        "interval95": [
+          40.733827401036514,
+          42.07513399802175
+        ],
+        "systematicDeg": 47.63877755216237
+      }
+    ],
+    "limitations": [
+      "Displacement is projected in the oriented image plane, in analysis pixels.",
+      "Cross-modal association may reflect shared excitation.",
+      "Intervals are nominal and depend on the noise model and recording.",
+      "AUDIO_ABSENT",
+      "Image-plane motion may contain camera motion."
+    ],
+    "stageMs": {
+      "decode and luma conversion": 34.20000000298023,
+      "native audio decode": 0,
+      "analysis wall time": 119.89999999850988,
+      "anchor": 0.10000000149011612,
+      "native audio spectrum": 0.09999999776482582,
+      "tracking": 28.5,
+      "tone discovery and significance": 23.600000001490116,
+      "acoustic association": 0.10000000149011612,
+      "joint bootstrap": 11.300000000745058,
+      "spatial lock-in": 27.400000002235174,
+      "paired phase bootstrap": 9
+    }
+  },
+  "compare": {
+    "outcome": "SHIFT_DETECTED",
+    "beforeRevision": 1,
+    "afterRevision": 2,
+    "differenceHz": 3.156637369228374,
+    "phaseDifferenceDeg": 0.4291150659809091,
+    "phaseIntervalOffsets95Deg": [
+      -1.17540423516607,
+      1.17540423516607
+    ],
+    "phaseSystematicDeg": 82.1155817732047,
+    "interval95Hz": [
+      3.151819641010489,
+      3.159610963413815
+    ],
+    "reasons": [
+      "Uncertainty uses independent take resampling."
+    ]
+  },
+  "linked": {
+    "relativeUs": 100000,
+    "before": {
+      "index": 6,
+      "ptsUs": 100000,
+      "durationUs": 17000
+    },
+    "after": {
+      "index": 9,
+      "ptsUs": 150000,
+      "durationUs": 17000
+    }
+  },
+  "explanation": {
+    "status": "DETERMINISTIC",
+    "requested": "deterministic",
+    "source": null,
+    "implementation": "deterministic",
+    "reason": null,
+    "revisions": [
+      1,
+      2
+    ],
+    "model": null,
+    "claims": [
+      {
+        "template": "COMPARE",
+        "evidence": [
+          {
+            "id": "d",
+            "value": 3.156637369228374,
+            "unit": "Hz"
+          }
+        ]
+      },
+      {
+        "template": "INTERPRETATION",
+        "evidence": [
+          {
+            "id": "t1m1",
+            "value": 8.270950507573284,
+            "unit": "Hz"
+          }
+        ]
+      },
+      {
+        "template": "INTERPRETATION",
+        "evidence": [
+          {
+            "id": "t1m2",
+            "value": 0.634337884444952,
+            "unit": "analysis-px"
+          }
+        ]
+      },
+      {
+        "template": "INTERPRETATION",
+        "evidence": [
+          {
+            "id": "t1m3",
+            "value": 8.268704843654954,
+            "unit": "Hz"
+          }
+        ]
+      },
+      {
+        "template": "INTERPRETATION",
+        "evidence": [
+          {
+            "id": "t1m4",
+            "value": 0.6329000977359835,
+            "unit": "analysis-px"
+          }
+        ]
+      },
+      {
+        "template": "INTERPRETATION",
+        "evidence": [
+          {
+            "id": "t1m5",
+            "value": 40.97536563354822,
+            "unit": "deg"
+          }
+        ]
+      }
+    ]
+  },
+  "denied": {
+    "status": "DECLINED",
+    "requested": "cloud",
+    "source": null,
+    "implementation": "deterministic",
+    "reason": "CONSENT_REQUIRED",
+    "revisions": [
+      1,
+      2
+    ],
+    "model": null,
+    "claims": [
+      {
+        "template": "COMPARE",
+        "evidence": [
+          {
+            "id": "d",
+            "value": 3.156637369228374,
+            "unit": "Hz"
+          }
+        ]
+      },
+      {
+        "template": "INTERPRETATION",
+        "evidence": [
+          {
+            "id": "t1m1",
+            "value": 8.270950507573284,
+            "unit": "Hz"
+          }
+        ]
+      },
+      {
+        "template": "INTERPRETATION",
+        "evidence": [
+          {
+            "id": "t1m2",
+            "value": 0.634337884444952,
+            "unit": "analysis-px"
+          }
+        ]
+      },
+      {
+        "template": "INTERPRETATION",
+        "evidence": [
+          {
+            "id": "t1m3",
+            "value": 8.268704843654954,
+            "unit": "Hz"
+          }
+        ]
+      },
+      {
+        "template": "INTERPRETATION",
+        "evidence": [
+          {
+            "id": "t1m4",
+            "value": 0.6329000977359835,
+            "unit": "analysis-px"
+          }
+        ]
+      },
+      {
+        "template": "INTERPRETATION",
+        "evidence": [
+          {
+            "id": "t1m5",
+            "value": 40.97536563354822,
+            "unit": "deg"
+          }
+        ]
+      }
+    ]
+  },
+  "jsonMatches": true,
+  "hasCsv": true,
+  "hasMarkdown": true,
+  "previewBytes": 532,
+  "privateExcluded": true,
+  "history": {
+    "countSaved": 1,
+    "sameSettings": true,
+    "stillOriginal": true
+  },
+  "fieldCoverage": 0.24420572916666666,
+  "identity": true,
+  "unchangedMasked": true,
+  "changed": true,
+  "video": {
+    "sidecar": {
+      "sourceId": "sha256:a28f259b11b274af30c345b7d171a86fd8e8322360592cd48585ac431df88cae",
+      "startIndex": 3,
+      "endIndex": 12,
+      "sourceStartPtsUs": 50000,
+      "timestampsUs": [
+        0,
+        17000,
+        33000,
+        50000,
+        67000,
+        83000,
+        100000,
+        117000,
+        133000,
+        150000
+      ],
+      "durationsUs": [
+        17000,
+        16000,
+        17000,
+        17000,
+        16000,
+        17000,
+        17000,
+        16000,
+        17000,
+        17000
+      ],
+      "codec": "vp9",
+      "container": "webm",
+      "audio": "silent",
+      "width": 160,
+      "height": 96,
+      "audioCodec": null,
+      "audioSampleRate": null,
+      "audioChannels": null,
+      "audioFirstSourcePtsUs": null,
+      "displayOrientation": 0,
+      "engineContract": "sonophase.product.v1",
+      "revision": 1,
+      "requestedGain": 8,
+      "effectiveGains": [
+        5.910452761927758,
+        5.910452761927758,
+        5.910452761927758,
+        5.910452761927758,
+        5.910452761927758,
+        5.910452761927758,
+        5.910452761927758,
+        5.910452761927758,
+        5.910452761927758,
+        5.910452761927758
+      ],
+      "supportedCoverage": [
+        0.10084635416666667,
+        0.10084635416666667,
+        0.10794270833333333,
+        0.1080078125,
+        0.1015625,
+        0.101953125,
+        0.1138671875,
+        0.10188802083333333,
+        0.10071614583333334,
+        0.10787760416666667
+      ],
+      "frequencyInterpretation": "observed-baseband",
+      "settings": {
+        "window": {
+          "startIndex": 0,
+          "endIndex": 119
+        },
+        "regions": [
+          {
+            "id": "A",
+            "role": "probe",
+            "rect": {
+              "x": 0.16,
+              "y": 0.12,
+              "width": 0.44,
+              "height": 0.29
+            }
+          },
+          {
+            "id": "B",
+            "role": "probe",
+            "rect": {
+              "x": 0.16,
+              "y": 0.59,
+              "width": 0.44,
+              "height": 0.27
+            }
+          }
+        ]
+      }
+    },
+    "actualTiming": [
+      0,
+      17000,
+      33000,
+      50000,
+      67000,
+      83000,
+      100000,
+      117000,
+      133000,
+      150000
+    ]
+  }
+}

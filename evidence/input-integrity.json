@@ -1,0 +1,12 @@
+{
+  "manifestEntries": 54,
+  "manifestMismatch": [],
+  "originalCorrectionEntries": 40,
+  "originalCorrectionMismatch": [],
+  "immutableInputsCopied": 11,
+  "copiedInputMismatch": [],
+  "typescriptReferenceExact": true,
+  "attachedMasterExact": true,
+  "phaseWitnessHead": "77e2cd1586911cd31a7336858c5fe4c5d5817982",
+  "phaseWitnessWorktreeStatusCompared": "unchanged"
+}

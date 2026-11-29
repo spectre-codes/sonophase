@@ -1,0 +1,574 @@
+{
+    "frames": [
+        {
+            "best_effort_timestamp_time": "0.000000",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.041667",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.083333",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.125000",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.166667",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.208333",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.250000",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.291667",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.333333",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.375000",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.416667",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.458333",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.500000",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.541667",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.583333",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.625000",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.666667",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.708333",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.750000",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.791667",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.833333",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.875000",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.916667",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "0.958333",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.000000",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.041667",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.083333",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.125000",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.166667",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.208333",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.250000",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.291667",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.333333",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.375000",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.416667",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.458333",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.500000",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.541667",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.583333",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.625000",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.666667",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.708333",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.750000",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.791667",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.833333",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.875000",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.916667",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        },
+        {
+            "best_effort_timestamp_time": "1.958333",
+            "pict_type": "?",
+            "side_data_list": [
+                {
+                    "side_data_type": "3x3 displaymatrix",
+                    "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+                    "rotation": 90
+                }
+            ]
+        }
+    ],
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "has_b_frames": 2,
+            "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+            },
+            "tags": {
+                "language": "und",
+                "handler_name": "VideoHandler"
+            },
+            "side_data_list": [
+                {
+                    "rotation": 90
+                }
+            ]
+        }
+    ]
+}

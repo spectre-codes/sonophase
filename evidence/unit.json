@@ -1,0 +1,664 @@
+{
+  "numTotalTestSuites": 10,
+  "numPassedTestSuites": 10,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 53,
+  "numPassedTests": 53,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1795958833787,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an untrusted response outside its schema or evidence",
+          "status": "passed",
+          "title": "rejects an untrusted response outside its schema or evidence",
+          "duration": 1.0753239999999948,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an untrusted response outside its schema or evidence",
+          "status": "passed",
+          "title": "rejects an untrusted response outside its schema or evidence",
+          "duration": 0.16262199999999893,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an untrusted response outside its schema or evidence",
+          "status": "passed",
+          "title": "rejects an untrusted response outside its schema or evidence",
+          "duration": 0.10771000000001152,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an untrusted response outside its schema or evidence",
+          "status": "passed",
+          "title": "rejects an untrusted response outside its schema or evidence",
+          "duration": 0.5682639999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an untrusted response outside its schema or evidence",
+          "status": "passed",
+          "title": "rejects an untrusted response outside its schema or evidence",
+          "duration": 0.3177559999999886,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an untrusted response outside its schema or evidence",
+          "status": "passed",
+          "title": "rejects an untrusted response outside its schema or evidence",
+          "duration": 0.09153499999999326,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an untrusted response outside its schema or evidence",
+          "status": "passed",
+          "title": "rejects an untrusted response outside its schema or evidence",
+          "duration": 0.1070009999999968,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an untrusted response outside its schema or evidence",
+          "status": "passed",
+          "title": "rejects an untrusted response outside its schema or evidence",
+          "duration": 0.08156100000000777,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an untrusted response outside its schema or evidence",
+          "status": "passed",
+          "title": "rejects an untrusted response outside its schema or evidence",
+          "duration": 0.4096360000000061,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an untrusted response outside its schema or evidence",
+          "status": "passed",
+          "title": "rejects an untrusted response outside its schema or evidence",
+          "duration": 0.11842300000000705,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an untrusted response outside its schema or evidence",
+          "status": "passed",
+          "title": "rejects an untrusted response outside its schema or evidence",
+          "duration": 0.0972940000000051,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an untrusted response outside its schema or evidence",
+          "status": "passed",
+          "title": "rejects an untrusted response outside its schema or evidence",
+          "duration": 0.05987900000000934,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an untrusted response outside its schema or evidence",
+          "status": "passed",
+          "title": "rejects an untrusted response outside its schema or evidence",
+          "duration": 0.05457199999999318,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an untrusted response outside its schema or evidence",
+          "status": "passed",
+          "title": "rejects an untrusted response outside its schema or evidence",
+          "duration": 0.058068999999989046,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects an untrusted response outside its schema or evidence",
+          "status": "passed",
+          "title": "rejects an untrusted response outside its schema or evidence",
+          "duration": 0.043742999999992094,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "requires an exact, current, single-use preview and sends only its canonical evidence",
+          "status": "passed",
+          "title": "requires an exact, current, single-use preview and sends only its canonical evidence",
+          "duration": 4.857898000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects unexpected response sources and never hands a test transport a private frame",
+          "status": "passed",
+          "title": "rejects unexpected response sources and never hands a test transport a private frame",
+          "duration": 0.777148000000011,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects unexpected response sources and never hands a test transport a private frame",
+          "status": "passed",
+          "title": "rejects unexpected response sources and never hands a test transport a private frame",
+          "duration": 0.2290179999999964,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects unexpected response sources and never hands a test transport a private frame",
+          "status": "passed",
+          "title": "rejects unexpected response sources and never hands a test transport a private frame",
+          "duration": 0.200807999999995,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects unexpected response sources and never hands a test transport a private frame",
+          "status": "passed",
+          "title": "rejects unexpected response sources and never hands a test transport a private frame",
+          "duration": 0.19688100000000475,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "invalidates outstanding responses and does not route unavailable local requests to the cloud",
+          "status": "passed",
+          "title": "invalidates outstanding responses and does not route unavailable local requests to the cloud",
+          "duration": 51.91232699999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "does not allow a citation to a null, non-finite or unexpected-unit metric",
+          "status": "passed",
+          "title": "does not allow a citation to a null, non-finite or unexpected-unit metric",
+          "duration": 0.33561000000000263,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1795958836587,
+      "endTime": 1795958836649.3357,
+      "status": "passed",
+      "message": "",
+      "name": "./test/assistant.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "preserves the source coordinate frame through crop, letterbox, zoom and pan",
+          "status": "passed",
+          "title": "preserves the source coordinate frame through crop, letterbox, zoom and pan",
+          "duration": 1.380400999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "uses nonuniform exact presentation stamps and reports linked sessions outside the range",
+          "status": "passed",
+          "title": "uses nonuniform exact presentation stamps and reports linked sessions outside the range",
+          "duration": 0.5351249999999936,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1795958836858,
+      "endTime": 1795958836860.5352,
+      "status": "passed",
+      "message": "",
+      "name": "./test/geometry.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "media timing and admission"
+          ],
+          "fullName": "media timing and admission distinguishes regular and irregular exact timestamps",
+          "status": "passed",
+          "title": "distinguishes regular and irregular exact timestamps",
+          "duration": 0.9785559999999975,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "media timing and admission"
+          ],
+          "fullName": "media timing and admission rejects duplicate, reversed and non-integer timestamps",
+          "status": "passed",
+          "title": "rejects duplicate, reversed and non-integer timestamps",
+          "duration": 0.2851659999999896,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "media timing and admission"
+          ],
+          "fullName": "media timing and admission rejects oversized media before decoding",
+          "status": "passed",
+          "title": "rejects oversized media before decoding",
+          "duration": 36.298585,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "media timing and admission"
+          ],
+          "fullName": "media timing and admission rejects invalid assumed frame periods",
+          "status": "passed",
+          "title": "rejects invalid assumed frame periods",
+          "duration": 0.2638809999999978,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1795958836736,
+      "endTime": 1795958836774.264,
+      "status": "passed",
+      "message": "",
+      "name": "./test/media-timing.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "photometric pyramidal tracking and split-half reference"
+          ],
+          "fullName": "photometric pyramidal tracking and split-half reference recovers signed two-dimensional displacement through orientation, gain, and offset",
+          "status": "passed",
+          "title": "recovers signed two-dimensional displacement through orientation, gain, and offset",
+          "duration": 62.41617600000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "photometric pyramidal tracking and split-half reference"
+          ],
+          "fullName": "photometric pyramidal tracking and split-half reference discloses aperture ambiguity and rejects low texture and occlusion",
+          "status": "passed",
+          "title": "discloses aperture ambiguity and rejects low texture and occlusion",
+          "duration": 8.395219999999995,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "photometric pyramidal tracking and split-half reference"
+          ],
+          "fullName": "photometric pyramidal tracking and split-half reference stabilizes independent static halves and rejects local contamination",
+          "status": "passed",
+          "title": "stabilizes independent static halves and rejects local contamination",
+          "duration": 32.64003099999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "temporal-first field and source-resolution inverse warp"
+          ],
+          "fullName": "temporal-first field and source-resolution inverse warp recovers vector phasors on exact irregular timestamps and rejects pure flicker for reveal",
+          "status": "passed",
+          "title": "recovers vector phasors on exact irregular timestamps and rejects pure flicker for reveal",
+          "duration": 92.124111,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "temporal-first field and source-resolution inverse warp"
+          ],
+          "fullName": "temporal-first field and source-resolution inverse warp withholds dense reveal when the sparse tracker sees large nonlinear motion",
+          "status": "passed",
+          "title": "withholds dense reveal when the sparse tracker sees large nonlinear motion",
+          "duration": 34.14048300000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "temporal-first field and source-resolution inverse warp"
+          ],
+          "fullName": "temporal-first field and source-resolution inverse warp preserves traveling-wave phase by default and applies signed deskew only by explicit calibration",
+          "status": "passed",
+          "title": "preserves traveling-wave phase by default and applies signed deskew only by explicit calibration",
+          "duration": 56.475483,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "temporal-first field and source-resolution inverse warp"
+          ],
+          "fullName": "temporal-first field and source-resolution inverse warp traces a supported nodal path inside significant opposing lobes",
+          "status": "passed",
+          "title": "traces a supported nodal path inside significant opposing lobes",
+          "duration": 57.330641000000014,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "temporal-first field and source-resolution inverse warp"
+          ],
+          "fullName": "temporal-first field and source-resolution inverse warp renders sampled color frames only and preserves every unsupported pixel",
+          "status": "passed",
+          "title": "renders sampled color frames only and preserves every unsupported pixel",
+          "duration": 389.98216599999995,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "temporal-first field and source-resolution inverse warp"
+          ],
+          "fullName": "temporal-first field and source-resolution inverse warp maps shared modulation while withholding stationary and unsupported audio association",
+          "status": "passed",
+          "title": "maps shared modulation while withholding stationary and unsupported audio association",
+          "duration": 147.50708199999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "temporal-first field and source-resolution inverse warp"
+          ],
+          "fullName": "temporal-first field and source-resolution inverse warp abstains on insufficient or singular timing support and honors canceled jobs",
+          "status": "passed",
+          "title": "abstains on insufficient or singular timing support and honors canceled jobs",
+          "duration": 1.901787000000013,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1795958835604,
+      "endTime": 1795958836487.9019,
+      "status": "passed",
+      "message": "",
+      "name": "./test/optics.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "exact-time tone discovery, signed phase, and bootstrap"
+          ],
+          "fullName": "exact-time tone discovery, signed phase, and bootstrap agrees with the direct complex transform below 1e-10",
+          "status": "passed",
+          "title": "agrees with the direct complex transform below 1e-10",
+          "duration": 1.4637419999999963,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "exact-time tone discovery, signed phase, and bootstrap"
+          ],
+          "fullName": "exact-time tone discovery, signed phase, and bootstrap detects blind 0.45 px motion at 10 Hz",
+          "status": "passed",
+          "title": "detects blind 0.45 px motion at 10 Hz",
+          "duration": 49.415198000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "exact-time tone discovery, signed phase, and bootstrap"
+          ],
+          "fullName": "exact-time tone discovery, signed phase, and bootstrap detects blind 0.45 px motion at 10.25 Hz",
+          "status": "passed",
+          "title": "detects blind 0.45 px motion at 10.25 Hz",
+          "duration": 30.718245999999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "exact-time tone discovery, signed phase, and bootstrap"
+          ],
+          "fullName": "exact-time tone discovery, signed phase, and bootstrap detects blind 0.45 px motion at 12.103 Hz",
+          "status": "passed",
+          "title": "detects blind 0.45 px motion at 12.103 Hz",
+          "duration": 29.48272,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "exact-time tone discovery, signed phase, and bootstrap"
+          ],
+          "fullName": "exact-time tone discovery, signed phase, and bootstrap detects blind 0.45 px motion at 14.2 Hz",
+          "status": "passed",
+          "title": "detects blind 0.45 px motion at 14.2 Hz",
+          "duration": 29.71314600000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "exact-time tone discovery, signed phase, and bootstrap"
+          ],
+          "fullName": "exact-time tone discovery, signed phase, and bootstrap detects blind 0.45 px motion at 23.5 Hz",
+          "status": "passed",
+          "title": "detects blind 0.45 px motion at 23.5 Hz",
+          "duration": 30.170552999999984,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "exact-time tone discovery, signed phase, and bootstrap"
+          ],
+          "fullName": "exact-time tone discovery, signed phase, and bootstrap detects real VFR data with missing samples and changed time origin",
+          "status": "passed",
+          "title": "detects real VFR data with missing samples and changed time origin",
+          "duration": 20.67996099999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "exact-time tone discovery, signed phase, and bootstrap"
+          ],
+          "fullName": "exact-time tone discovery, signed phase, and bootstrap retains multiple discovery peaks and labels only the global test winner detected",
+          "status": "passed",
+          "title": "retains multiple discovery peaks and labels only the global test winner detected",
+          "duration": 42.27241299999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "exact-time tone discovery, signed phase, and bootstrap"
+          ],
+          "fullName": "exact-time tone discovery, signed phase, and bootstrap withholds constant, linear-trend, and insufficient-timing measurements",
+          "status": "passed",
+          "title": "withholds constant, linear-trend, and insufficient-timing measurements",
+          "duration": 2.7599629999999706,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "exact-time tone discovery, signed phase, and bootstrap"
+          ],
+          "fullName": "exact-time tone discovery, signed phase, and bootstrap re-estimates both frequency and wrap-safe paired phase in each bootstrap replicate",
+          "status": "passed",
+          "title": "re-estimates both frequency and wrap-safe paired phase in each bootstrap replicate",
+          "duration": 83.10798,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "exact-time tone discovery, signed phase, and bootstrap"
+          ],
+          "fullName": "exact-time tone discovery, signed phase, and bootstrap withholds phase for a near-zero trace at the detected primary frequency",
+          "status": "passed",
+          "title": "withholds phase for a near-zero trace at the detected primary frequency",
+          "duration": 42.19184100000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "native PCM and conditional optical–audio association"
+          ],
+          "fullName": "native PCM and conditional optical–audio association keeps native 44100 Hz PCM, avoids downmix cancellation and decimation aliases",
+          "status": "passed",
+          "title": "keeps native 44100 Hz PCM, avoids downmix cancellation and decimation aliases",
+          "duration": 94.599335,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "native PCM and conditional optical–audio association"
+          ],
+          "fullName": "native PCM and conditional optical–audio association keeps native 48000 Hz PCM, avoids downmix cancellation and decimation aliases",
+          "status": "passed",
+          "title": "keeps native 48000 Hz PCM, avoids downmix cancellation and decimation aliases",
+          "duration": 99.762066,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "native PCM and conditional optical–audio association"
+          ],
+          "fullName": "native PCM and conditional optical–audio association distinguishes associated modulation from independent modulation and never infers a radiating component",
+          "status": "passed",
+          "title": "distinguishes associated modulation from independent modulation and never infers a radiating component",
+          "duration": 519.732417,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": [
+            "native PCM and conditional optical–audio association"
+          ],
+          "fullName": "native PCM and conditional optical–audio association preserves optical baseband on collisions and known exposure failures, including negative aliases",
+          "status": "passed",
+          "title": "preserves optical baseband on collisions and known exposure failures, including negative aliases",
+          "duration": 432.14318000000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1795958833959,
+      "endTime": 1795958835468.143,
+      "status": "passed",
+      "message": "",
+      "name": "./test/statistics.test.ts"
+    }
+  ]
+}
