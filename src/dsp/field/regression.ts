@@ -63,21 +63,24 @@ export interface TemporalField {
   valid: Uint8Array;
 }
 
+export function makeTemporalWorkspace(count: number) {
+  const array = () => new Float64Array(count);
+  return { mean: array(), trend: array(), real: array(), sine: array(), coefficientVariance: array(),
+    valid: new Uint8Array(count), projection: [array(), array(), array(), array()] };
+}
+
 export function regressPixels(
   batch: OpticalBatch, frequencyHz: number, originUs: number, start: number, end: number,
   hann: boolean, stabilization?: StabilizationResult, signal?: AbortSignal,
+  workspace = makeTemporalWorkspace(batch.width * batch.height),
 ): TemporalField | null {
   const { width, height, lumaPixels, timestampsUs } = batch;
   const basis = design(timestampsUs, start, end, originUs, frequencyHz, hann);
   if (!basis) return null;
   const count = width * height;
-  const mean = new Float64Array(count);
-  const trend = new Float64Array(count);
-  const real = new Float64Array(count);
-  const sine = new Float64Array(count);
-  const coefficientVariance = new Float64Array(count);
-  const valid = new Uint8Array(count).fill(1);
-  const projection = Array.from({ length: 4 }, () => new Float64Array(count));
+  const { mean, trend, real, sine, coefficientVariance, valid, projection } = workspace;
+  for (const layer of [mean, trend, real, sine, coefficientVariance, ...projection]) layer.fill(0);
+  valid.fill(1);
   const span = timestampsUs[end - 1] - timestampsUs[start];
   const [offsetOperator, trendOperator, realOperator, sineOperator] = basis.operators;
   for (let j = 0; j < end - start; j++) {

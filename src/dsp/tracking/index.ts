@@ -80,11 +80,11 @@ export function validBounds(bounds: PixelBounds, width: number, height: number, 
     x + w <= width - margin && y + h <= height - margin;
 }
 
-function downsample(image: Image): Image {
+function downsample(image: Image, workspace?: Float32Array): Image {
   const { width, height, pixels } = image;
   const reducedWidth = Math.ceil(width / 2);
   const reducedHeight = Math.ceil(height / 2);
-  const reduced = new Float32Array(reducedWidth * reducedHeight);
+  const reduced = workspace ?? new Float32Array(reducedWidth * reducedHeight);
   for (let r = 0; r < height; r += 2) {
     const top = Math.max(r - 1, 0) * width;
     const middle = r * width;
@@ -163,11 +163,10 @@ function prepare(image: Image, bounds: PixelBounds): Template | TrackingFailure 
 }
 
 function fit(
-  template: Template, image: Image, initialX: number, initialY: number, maxDisplacement: number,
+  template: Template, image: Image, initialX: number, initialY: number, maxDisplacement: number, samples: Float64Array,
 ): Match | TrackingFailure {
   const { bounds, values, energy, gx, gy, xx, xy, yy, strong, mode, axis } = template;
   const { pixels, width, height } = image;
-  const samples = new Float64Array(values.length);
   const det = xx * yy - xy ** 2;
   let dx = initialX;
   let dy = initialY;
@@ -272,8 +271,10 @@ export function trackRegion(batch: OpticalBatch, bounds: PixelBounds, signal?: A
     return trace;
   }
   let coarse: Template | TrackingFailure = 'PATCH_OUTSIDE_BOUNDS';
+  let reducedPixels: Float32Array | undefined;
   if (bounds.width >= 16 && bounds.height >= 16) {
     const reduced = downsample(reference);
+    reducedPixels = reduced.pixels as Float32Array;
     const x = Math.max(2, Math.floor(bounds.x / 2));
     const y = Math.max(2, Math.floor(bounds.y / 2));
     coarse = prepare(reduced, {
@@ -289,6 +290,8 @@ export function trackRegion(batch: OpticalBatch, bounds: PixelBounds, signal?: A
   trace.dyPx[0] = 0;
   trace.valid[0] = 1;
   trace.usableFrames = 1;
+  const fineSamples = new Float64Array(fine.values.length);
+  const coarseSamples = typeof coarse === 'string' ? null : new Float64Array(coarse.values.length);
   let lastX = 0;
   let lastY = 0;
   let squaredResidual = 0;
@@ -297,15 +300,15 @@ export function trackRegion(batch: OpticalBatch, bounds: PixelBounds, signal?: A
     const image = { width, height, pixels: lumaPixels.subarray(frame * frameSize, (frame + 1) * frameSize) };
     let initialX = lastX;
     let initialY = lastY;
-    if (typeof coarse !== 'string') {
-      const coarseMatch = fit(coarse, downsample(image), lastX / 2, lastY / 2, 4);
+    if (typeof coarse !== 'string' && coarseSamples) {
+      const coarseMatch = fit(coarse, downsample(image, reducedPixels), lastX / 2, lastY / 2, 4, coarseSamples);
       if (typeof coarseMatch !== 'string') {
         initialX = 2 * coarseMatch.dx;
         initialY = 2 * coarseMatch.dy;
       }
     }
-    let match = fit(fine, image, initialX, initialY, 8);
-    if (typeof match === 'string' && (initialX || initialY)) match = fit(fine, image, 0, 0, 8);
+    let match = fit(fine, image, initialX, initialY, 8, fineSamples);
+    if (typeof match === 'string' && (initialX || initialY)) match = fit(fine, image, 0, 0, 8, fineSamples);
     if (typeof match === 'string') {
       trace.reasons[frame] = match;
       continue;

@@ -2,7 +2,7 @@ import { evaluateWelch, type WelchAudio } from '../acoustic/index.js';
 import type { StabilizationResult } from '../stabilization/index.js';
 import { validBounds, validOpticalBatch, type OpticalBatch, type PixelBounds } from '../tracking/index.js';
 import { applyPhaseDeskew, resolveRollingShutter, type RollingShutterOptions, type RollingShutterResult } from './calibration.js';
-import { regressPixels, type TemporalField } from './regression.js';
+import { makeTemporalWorkspace, regressPixels, type TemporalField } from './regression.js';
 import { traceNodalContours, type NodalContour } from './nodes.js';
 
 export { rollingShutterForPoints } from './calibration.js';
@@ -78,9 +78,8 @@ function newSpatialComponents(width: number, height: number): SpatialComponents 
   };
 }
 
-function gradient(mean: Float64Array, width: number, height: number) {
-  const x = new Float64Array(mean.length);
-  const y = new Float64Array(mean.length);
+function gradient(mean: Float64Array, width: number, height: number, scratch?: { x: Float64Array; y: Float64Array }) {
+  const { x, y } = scratch ?? { x: new Float64Array(mean.length), y: new Float64Array(mean.length) };
   for (let row = 2; row < height - 2; row++) {
     for (let column = 2; column < width - 2; column++) {
       const p = row * width + column;
@@ -105,10 +104,11 @@ function supportDomain(width: number, height: number, support?: readonly PixelBo
 
 function spatialize(
   time: TemporalField, output: SpatialComponents, domain: Uint8Array, signal?: AbortSignal,
+  gradientScratch?: { x: Float64Array; y: Float64Array },
 ): { valid: number; renderable: number; peakAmplitude: number } {
   const { width, height } = output;
   const { mean, real, imag, coefficientVariance, valid } = time;
-  const grad = gradient(mean, width, height);
+  const grad = gradient(mean, width, height, gradientScratch);
   let count = 0;
   let renderable = 0;
   let peakAmplitude = 0;
@@ -223,8 +223,11 @@ export function estimateField(batch: OpticalBatch, options: FieldOptions): Spati
   const computeDomain = options.support && strip && validBounds(strip, width, height)
     ? supportDomain(width, height, [...options.support, strip])
     : domain;
-  const time = regressPixels(batch, frequencyHz, referenceTimeUs, 0, timestampsUs.length, false, stabilization, signal);
-  const spatial = time ? spatialize(time, output, computeDomain, signal) : { valid: 0, renderable: 0, peakAmplitude: 0 };
+  const pixels = width * height;
+  const workspace = makeTemporalWorkspace(pixels);
+  const gradientScratch = { x: new Float64Array(pixels), y: new Float64Array(pixels) };
+  const time = regressPixels(batch, frequencyHz, referenceTimeUs, 0, timestampsUs.length, false, stabilization, signal, workspace);
+  const spatial = time ? spatialize(time, output, computeDomain, signal, gradientScratch) : { valid: 0, renderable: 0, peakAmplitude: 0 };
   const rollingShutter = resolveRollingShutter(output, frequencyHz, options.calibration);
   applyPhaseDeskew(rollingShutter, output, frequencyHz);
   if (computeDomain !== domain) {
@@ -246,7 +249,7 @@ export function estimateField(batch: OpticalBatch, options: FieldOptions): Spati
       }
     }
   }
-  const association = spatialAssociation(batch, options, output);
+  const association = spatialAssociation(batch, options, output, workspace, gradientScratch);
   return {
     ...output, referenceTimeUs, frequencyHz, timestampsUs,
     candidateId: options.candidateId ?? null,
@@ -268,7 +271,10 @@ export function estimateField(batch: OpticalBatch, options: FieldOptions): Spati
 type SpatialAssociation = Pick<SpatialField, 'coherenceRegime' | 'coherenceMap' | 'coherenceValidMask' |
   'coherenceSegmentCount' | 'coherenceThresholds'>;
 
-function spatialAssociation(batch: OpticalBatch, options: FieldOptions, field: SpatialComponents): SpatialAssociation {
+function spatialAssociation(
+  batch: OpticalBatch, options: FieldOptions, field: SpatialComponents,
+  workspace: ReturnType<typeof makeTemporalWorkspace>, gradientScratch: { x: Float64Array; y: Float64Array },
+): SpatialAssociation {
   const { welch, frequencyHz, stabilization, signal } = options;
   const unavailable: SpatialAssociation = {
     coherenceRegime: 'NO_AUDIO', coherenceMap: null, coherenceValidMask: null,
@@ -282,23 +288,28 @@ function spatialAssociation(batch: OpticalBatch, options: FieldOptions, field: S
   }
   const { width, height, renderMask, directionXY, amplitudeSigmaPx } = field;
   const size = width * height;
-  if (!renderMask.includes(1)) return { ...unavailable, coherenceRegime: 'INSUFFICIENT_SPATIAL_ASSOCIATION' };
+  const supported = new Uint32Array(renderMask.reduce((sum, included) => sum + included, 0));
+  if (!supported.length) return { ...unavailable, coherenceRegime: 'INSUFFICIENT_SPATIAL_ASSOCIATION' };
+  for (let p = 0, index = 0; p < size; p++) if (renderMask[p]) supported[index++] = p;
+  const fit = newSpatialComponents(width, height);
   const sliced = welch.segments.map(segment => {
     const { startIndex, endIndexExclusive } = segment;
     if (!Number.isInteger(startIndex) || !Number.isInteger(endIndexExclusive) ||
         startIndex < 0 || endIndexExclusive > batch.timestampsUs.length) return null;
-    const time = regressPixels(batch, frequencyHz, welch.originPtsUs, startIndex, endIndexExclusive, true, stabilization, signal);
+    const time = regressPixels(batch, frequencyHz, welch.originPtsUs, startIndex, endIndexExclusive, true, stabilization, signal, workspace);
     if (!time) return null;
-    const fit = newSpatialComponents(width, height);
-    spatialize(time, fit, renderMask, signal);
-    const values = new Float32Array(size * 2).fill(NaN);
-    for (let p = 0; p < size; p++) {
+    fit.validMask.fill(0);
+    fit.renderMask.fill(0);
+    spatialize(time, fit, renderMask, signal, gradientScratch);
+    const values = new Float32Array(supported.length * 2).fill(NaN);
+    for (let index = 0; index < supported.length; index++) {
+      const p = supported[index];
       if (!fit.validMask[p]) continue;
       // The whole-window direction fixes a common signed projection across overlapping segments.
       const x = directionXY[2 * p];
       const y = directionXY[2 * p + 1];
-      values[2 * p] = x * fit.uxRealPx[p] + y * fit.uyRealPx[p];
-      values[2 * p + 1] = x * fit.uxImagPx[p] + y * fit.uyImagPx[p];
+      values[2 * index] = x * fit.uxRealPx[p] + y * fit.uyRealPx[p];
+      values[2 * index + 1] = x * fit.uxImagPx[p] + y * fit.uyImagPx[p];
     }
     return values;
   });
@@ -307,15 +318,15 @@ function spatialAssociation(batch: OpticalBatch, options: FieldOptions, field: S
   const thresholds = new Float32Array(size).fill(NaN);
   const phasors = welch.segments.map(() => ({ real: NaN, imag: NaN }));
   let available = false;
-  for (let p = 0; p < size; p++) {
-    if (p % width === 0) signal?.throwIfAborted();
-    if (!renderMask[p]) continue;
+  for (let index = 0; index < supported.length; index++) {
+    if (index % width === 0) signal?.throwIfAborted();
+    const p = supported[index];
     let sumAmplitude = 0;
     let validSegments = 0;
     for (let k = 0; k < sliced.length; k++) {
       const samples = sliced[k];
-      const real = samples?.[2 * p] ?? NaN;
-      const imag = samples?.[2 * p + 1] ?? NaN;
+      const real = samples?.[2 * index] ?? NaN;
+      const imag = samples?.[2 * index + 1] ?? NaN;
       phasors[k].real = real;
       phasors[k].imag = imag;
       if (Number.isFinite(real) && Number.isFinite(imag)) {
