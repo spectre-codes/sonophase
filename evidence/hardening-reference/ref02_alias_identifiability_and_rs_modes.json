@@ -1,0 +1,188 @@
+{
+  "reference_test": "ref02_alias_identifiability_and_rs_modes",
+  "wall_ms": 627.02,
+  "case1_offbin_87_37hz_rs_strip": {
+    "status": "AUDIO_GUIDED_SUPER_NYQUIST_LOCKED",
+    "f_lock_hz": 87.37092,
+    "m": 1,
+    "s": 1,
+    "f_base_hz": 27.3721,
+    "coherence": {
+      "regime": "MODULATED_WELCH_MSC",
+      "gamma2": 0.9664,
+      "cv_aud": 0.3142,
+      "cv_opt": 0.3126
+    },
+    "rs_mode": "RS_CALIBRATED_SINGLE_PHASE_STRIP",
+    "rs_applied": true,
+    "rs_reject_reason": null,
+    "rs_est_ms": 11.9996,
+    "rs_bound_deg": null,
+    "rel_phase_deg": -179.799,
+    "amp_b_raw_px": 0.1542,
+    "amp_b_mtf_cal_px": 0.1902
+  },
+  "case2_offbin_92_63hz_true_pos65": {
+    "demod_92_63_correct_sign": {
+      "status": "AUDIO_GUIDED_SUPER_NYQUIST_LOCKED",
+      "f_lock_hz": 92.62893,
+      "m": 2,
+      "s": -1,
+      "f_base_hz": 27.3687,
+      "coherence": {
+        "regime": "MODULATED_WELCH_MSC",
+        "gamma2": 0.9676,
+        "cv_aud": 0.3146,
+        "cv_opt": 0.3119
+      },
+      "rs_mode": "RS_SUPPLIED_PARAMETER",
+      "rs_applied": true,
+      "rs_reject_reason": null,
+      "rs_est_ms": 12.0,
+      "rs_bound_deg": null,
+      "rel_phase_deg": 64.95,
+      "amp_b_raw_px": 0.1476,
+      "amp_b_mtf_cal_px": 0.1871
+    },
+    "demod_87_37_wrong_sign_flip": {
+      "status": "AUDIO_GUIDED_SUPER_NYQUIST_LOCKED",
+      "f_lock_hz": 87.37092,
+      "m": 1,
+      "s": 1,
+      "f_base_hz": 27.3721,
+      "coherence": {
+        "regime": "MODULATED_WELCH_MSC",
+        "gamma2": 0.969,
+        "cv_aud": 0.3142,
+        "cv_opt": 0.3119
+      },
+      "rs_mode": "RS_SUPPLIED_PARAMETER",
+      "rs_applied": true,
+      "rs_reject_reason": null,
+      "rs_est_ms": 12.0,
+      "rs_bound_deg": null,
+      "rel_phase_deg": -93.752,
+      "amp_b_raw_px": 0.1476,
+      "amp_b_mtf_cal_px": 0.182
+    }
+  },
+  "case3a_stationary_confuser_29opt_89aud": {
+    "status": "CONDITIONAL_STATIONARY_TONE_MATCH",
+    "f_lock_hz": 88.99995,
+    "m": 1,
+    "s": 1,
+    "f_base_hz": 29.0011,
+    "coherence": {
+      "regime": "STATIONARY_TONE_FREQUENCY_MATCH_ONLY",
+      "gamma2": null,
+      "cv_aud": 0.0008,
+      "cv_opt": 0.0045
+    },
+    "rs_mode": "RS_NONE_BOUND_ONLY",
+    "rs_applied": false,
+    "rs_reject_reason": null,
+    "rs_est_ms": null,
+    "rs_bound_deg": 400.5,
+    "rel_phase_deg": 39.93,
+    "amp_b_raw_px": 0.2897,
+    "amp_b_mtf_cal_px": null
+  },
+  "case3b_independent_mod_confuser_29opt_89aud": {
+    "status": "OPTICAL_AUDIO_MISMATCH",
+    "f_lock_hz": 88.99992,
+    "coherence": {
+      "regime": "MODULATED_WELCH_MSC",
+      "gamma2": 0.0003,
+      "cv_aud": 0.1593,
+      "cv_opt": 0.3147
+    }
+  },
+  "case4_ambiguous_dual_audio_31_and_89hz": {
+    "status": "AMBIGUOUS_ALIAS_CANDIDATES",
+    "f_opt_base_hz": 28.9994,
+    "matched_candidates": [
+      88.99992,
+      31.0001
+    ],
+    "baseband_amp_px": 0.1444
+  },
+  "case5_traveling_wave_global_shutter": {
+    "true_traveling_phase_deg": 146.68,
+    "rs_none_bound_only_preserves_phase": {
+      "status": "AUDIO_GUIDED_SUPER_NYQUIST_LOCKED",
+      "f_lock_hz": 87.37092,
+      "m": 1,
+      "s": 1,
+      "f_base_hz": 27.3721,
+      "coherence": {
+        "regime": "MODULATED_WELCH_MSC",
+        "gamma2": 0.9761,
+        "cv_aud": 0.3142,
+        "cv_opt": 0.3142
+      },
+      "rs_mode": "RS_NONE_BOUND_ONLY",
+      "rs_applied": false,
+      "rs_reject_reason": null,
+      "rs_est_ms": null,
+      "rs_bound_deg": 0.0,
+      "rel_phase_deg": 146.41,
+      "amp_b_raw_px": 0.1533,
+      "amp_b_mtf_cal_px": null
+    },
+    "blind_strip_hallucination_demonstration": {
+      "status": "AUDIO_GUIDED_SUPER_NYQUIST_LOCKED",
+      "f_lock_hz": 87.37092,
+      "m": 1,
+      "s": 1,
+      "f_base_hz": 27.3721,
+      "coherence": {
+        "regime": "MODULATED_WELCH_MSC",
+        "gamma2": 0.9761,
+        "cv_aud": 0.3142,
+        "cv_opt": 0.3142
+      },
+      "rs_mode": "RS_CALIBRATED_SINGLE_PHASE_STRIP",
+      "rs_applied": true,
+      "rs_reject_reason": null,
+      "rs_est_ms": 9.3193,
+      "rs_bound_deg": null,
+      "rel_phase_deg": -0.152,
+      "amp_b_raw_px": 0.1533,
+      "amp_b_mtf_cal_px": null
+    }
+  },
+  "case6_reversed_readout_minus12ms": {
+    "signed_correction_err_vs_180": 0.621,
+    "unsigned_abs_slope_bug_phase_deg": 154.899,
+    "signed_result": {
+      "status": "AUDIO_GUIDED_SUPER_NYQUIST_LOCKED",
+      "f_lock_hz": 88.99992,
+      "m": 1,
+      "s": 1,
+      "f_base_hz": 29.0011,
+      "coherence": {
+        "regime": "MODULATED_WELCH_MSC",
+        "gamma2": 0.7622,
+        "cv_aud": 0.3144,
+        "cv_opt": 0.316
+      },
+      "rs_mode": "RS_SUPPLIED_PARAMETER",
+      "rs_applied": true,
+      "rs_reject_reason": null,
+      "rs_est_ms": -12.0,
+      "rs_bound_deg": null,
+      "rel_phase_deg": 179.379,
+      "amp_b_raw_px": 0.1525,
+      "amp_b_mtf_cal_px": 0.1896
+    }
+  },
+  "case7_exposure_null_250hz_4ms": {
+    "status": "ABSTAINED",
+    "abstention_code": "EXPOSURE_NULL_PROXIMITY",
+    "f_lock_hz": 250.00006,
+    "mtf_exp": 0.0
+  },
+  "case8_stroboscopic_dc_lock_60hz": {
+    "strobe_gate_triggered": true
+  }
+}

@@ -1,0 +1,9 @@
+
+> sonophase@0.2.0 references
+> bash scripts/run-references.sh
+
+REF01_DONE {"orient035_max_pct": 1.449, "orient180_max_pct": 0.234, "amp4_pyr_err_px": 0.00088, "amp4_single_mode": "2D_FULL", "edge1d": "1D_APERTURE_NORMAL", "flat": "LOW_TEXTURE_CONTRAST", "occ": "HIGH_IMAGE_RESIDUAL", "stab_clean_ok": true, "stab_contam_reason": "STATIC_ANCHOR_CONTAMINATED"}
+REF02_DONE {"c1_freq": 87.37092, "c1_rs_ms": 11.9996, "c2_ok_deg": 64.95, "c2_flip_deg": -93.752, "c3a_status": "CONDITIONAL_STATIONARY_TONE_MATCH", "c3b_status": "OPTICAL_AUDIO_MISMATCH", "c4_status": "AMBIGUOUS_ALIAS_CANDIDATES", "c5_blind_trs_ms": 9.3193, "c6_signed_err": 0.621, "c7_code": "EXPOSURE_NULL_PROXIMITY", "c8_strobe": true}
+REF03_DONE {"z1_g2": 0.7627, "z2_g2": 0.0801, "z3_flicker_g2": 0.0417, "z4_common_g2": 0.6876, "stationary_regime": "STATIONARY_TONE_FREQUENCY_MATCH_ONLY", "lag_delta_deg": 0.0007}
+REF04_DONE {"cov_12db": 95.5, "cov_24db": 93.75, "wrap_cov": 93.5, "near0_abstain": 100.0, "shift_carbon_fa": 100.0, "shift_surr_fa": 3.25}
+REF05_DONE {"fft_max_err":5.343e-12,"mp4_hz":87.4001,"mp4_total_ms":96.27,"webm_hz":87.4001,"res480_total_ms":151,"firewall":"10/10"}

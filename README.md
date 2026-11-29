@@ -19,6 +19,7 @@ With Brave already installed, run `SONOPHASE_CHROMIUM=/opt/brave.com/brave/brave
 
 The owner-designed client imports `SonophaseEngine` from `src/index.ts` or the build's `dist/engine.js`, with declarations in `dist/types/`. Integration examples and the contract migration are below.
 
+- [Engine 0.2 hardening and verification](docs/ENGINE_HARDENING_REPORT.md)
 - [Frontend integration](docs/FRONTEND_INTEGRATION_HANDOFF.md)
 - [Requirements and test mapping](docs/PRODUCT_REQUIREMENTS_TRACEABILITY.md)
 - [Contract migration](docs/CONTRACT_MIGRATION.md)

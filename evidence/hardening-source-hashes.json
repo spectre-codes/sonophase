@@ -1,0 +1,214 @@
+[
+  {
+    "path": "package-lock.json",
+    "sha256": "46cf24bd77b325027d253cccc8002dd1964211272aa7ff919e4fdeac2250c8f9"
+  },
+  {
+    "path": "src/contracts.v3.ts",
+    "sha256": "268cfe7bcce17073966cabb47057acdbf61aeed4abf89ece87605b465d383977"
+  },
+  {
+    "path": "src/contracts.product.ts",
+    "sha256": "e58f81559f424de0b0626df33686caf42be212ec0a95d2dfc3e6101021916b5f"
+  },
+  {
+    "path": "scripts/calibrate-reference-defect.py",
+    "sha256": "8a0cda734cb8453b35193564a371d96cee73c0703a440c738db7d0df6ff3a37b"
+  },
+  {
+    "path": "scripts/calibrate-secondary-experiment.mjs",
+    "sha256": "580d88907d27127c60517f5fc43147b362355bde50ecc71706ffe7e30c96951e"
+  },
+  {
+    "path": "scripts/calibrate-secondary-prototype.ts",
+    "sha256": "8db5035aa407eb65bab034ffff300fbb1608d5a5716b97a088d8b194c48160b0"
+  },
+  {
+    "path": "scripts/calibrate-statistics.mjs",
+    "sha256": "9442e677118f2533f76af939ff5ca3767e77b7034c5b2f4a1ddc108aa9342733"
+  },
+  {
+    "path": "scripts/extract-hardening-media-evidence.mjs",
+    "sha256": "7f3b42099154917025d72696a062c415d2765dcbff75e121edf2050919f58576"
+  },
+  {
+    "path": "scripts/finalize-evidence.mjs",
+    "sha256": "66cc7b337f31fefe57ae189e57cf6ec19d35f101b51cf8968f9339741a21bc9b"
+  },
+  {
+    "path": "scripts/generate-engine-fixtures.mjs",
+    "sha256": "fde416ceb444bf63e0c2c9b5aed55c7878188fb2e685a459968ea9dfe31137d9"
+  },
+  {
+    "path": "scripts/hardening-media-fixture.sh",
+    "sha256": "c25d33ba570033a5ab3d0444fe450c3ee3aae44cdfa353430af03e5a5ba7b1ba"
+  },
+  {
+    "path": "scripts/run-references.sh",
+    "sha256": "20f75fc37d3cec95cde75c47a323421dd253f147924876e8a62bb4e22581cfa5"
+  },
+  {
+    "path": "scripts/smoke-build.mjs",
+    "sha256": "5cec7cc625298dadd94172e4e6226d72990f03fce5cda4464d9feb4eae4ac8e7"
+  },
+  {
+    "path": "scripts/verification-fixtures.sh",
+    "sha256": "8f28cecd9ed94b9ec58cb54d565ed89875d8d55d9d1e3882c3e496899e373fca"
+  },
+  {
+    "path": "src/ai/assistant.ts",
+    "sha256": "5f599cec097435487942269d466a7b41dd8c6c649f4fafcec9b0eec93b9be49f"
+  },
+  {
+    "path": "src/ai/context.ts",
+    "sha256": "fa166f2fa070b4545626dd0686174ae833ec0de117fad6d6c15ca359a5cd966d"
+  },
+  {
+    "path": "src/ai/firebase.ts",
+    "sha256": "d2b3a28afb5a1167054116245c33ae73c06438d06f494c09ade265a335a5330c"
+  },
+  {
+    "path": "src/ai/guidance.ts",
+    "sha256": "858e2ffd48d24a9cb1430bf7d966d8720d3e35c6031a452b8902bac315f9b348"
+  },
+  {
+    "path": "src/ai/index.ts",
+    "sha256": "e17c7f1a55d872cef05377185a0c017da7fd69d76baf357b29e04606247519db"
+  },
+  {
+    "path": "src/ai/local.ts",
+    "sha256": "7ed228a2f31e7febd2857e377a4ec95b73adca7aa16bdb37ab757674a3b4f86f"
+  },
+  {
+    "path": "src/dsp/acoustic/index.ts",
+    "sha256": "9c0dbad7dbfcc1c73e91aac16ffd64b81c22ed8072c1f02cc4cec97a6cc17692"
+  },
+  {
+    "path": "src/dsp/field/calibration.ts",
+    "sha256": "245e64734f373ba724d9c829892b099ac9711e4943963a8bdb5d6ff72389e0d5"
+  },
+  {
+    "path": "src/dsp/field/index.ts",
+    "sha256": "7edb7d6ca8d13605c492924bc9a4c44333ec45291f061596e276e66d07923d30"
+  },
+  {
+    "path": "src/dsp/field/nodes.ts",
+    "sha256": "c523fe2fe3f38c5065b9121e87485e657ca9e310be19487d908a2269d1e68c3b"
+  },
+  {
+    "path": "src/dsp/field/regression.ts",
+    "sha256": "235ed6856fa4da3922c2794c131d3443a038c837a1dd4da5c9afec7542880791"
+  },
+  {
+    "path": "src/dsp/spectral/fft.ts",
+    "sha256": "80f203636fc271fd145e77a6f8055dbb30512105a408b15f88d0539683b3b5cc"
+  },
+  {
+    "path": "src/dsp/spectral/index.ts",
+    "sha256": "15fa5f32397430ddd2a12b58dbd84029a79a2f66b043c0b4c5d7d51c26a83216"
+  },
+  {
+    "path": "src/dsp/spectral/tone.ts",
+    "sha256": "dfd39df60b72ca1dbb78d71110e8a6ccf2ccfd4e37f17936a2ac9e7e3e76c320"
+  },
+  {
+    "path": "src/dsp/stabilization/index.ts",
+    "sha256": "e3298a729b57b838a933b1cc55e2bb6358b231461a96ba4e1d22a76721404e8a"
+  },
+  {
+    "path": "src/dsp/statistics/index.ts",
+    "sha256": "01eba0d7384aa243836a12fe0ce73d9fd4a9e623710a50c2b5d1f9224477a53a"
+  },
+  {
+    "path": "src/dsp/statistics/random.ts",
+    "sha256": "730a0301c0f439ddf3e98b208e9f5785f23b333ed82c023967486c14426791b8"
+  },
+  {
+    "path": "src/dsp/tracking/index.ts",
+    "sha256": "89f91ce0f4a5c9a31eedc23c466d1686b9fd9cf735b33183f88639be7f968e15"
+  },
+  {
+    "path": "src/engine/analyze.ts",
+    "sha256": "74077b5ab9f64f7b370c4fc08ea4b0cc91221d6b2de51c0b98f5cae953d17505"
+  },
+  {
+    "path": "src/engine/compare.ts",
+    "sha256": "93d1a58a59bfda04b2f78c4707b5ef8ef0f8d2c5514ab88028b83e51d3354cfc"
+  },
+  {
+    "path": "src/engine/geometry.ts",
+    "sha256": "7f2a67709ce957fb85ba287e829fd25174fa158718bfe7986ee7ebf2800d5969"
+  },
+  {
+    "path": "src/engine/index.ts",
+    "sha256": "38ccde0dc3bf3c1ee7ed86c37b50c845cf437866e67b449619005901a6901323"
+  },
+  {
+    "path": "src/engine/inspection.ts",
+    "sha256": "2eeec0e9fcc164c54eadb50819ca7fc2b50659395b006279cec3f36c575ed775"
+  },
+  {
+    "path": "src/engine/phase.ts",
+    "sha256": "305b17c6c46b8f4e79a7943b046d203d08326be875724b55cfe46de045ecd1e4"
+  },
+  {
+    "path": "src/engine/timeline.ts",
+    "sha256": "ea108ad567913cec431ee63eb25062d4e3c2bdda195e19bef2e6ffea717da473"
+  },
+  {
+    "path": "src/evidence/index.ts",
+    "sha256": "751d657698283598f373ffea46ab126deefc2e5a4b509ea4d94c5d1116652b65"
+  },
+  {
+    "path": "src/evidence/shape.ts",
+    "sha256": "629200dd4f0da707ff68c544144c590d68cfcd2bb76bea6c146e2650a6e3d7c2"
+  },
+  {
+    "path": "src/evidence/validate.ts",
+    "sha256": "ed86de6f3d0ab566622940b539867df7753a63821b0188f157cf88fa3905aa6a"
+  },
+  {
+    "path": "src/export/video/index.ts",
+    "sha256": "632f173337e115a052fe09f3e5997ab277768ac1c5df0ed871665d03fd8a9991"
+  },
+  {
+    "path": "src/history/index.ts",
+    "sha256": "2b135fffdcf0c4b6d6499238812d757bd60bae3f0e8be3cf18e0ca8c3357ee1f"
+  },
+  {
+    "path": "src/index.ts",
+    "sha256": "9239caf94b8dd9ba6b318bcf68f3abea892ff04c8d75e290ed7f9b133c4c1493"
+  },
+  {
+    "path": "src/media/index.ts",
+    "sha256": "d0fe3c9bee32389e23f4a08addea7cf080abe008e33f1e1ab37f1a28c87818b3"
+  },
+  {
+    "path": "src/media/video.ts",
+    "sha256": "ebfb3e188f88a4d657fc9269e5cfe59bb6f91fa3ada97695312e6687a1be4d78"
+  },
+  {
+    "path": "src/render/warp.ts",
+    "sha256": "069fee170ed45e8b59ef66462528cd9031ae0a91780d6d3c4e89bfd60e11821d"
+  },
+  {
+    "path": "src/types.ts",
+    "sha256": "a99d4e7e00eaf1ae0967ac5d52f9ef1296b5ae114ab66c9f9806c89ee611e71a"
+  },
+  {
+    "path": "src/workers/analysis.worker.ts",
+    "sha256": "8c064b281328a08b8d384b7c80449b791e3ebd35d6f1b0e9c44c9a0224282001"
+  },
+  {
+    "path": "src/workers/transfer.ts",
+    "sha256": "e81aa94406c317a311e9776f9955b043f435a34a214928e70cbc254b8c5dacf2"
+  },
+  {
+    "path": "src/workers/transport.ts",
+    "sha256": "7c819bd3fa0590f9bbf939bb293014398f1d79f108a13cccb4ec519102bee843"
+  },
+  {
+    "path": "package.json",
+    "sha256": "615b613ac95d39f00431352e49612efb1684e02db992dfdafdb13cbfcfc1259e"
+  }
+]

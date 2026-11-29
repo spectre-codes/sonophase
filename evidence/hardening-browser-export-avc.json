@@ -1,0 +1,11 @@
+{
+  "codecState": "UNSUPPORTED_MEDIA",
+  "detail": "The runtime cannot encode audio with the requested container.",
+  "mp4": {
+    "supported": false,
+    "reason": "AUDIO_ENCODER_UNAVAILABLE"
+  },
+  "webm": {
+    "supported": true
+  }
+}

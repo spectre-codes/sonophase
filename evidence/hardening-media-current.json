@@ -1,0 +1,4432 @@
+{
+  "checkpoint": "hardening",
+  "host": {
+    "osRelease": "7.3.3-300.fc45.x86_64",
+    "cores": 16,
+    "cpu": "Intel(R) Core(TM) Ultra 7 255H",
+    "memoryBytes": 7767658496
+  },
+  "runtime": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "trials": [
+    {
+      "label": "first-run",
+      "detail": false,
+      "timing": {
+        "admission and presentation index": 109.10000000149012,
+        "second-take admission": 14.300000000745058,
+        "analyze wall time": 1416.1000000014901,
+        "second-take analysis": 205,
+        "compare": 1.699999999254942,
+        "seek and color warp": 18.399999998509884,
+        "decode, warp, encode and mux": 152.69999999925494,
+        "history save/list/delete": 18.199999999254942,
+        "evidence JSON": 6.700000002980232
+      },
+      "computeStagesMs": {
+        "decode and luma conversion": 292.8999999985099,
+        "native audio decode": 14,
+        "analysis wall time": 1108.5,
+        "anchor": 0.10000000149011612,
+        "native audio spectrum": 96.90000000223517,
+        "tracking": 97.89999999850988,
+        "tone discovery and significance": 91.19999999925494,
+        "acoustic association": 160.90000000223517,
+        "joint bootstrap": 30.400000002235174,
+        "prepare spatial audio association": 74.89999999850988,
+        "spatial lock-in": 504.1000000014901,
+        "paired phase bootstrap": 17.5
+      },
+      "totalMs": 1945.5,
+      "frameCount": 240,
+      "audio": "available",
+      "size": {
+        "width": 320,
+        "height": 180
+      },
+      "comparison": "SHIFT_DETECTED",
+      "metric": 8.269916705130225,
+      "coverage": 0.1309548611111111,
+      "coherenceRegime": "MODULATED_WELCH_MSC",
+      "coherencePixels": 7543,
+      "renderedCoverage": 0.1096701388888889,
+      "encodedBytes": 43737,
+      "checksum": 2018271353,
+      "evidenceBytes": 228449,
+      "analysisWorkersPerJob": 1
+    },
+    {
+      "label": "repeat",
+      "detail": false,
+      "timing": {
+        "admission and presentation index": 69.10000000149012,
+        "second-take admission": 26.5,
+        "analyze wall time": 1304.5,
+        "second-take analysis": 224.09999999776483,
+        "compare": 1.699999999254942,
+        "seek and color warp": 16.100000001490116,
+        "decode, warp, encode and mux": 84.5,
+        "history save/list/delete": 2.600000001490116,
+        "evidence JSON": 4.899999998509884
+      },
+      "computeStagesMs": {
+        "decode and luma conversion": 238.89999999850988,
+        "native audio decode": 11,
+        "analysis wall time": 1054.3999999985099,
+        "anchor": 0.09999999776482582,
+        "native audio spectrum": 90.40000000223517,
+        "tracking": 80.90000000223517,
+        "tone discovery and significance": 67.09999999776483,
+        "acoustic association": 150.30000000074506,
+        "joint bootstrap": 21.900000002235174,
+        "prepare spatial audio association": 79.10000000149012,
+        "spatial lock-in": 505.79999999701977,
+        "paired phase bootstrap": 18.800000000745058
+      },
+      "totalMs": 1738.699999999255,
+      "frameCount": 240,
+      "audio": "available",
+      "size": {
+        "width": 320,
+        "height": 180
+      },
+      "comparison": "SHIFT_DETECTED",
+      "metric": 8.269916705130225,
+      "coverage": 0.1309548611111111,
+      "coherenceRegime": "MODULATED_WELCH_MSC",
+      "coherencePixels": 7543,
+      "renderedCoverage": 0.1096701388888889,
+      "encodedBytes": 43737,
+      "checksum": 2018271353,
+      "evidenceBytes": 228464,
+      "analysisWorkersPerJob": 1
+    },
+    {
+      "label": "repeat",
+      "detail": false,
+      "timing": {
+        "admission and presentation index": 98.30000000074506,
+        "second-take admission": 14.5,
+        "analyze wall time": 1313.0999999977648,
+        "second-take analysis": 321.80000000074506,
+        "compare": 0.8999999985098839,
+        "seek and color warp": 26.300000000745058,
+        "decode, warp, encode and mux": 76.30000000074506,
+        "history save/list/delete": 5.800000000745058,
+        "evidence JSON": 6.199999999254942
+      },
+      "computeStagesMs": {
+        "decode and luma conversion": 286.6000000014901,
+        "native audio decode": 14.600000001490116,
+        "analysis wall time": 1011.7999999970198,
+        "anchor": 0.20000000298023224,
+        "native audio spectrum": 87.59999999776483,
+        "tracking": 84,
+        "tone discovery and significance": 68.19999999925494,
+        "acoustic association": 139.5,
+        "joint bootstrap": 19.800000000745058,
+        "prepare spatial audio association": 67.90000000223517,
+        "spatial lock-in": 499,
+        "paired phase bootstrap": 19.600000001490116
+      },
+      "totalMs": 1866.4000000022352,
+      "frameCount": 240,
+      "audio": "available",
+      "size": {
+        "width": 320,
+        "height": 180
+      },
+      "comparison": "SHIFT_DETECTED",
+      "metric": 8.269916705130225,
+      "coverage": 0.1309548611111111,
+      "coherenceRegime": "MODULATED_WELCH_MSC",
+      "coherencePixels": 7543,
+      "renderedCoverage": 0.1096701388888889,
+      "encodedBytes": 43737,
+      "checksum": 2018271353,
+      "evidenceBytes": 228405,
+      "analysisWorkersPerJob": 1
+    },
+    {
+      "label": "repeat",
+      "detail": false,
+      "timing": {
+        "admission and presentation index": 123,
+        "second-take admission": 18.900000002235174,
+        "analyze wall time": 1416.2999999970198,
+        "second-take analysis": 232.70000000298023,
+        "compare": 0.6999999992549419,
+        "seek and color warp": 10.699999999254942,
+        "decode, warp, encode and mux": 72.89999999850988,
+        "history save/list/delete": 4.900000002235174,
+        "evidence JSON": 3.399999998509884
+      },
+      "computeStagesMs": {
+        "decode and luma conversion": 353.6000000014901,
+        "native audio decode": 31.5,
+        "analysis wall time": 1030.8999999985099,
+        "anchor": 0.10000000149011612,
+        "native audio spectrum": 103.29999999701977,
+        "tracking": 87.90000000223517,
+        "tone discovery and significance": 73.19999999552965,
+        "acoustic association": 143.5,
+        "joint bootstrap": 21.80000000447035,
+        "prepare spatial audio association": 61.100000001490116,
+        "spatial lock-in": 490.80000000074506,
+        "paired phase bootstrap": 17.899999998509884
+      },
+      "totalMs": 1886.199999999255,
+      "frameCount": 240,
+      "audio": "available",
+      "size": {
+        "width": 320,
+        "height": 180
+      },
+      "comparison": "SHIFT_DETECTED",
+      "metric": 8.269916705130225,
+      "coverage": 0.1309548611111111,
+      "coherenceRegime": "MODULATED_WELCH_MSC",
+      "coherencePixels": 7543,
+      "renderedCoverage": 0.1096701388888889,
+      "encodedBytes": 43737,
+      "checksum": 2018271353,
+      "evidenceBytes": 228467,
+      "analysisWorkersPerJob": 1
+    },
+    {
+      "label": "first-run",
+      "detail": true,
+      "timing": {
+        "admission and presentation index": 76.09999999776483,
+        "second-take admission": 16.900000002235174,
+        "analyze wall time": 2396.7999999970198,
+        "second-take analysis": 170.40000000223517,
+        "compare": 1.0999999977648258,
+        "seek and color warp": 17.900000002235174,
+        "decode, warp, encode and mux": 140.09999999776483,
+        "history save/list/delete": 6.399999998509884,
+        "evidence JSON": 4.900000002235174
+      },
+      "computeStagesMs": {
+        "decode and luma conversion": 483.19999999925494,
+        "native audio decode": 13,
+        "analysis wall time": 1900.300000000745,
+        "anchor": 0.10000000149011612,
+        "native audio spectrum": 98.79999999701977,
+        "tracking": 199.39999999850988,
+        "tone discovery and significance": 76.70000000298023,
+        "acoustic association": 160.19999999925494,
+        "joint bootstrap": 25.69999999552965,
+        "prepare spatial audio association": 90.19999999925494,
+        "spatial lock-in": 1190,
+        "paired phase bootstrap": 19.299999997019768
+      },
+      "totalMs": 2843.599999997765,
+      "frameCount": 240,
+      "audio": "available",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "comparison": "SHIFT_DETECTED",
+      "metric": 8.269852924698894,
+      "coverage": 0.13109567901234567,
+      "coherenceRegime": "MODULATED_WELCH_MSC",
+      "coherencePixels": 16990,
+      "renderedCoverage": 0.11191358024691359,
+      "encodedBytes": 92751,
+      "checksum": 4272205804,
+      "evidenceBytes": 246581,
+      "analysisWorkersPerJob": 1
+    },
+    {
+      "label": "repeat",
+      "detail": true,
+      "timing": {
+        "admission and presentation index": 106.89999999850988,
+        "second-take admission": 12.600000001490116,
+        "analyze wall time": 2352.199999999255,
+        "second-take analysis": 206.40000000223517,
+        "compare": 0.8999999985098839,
+        "seek and color warp": 17.100000001490116,
+        "decode, warp, encode and mux": 115.69999999925494,
+        "history save/list/delete": 8.599999997764826,
+        "evidence JSON": 4.900000002235174
+      },
+      "computeStagesMs": {
+        "decode and luma conversion": 554.6000000014901,
+        "native audio decode": 12.600000001490116,
+        "analysis wall time": 1784.8999999985099,
+        "anchor": 0.10000000149011612,
+        "native audio spectrum": 84.5,
+        "tracking": 171.5,
+        "tone discovery and significance": 78.80000000074506,
+        "acoustic association": 144.4999999962747,
+        "joint bootstrap": 23.399999998509884,
+        "prepare spatial audio association": 63.400000002235174,
+        "spatial lock-in": 1159,
+        "paired phase bootstrap": 23.200000002980232
+      },
+      "totalMs": 2831.89999999851,
+      "frameCount": 240,
+      "audio": "available",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "comparison": "SHIFT_DETECTED",
+      "metric": 8.269852924698894,
+      "coverage": 0.13109567901234567,
+      "coherenceRegime": "MODULATED_WELCH_MSC",
+      "coherencePixels": 16990,
+      "renderedCoverage": 0.11191358024691359,
+      "encodedBytes": 92751,
+      "checksum": 4272205804,
+      "evidenceBytes": 246555,
+      "analysisWorkersPerJob": 1
+    },
+    {
+      "label": "repeat",
+      "detail": true,
+      "timing": {
+        "admission and presentation index": 151,
+        "second-take admission": 21.799999997019768,
+        "analyze wall time": 2103.300000000745,
+        "second-take analysis": 167.80000000074506,
+        "compare": 0.8000000007450581,
+        "seek and color warp": 18.599999997764826,
+        "decode, warp, encode and mux": 98.30000000074506,
+        "history save/list/delete": 8.800000000745058,
+        "evidence JSON": 4.100000001490116
+      },
+      "computeStagesMs": {
+        "decode and luma conversion": 450.3999999985099,
+        "native audio decode": 8.699999999254942,
+        "analysis wall time": 1643.800000000745,
+        "anchor": 0.09999999776482582,
+        "native audio spectrum": 80.5,
+        "tracking": 163.10000000149012,
+        "tone discovery and significance": 76.89999999850988,
+        "acoustic association": 131.0000000037253,
+        "joint bootstrap": 21.599999997764826,
+        "prepare spatial audio association": 65.5,
+        "spatial lock-in": 1046.699999999255,
+        "paired phase bootstrap": 18.199999999254942
+      },
+      "totalMs": 2580.89999999851,
+      "frameCount": 240,
+      "audio": "available",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "comparison": "SHIFT_DETECTED",
+      "metric": 8.269852924698894,
+      "coverage": 0.13109567901234567,
+      "coherenceRegime": "MODULATED_WELCH_MSC",
+      "coherencePixels": 16990,
+      "renderedCoverage": 0.11191358024691359,
+      "encodedBytes": 92751,
+      "checksum": 4272205804,
+      "evidenceBytes": 246568,
+      "analysisWorkersPerJob": 1
+    },
+    {
+      "label": "repeat",
+      "detail": true,
+      "timing": {
+        "admission and presentation index": 98.40000000223517,
+        "second-take admission": 12.699999999254942,
+        "analyze wall time": 2104.300000000745,
+        "second-take analysis": 180.80000000074506,
+        "compare": 0.8999999985098839,
+        "seek and color warp": 11.300000000745058,
+        "decode, warp, encode and mux": 137.69999999925494,
+        "history save/list/delete": 3.600000001490116,
+        "evidence JSON": 5.299999997019768
+      },
+      "computeStagesMs": {
+        "decode and luma conversion": 380,
+        "native audio decode": 14.400000002235174,
+        "analysis wall time": 1709.699999999255,
+        "anchor": 0.10000000149011612,
+        "native audio spectrum": 98.5,
+        "tracking": 181.69999999925494,
+        "tone discovery and significance": 79.6000000052154,
+        "acoustic association": 146.09999999776483,
+        "joint bootstrap": 23,
+        "prepare spatial audio association": 61.5,
+        "spatial lock-in": 1047.3999999985099,
+        "paired phase bootstrap": 20.199999999254942
+      },
+      "totalMs": 2564.300000000745,
+      "frameCount": 240,
+      "audio": "available",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "comparison": "SHIFT_DETECTED",
+      "metric": 8.269852924698894,
+      "coverage": 0.13109567901234567,
+      "coherenceRegime": "MODULATED_WELCH_MSC",
+      "coherencePixels": 16990,
+      "renderedCoverage": 0.11191358024691359,
+      "encodedBytes": 92751,
+      "checksum": 4272205804,
+      "evidenceBytes": 246554,
+      "analysisWorkersPerJob": 1
+    }
+  ],
+  "durations": {
+    "baseline": {
+      "sampleCount": 3,
+      "medianMs": 1866.4000000022352,
+      "p95NearestRankMs": 1886.199999999255
+    },
+    "detail": {
+      "sampleCount": 3,
+      "medianMs": 2580.89999999851,
+      "p95NearestRankMs": 2831.89999999851
+    }
+  },
+  "memory": {
+    "scope": "Sampled browser-process PSS apportions shared pages. RSS can double-count them. Page heap and backing are separate CDP estimates.",
+    "samples": 266,
+    "peakRssKiB": 1339504,
+    "baselineRssKiB": 678480,
+    "peakPssKiB": 839574,
+    "baselinePssKiB": 229732,
+    "pssSampleCount": 266,
+    "afterDispose": {
+      "elapsedMs": 18583,
+      "rssKiB": 1249644,
+      "pssByTypeKiB": {
+        "browser": 139113,
+        "renderer": 528867,
+        "GPU": 28397,
+        "network.mojom.NetworkService": 44129,
+        "storage.mojom.StorageService": 9224
+      },
+      "pssKiB": 749730,
+      "processes": 6,
+      "heapBytes": 5161596,
+      "backingBytes": 22331136
+    },
+    "processPeakKiB": {
+      "browser": 140704,
+      "renderer": 619859,
+      "GPU": 29600,
+      "network.mojom.NetworkService": 44207,
+      "storage.mojom.StorageService": 9388
+    },
+    "series": [
+      {
+        "elapsedMs": 6,
+        "rssKiB": 678480,
+        "pssByTypeKiB": {
+          "browser": 112436,
+          "renderer": 43263,
+          "GPU": 29459,
+          "network.mojom.NetworkService": 35406,
+          "storage.mojom.StorageService": 9168
+        },
+        "pssKiB": 229732,
+        "processes": 6,
+        "heapBytes": 610980,
+        "backingBytes": 6
+      },
+      {
+        "elapsedMs": 92,
+        "rssKiB": 723736,
+        "pssByTypeKiB": {
+          "browser": 114909,
+          "renderer": 53775,
+          "GPU": 29585,
+          "network.mojom.NetworkService": 39441,
+          "storage.mojom.StorageService": 9388
+        },
+        "pssKiB": 247098,
+        "processes": 6,
+        "heapBytes": 1815148,
+        "backingBytes": 198477
+      },
+      {
+        "elapsedMs": 156,
+        "rssKiB": 728040,
+        "pssByTypeKiB": {
+          "browser": 115462,
+          "renderer": 56286,
+          "GPU": 29495,
+          "network.mojom.NetworkService": 40741,
+          "storage.mojom.StorageService": 9388
+        },
+        "pssKiB": 251372,
+        "processes": 6,
+        "heapBytes": 2157956,
+        "backingBytes": 558717
+      },
+      {
+        "elapsedMs": 226,
+        "rssKiB": 747624,
+        "pssByTypeKiB": {
+          "browser": 116425,
+          "renderer": 69932,
+          "GPU": 29469,
+          "network.mojom.NetworkService": 43151,
+          "storage.mojom.StorageService": 9385
+        },
+        "pssKiB": 268362,
+        "processes": 6,
+        "heapBytes": 3928748,
+        "backingBytes": 2763899
+      },
+      {
+        "elapsedMs": 294,
+        "rssKiB": 768400,
+        "pssByTypeKiB": {
+          "browser": 123915,
+          "renderer": 77287,
+          "GPU": 29421,
+          "network.mojom.NetworkService": 43114,
+          "storage.mojom.StorageService": 9379
+        },
+        "pssKiB": 283116,
+        "processes": 6,
+        "heapBytes": 4874700,
+        "backingBytes": 3275038
+      },
+      {
+        "elapsedMs": 364,
+        "rssKiB": 784280,
+        "pssByTypeKiB": {
+          "browser": 137295,
+          "renderer": 79025,
+          "GPU": 29427,
+          "network.mojom.NetworkService": 43141,
+          "storage.mojom.StorageService": 9379
+        },
+        "pssKiB": 298267,
+        "processes": 6,
+        "heapBytes": 5427552,
+        "backingBytes": 17644967
+      },
+      {
+        "elapsedMs": 440,
+        "rssKiB": 822672,
+        "pssByTypeKiB": {
+          "browser": 137513,
+          "renderer": 112779,
+          "GPU": 29405,
+          "network.mojom.NetworkService": 43338,
+          "storage.mojom.StorageService": 9351
+        },
+        "pssKiB": 332386,
+        "processes": 6,
+        "heapBytes": 5782796,
+        "backingBytes": 31008167
+      },
+      {
+        "elapsedMs": 514,
+        "rssKiB": 849372,
+        "pssByTypeKiB": {
+          "browser": 137586,
+          "renderer": 138750,
+          "GPU": 29400,
+          "network.mojom.NetworkService": 43451,
+          "storage.mojom.StorageService": 9349
+        },
+        "pssKiB": 358536,
+        "processes": 6,
+        "heapBytes": 6284872,
+        "backingBytes": 42067367
+      },
+      {
+        "elapsedMs": 582,
+        "rssKiB": 877296,
+        "pssByTypeKiB": {
+          "browser": 137606,
+          "renderer": 166900,
+          "GPU": 29400,
+          "network.mojom.NetworkService": 43444,
+          "storage.mojom.StorageService": 9349
+        },
+        "pssKiB": 386699,
+        "processes": 6,
+        "heapBytes": 5248980,
+        "backingBytes": 54278567
+      },
+      {
+        "elapsedMs": 646,
+        "rssKiB": 914268,
+        "pssByTypeKiB": {
+          "browser": 137641,
+          "renderer": 204024,
+          "GPU": 29400,
+          "network.mojom.NetworkService": 43452,
+          "storage.mojom.StorageService": 9349
+        },
+        "pssKiB": 423866,
+        "processes": 6,
+        "heapBytes": 5549496,
+        "backingBytes": 71097767
+      },
+      {
+        "elapsedMs": 715,
+        "rssKiB": 937240,
+        "pssByTypeKiB": {
+          "browser": 138199,
+          "renderer": 224563,
+          "GPU": 29389,
+          "network.mojom.NetworkService": 43682,
+          "storage.mojom.StorageService": 9335
+        },
+        "pssKiB": 445168,
+        "processes": 6,
+        "heapBytes": 5778856,
+        "backingBytes": 59281101
+      },
+      {
+        "elapsedMs": 787,
+        "rssKiB": 937604,
+        "pssByTypeKiB": {
+          "browser": 138349,
+          "renderer": 224799,
+          "GPU": 29389,
+          "network.mojom.NetworkService": 43696,
+          "storage.mojom.StorageService": 9335
+        },
+        "pssKiB": 445568,
+        "processes": 6,
+        "heapBytes": 5778856,
+        "backingBytes": 59281101
+      },
+      {
+        "elapsedMs": 859,
+        "rssKiB": 941080,
+        "pssByTypeKiB": {
+          "browser": 138441,
+          "renderer": 227853,
+          "GPU": 29389,
+          "network.mojom.NetworkService": 43732,
+          "storage.mojom.StorageService": 9335
+        },
+        "pssKiB": 448750,
+        "processes": 6,
+        "heapBytes": 5780724,
+        "backingBytes": 59281101
+      },
+      {
+        "elapsedMs": 931,
+        "rssKiB": 947644,
+        "pssByTypeKiB": {
+          "browser": 138793,
+          "renderer": 233899,
+          "GPU": 29388,
+          "network.mojom.NetworkService": 43773,
+          "storage.mojom.StorageService": 9335
+        },
+        "pssKiB": 455188,
+        "processes": 6,
+        "heapBytes": 5781152,
+        "backingBytes": 59281101
+      },
+      {
+        "elapsedMs": 1005,
+        "rssKiB": 896640,
+        "pssByTypeKiB": {
+          "browser": 138850,
+          "renderer": 181596,
+          "GPU": 29366,
+          "network.mojom.NetworkService": 43781,
+          "storage.mojom.StorageService": 9335
+        },
+        "pssKiB": 402928,
+        "processes": 6,
+        "heapBytes": 4094284,
+        "backingBytes": 59280786
+      },
+      {
+        "elapsedMs": 1077,
+        "rssKiB": 896928,
+        "pssByTypeKiB": {
+          "browser": 138994,
+          "renderer": 180801,
+          "GPU": 29355,
+          "network.mojom.NetworkService": 43664,
+          "storage.mojom.StorageService": 9334
+        },
+        "pssKiB": 402148,
+        "processes": 6,
+        "heapBytes": 4095300,
+        "backingBytes": 59280786
+      },
+      {
+        "elapsedMs": 1146,
+        "rssKiB": 898576,
+        "pssByTypeKiB": {
+          "browser": 138994,
+          "renderer": 182393,
+          "GPU": 29355,
+          "network.mojom.NetworkService": 43664,
+          "storage.mojom.StorageService": 9334
+        },
+        "pssKiB": 403740,
+        "processes": 6,
+        "heapBytes": 4095820,
+        "backingBytes": 59280786
+      },
+      {
+        "elapsedMs": 1211,
+        "rssKiB": 908788,
+        "pssByTypeKiB": {
+          "browser": 138993,
+          "renderer": 192549,
+          "GPU": 29355,
+          "network.mojom.NetworkService": 43666,
+          "storage.mojom.StorageService": 9334
+        },
+        "pssKiB": 413897,
+        "processes": 6,
+        "heapBytes": 4097364,
+        "backingBytes": 59280786
+      },
+      {
+        "elapsedMs": 1293,
+        "rssKiB": 915248,
+        "pssByTypeKiB": {
+          "browser": 138987,
+          "renderer": 198938,
+          "GPU": 29352,
+          "network.mojom.NetworkService": 43663,
+          "storage.mojom.StorageService": 9334
+        },
+        "pssKiB": 420274,
+        "processes": 6,
+        "heapBytes": 4097712,
+        "backingBytes": 59280786
+      },
+      {
+        "elapsedMs": 1355,
+        "rssKiB": 915248,
+        "pssByTypeKiB": {
+          "browser": 138967,
+          "renderer": 198872,
+          "GPU": 29350,
+          "network.mojom.NetworkService": 43652,
+          "storage.mojom.StorageService": 9333
+        },
+        "pssKiB": 420174,
+        "processes": 6,
+        "heapBytes": 4097712,
+        "backingBytes": 59280786
+      },
+      {
+        "elapsedMs": 1422,
+        "rssKiB": 919036,
+        "pssByTypeKiB": {
+          "browser": 138967,
+          "renderer": 202416,
+          "GPU": 29350,
+          "network.mojom.NetworkService": 43652,
+          "storage.mojom.StorageService": 9333
+        },
+        "pssKiB": 423718,
+        "processes": 6,
+        "heapBytes": 4097712,
+        "backingBytes": 59280786
+      },
+      {
+        "elapsedMs": 1498,
+        "rssKiB": 918668,
+        "pssByTypeKiB": {
+          "browser": 138967,
+          "renderer": 202292,
+          "GPU": 29350,
+          "network.mojom.NetworkService": 43652,
+          "storage.mojom.StorageService": 9333
+        },
+        "pssKiB": 423594,
+        "processes": 6,
+        "heapBytes": 4097712,
+        "backingBytes": 59280786
+      },
+      {
+        "elapsedMs": 1566,
+        "rssKiB": 918744,
+        "pssByTypeKiB": {
+          "browser": 138967,
+          "renderer": 202368,
+          "GPU": 29350,
+          "network.mojom.NetworkService": 43652,
+          "storage.mojom.StorageService": 9333
+        },
+        "pssKiB": 423670,
+        "processes": 6,
+        "heapBytes": 4097712,
+        "backingBytes": 59280786
+      },
+      {
+        "elapsedMs": 1638,
+        "rssKiB": 920044,
+        "pssByTypeKiB": {
+          "browser": 138967,
+          "renderer": 203928,
+          "GPU": 29350,
+          "network.mojom.NetworkService": 43652,
+          "storage.mojom.StorageService": 9333
+        },
+        "pssKiB": 425230,
+        "processes": 6,
+        "heapBytes": 4097712,
+        "backingBytes": 59280786
+      },
+      {
+        "elapsedMs": 1707,
+        "rssKiB": 919888,
+        "pssByTypeKiB": {
+          "browser": 138967,
+          "renderer": 203512,
+          "GPU": 29350,
+          "network.mojom.NetworkService": 43652,
+          "storage.mojom.StorageService": 9333
+        },
+        "pssKiB": 424814,
+        "processes": 6,
+        "heapBytes": 4097712,
+        "backingBytes": 59280786
+      },
+      {
+        "elapsedMs": 1780,
+        "rssKiB": 920500,
+        "pssByTypeKiB": {
+          "browser": 138967,
+          "renderer": 204309,
+          "GPU": 29350,
+          "network.mojom.NetworkService": 43651,
+          "storage.mojom.StorageService": 9333
+        },
+        "pssKiB": 425610,
+        "processes": 6,
+        "heapBytes": 4098068,
+        "backingBytes": 59280786
+      },
+      {
+        "elapsedMs": 1848,
+        "rssKiB": 895100,
+        "pssByTypeKiB": {
+          "browser": 139030,
+          "renderer": 179572,
+          "GPU": 29349,
+          "network.mojom.NetworkService": 43691,
+          "storage.mojom.StorageService": 9333
+        },
+        "pssKiB": 400975,
+        "processes": 6,
+        "heapBytes": 5524436,
+        "backingBytes": 13320913
+      },
+      {
+        "elapsedMs": 1920,
+        "rssKiB": 896756,
+        "pssByTypeKiB": {
+          "browser": 138914,
+          "renderer": 180264,
+          "GPU": 29349,
+          "network.mojom.NetworkService": 43691,
+          "storage.mojom.StorageService": 9333
+        },
+        "pssKiB": 401551,
+        "processes": 6,
+        "heapBytes": 5526904,
+        "backingBytes": 13320913
+      },
+      {
+        "elapsedMs": 1991,
+        "rssKiB": 892848,
+        "pssByTypeKiB": {
+          "browser": 138630,
+          "renderer": 176560,
+          "GPU": 29349,
+          "network.mojom.NetworkService": 43691,
+          "storage.mojom.StorageService": 9333
+        },
+        "pssKiB": 397563,
+        "processes": 6,
+        "heapBytes": 6035148,
+        "backingBytes": 14135334
+      },
+      {
+        "elapsedMs": 2065,
+        "rssKiB": 904800,
+        "pssByTypeKiB": {
+          "browser": 137772,
+          "renderer": 188473,
+          "GPU": 29340,
+          "network.mojom.NetworkService": 43663,
+          "storage.mojom.StorageService": 9333
+        },
+        "pssKiB": 408581,
+        "processes": 6,
+        "heapBytes": 6150228,
+        "backingBytes": 8565593
+      },
+      {
+        "elapsedMs": 2123,
+        "rssKiB": 912548,
+        "pssByTypeKiB": {
+          "browser": 137771,
+          "renderer": 196739,
+          "GPU": 29340,
+          "network.mojom.NetworkService": 43649,
+          "storage.mojom.StorageService": 9333
+        },
+        "pssKiB": 416832,
+        "processes": 6,
+        "heapBytes": 5553960,
+        "backingBytes": 13502382
+      },
+      {
+        "elapsedMs": 2194,
+        "rssKiB": 900620,
+        "pssByTypeKiB": {
+          "browser": 140550,
+          "renderer": 180500,
+          "GPU": 29308,
+          "network.mojom.NetworkService": 43598,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 403254,
+        "processes": 6,
+        "heapBytes": 5766168,
+        "backingBytes": 9825490
+      },
+      {
+        "elapsedMs": 2268,
+        "rssKiB": 900756,
+        "pssByTypeKiB": {
+          "browser": 140520,
+          "renderer": 180562,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43595,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 403281,
+        "processes": 6,
+        "heapBytes": 5814488,
+        "backingBytes": 10171384
+      },
+      {
+        "elapsedMs": 2333,
+        "rssKiB": 922656,
+        "pssByTypeKiB": {
+          "browser": 140508,
+          "renderer": 203400,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43595,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 426107,
+        "processes": 6,
+        "heapBytes": 5973652,
+        "backingBytes": 29218156
+      },
+      {
+        "elapsedMs": 2404,
+        "rssKiB": 944404,
+        "pssByTypeKiB": {
+          "browser": 140580,
+          "renderer": 224580,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43595,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 447359,
+        "processes": 6,
+        "heapBytes": 5323264,
+        "backingBytes": 31255809
+      },
+      {
+        "elapsedMs": 2478,
+        "rssKiB": 949952,
+        "pssByTypeKiB": {
+          "browser": 140586,
+          "renderer": 230622,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43595,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 453407,
+        "processes": 6,
+        "heapBytes": 4969656,
+        "backingBytes": 20657409
+      },
+      {
+        "elapsedMs": 2549,
+        "rssKiB": 980608,
+        "pssByTypeKiB": {
+          "browser": 140566,
+          "renderer": 260250,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43595,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 483015,
+        "processes": 6,
+        "heapBytes": 6305336,
+        "backingBytes": 19966308
+      },
+      {
+        "elapsedMs": 2618,
+        "rssKiB": 989584,
+        "pssByTypeKiB": {
+          "browser": 140566,
+          "renderer": 269254,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43607,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 492031,
+        "processes": 6,
+        "heapBytes": 6306668,
+        "backingBytes": 19966308
+      },
+      {
+        "elapsedMs": 2685,
+        "rssKiB": 990092,
+        "pssByTypeKiB": {
+          "browser": 140566,
+          "renderer": 269762,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43607,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 492539,
+        "processes": 6,
+        "heapBytes": 6307008,
+        "backingBytes": 19966308
+      },
+      {
+        "elapsedMs": 2754,
+        "rssKiB": 994420,
+        "pssByTypeKiB": {
+          "browser": 140566,
+          "renderer": 274090,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43607,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 496867,
+        "processes": 6,
+        "heapBytes": 6307724,
+        "backingBytes": 19966308
+      },
+      {
+        "elapsedMs": 2827,
+        "rssKiB": 996404,
+        "pssByTypeKiB": {
+          "browser": 140566,
+          "renderer": 276026,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43607,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 498803,
+        "processes": 6,
+        "heapBytes": 6308412,
+        "backingBytes": 19966308
+      },
+      {
+        "elapsedMs": 2900,
+        "rssKiB": 999100,
+        "pssByTypeKiB": {
+          "browser": 140566,
+          "renderer": 278774,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43607,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 501551,
+        "processes": 6,
+        "heapBytes": 6309128,
+        "backingBytes": 19966308
+      },
+      {
+        "elapsedMs": 2965,
+        "rssKiB": 999080,
+        "pssByTypeKiB": {
+          "browser": 140566,
+          "renderer": 278764,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43607,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 501541,
+        "processes": 6,
+        "heapBytes": 6309128,
+        "backingBytes": 19966308
+      },
+      {
+        "elapsedMs": 3034,
+        "rssKiB": 1001660,
+        "pssByTypeKiB": {
+          "browser": 140566,
+          "renderer": 281336,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43607,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 504113,
+        "processes": 6,
+        "heapBytes": 6309844,
+        "backingBytes": 19966308
+      },
+      {
+        "elapsedMs": 3106,
+        "rssKiB": 1007992,
+        "pssByTypeKiB": {
+          "browser": 140546,
+          "renderer": 287688,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43607,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 510445,
+        "processes": 6,
+        "heapBytes": 6310192,
+        "backingBytes": 19966308
+      },
+      {
+        "elapsedMs": 3177,
+        "rssKiB": 1007992,
+        "pssByTypeKiB": {
+          "browser": 140546,
+          "renderer": 287688,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43607,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 510445,
+        "processes": 6,
+        "heapBytes": 6310192,
+        "backingBytes": 19966308
+      },
+      {
+        "elapsedMs": 3250,
+        "rssKiB": 1011704,
+        "pssByTypeKiB": {
+          "browser": 140546,
+          "renderer": 291400,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43607,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 514157,
+        "processes": 6,
+        "heapBytes": 6310192,
+        "backingBytes": 19966308
+      },
+      {
+        "elapsedMs": 3317,
+        "rssKiB": 1011868,
+        "pssByTypeKiB": {
+          "browser": 140546,
+          "renderer": 291564,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43607,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 514321,
+        "processes": 6,
+        "heapBytes": 6310192,
+        "backingBytes": 19966308
+      },
+      {
+        "elapsedMs": 3387,
+        "rssKiB": 1012224,
+        "pssByTypeKiB": {
+          "browser": 140546,
+          "renderer": 291900,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43627,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 514677,
+        "processes": 6,
+        "heapBytes": 6310192,
+        "backingBytes": 19966308
+      },
+      {
+        "elapsedMs": 3458,
+        "rssKiB": 1012648,
+        "pssByTypeKiB": {
+          "browser": 140546,
+          "renderer": 292236,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43627,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 515013,
+        "processes": 6,
+        "heapBytes": 6310192,
+        "backingBytes": 19966308
+      },
+      {
+        "elapsedMs": 3528,
+        "rssKiB": 1012860,
+        "pssByTypeKiB": {
+          "browser": 140546,
+          "renderer": 292536,
+          "GPU": 29306,
+          "network.mojom.NetworkService": 43627,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 515313,
+        "processes": 6,
+        "heapBytes": 6310192,
+        "backingBytes": 19966308
+      },
+      {
+        "elapsedMs": 3597,
+        "rssKiB": 970204,
+        "pssByTypeKiB": {
+          "browser": 139883,
+          "renderer": 250734,
+          "GPU": 29301,
+          "network.mojom.NetworkService": 43672,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 472888,
+        "processes": 6,
+        "heapBytes": 6525320,
+        "backingBytes": 25040720
+      },
+      {
+        "elapsedMs": 3669,
+        "rssKiB": 965800,
+        "pssByTypeKiB": {
+          "browser": 139625,
+          "renderer": 246112,
+          "GPU": 29301,
+          "network.mojom.NetworkService": 43672,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 468008,
+        "processes": 6,
+        "heapBytes": 5239808,
+        "backingBytes": 11600669
+      },
+      {
+        "elapsedMs": 3738,
+        "rssKiB": 970648,
+        "pssByTypeKiB": {
+          "browser": 139649,
+          "renderer": 250252,
+          "GPU": 29301,
+          "network.mojom.NetworkService": 43696,
+          "storage.mojom.StorageService": 9298
+        },
+        "pssKiB": 472196,
+        "processes": 6,
+        "heapBytes": 5242560,
+        "backingBytes": 11600669
+      },
+      {
+        "elapsedMs": 3809,
+        "rssKiB": 972952,
+        "pssByTypeKiB": {
+          "browser": 139649,
+          "renderer": 253543,
+          "GPU": 29301,
+          "network.mojom.NetworkService": 43696,
+          "storage.mojom.StorageService": 9297
+        },
+        "pssKiB": 475486,
+        "processes": 6,
+        "heapBytes": 5244328,
+        "backingBytes": 11600669
+      },
+      {
+        "elapsedMs": 3880,
+        "rssKiB": 981440,
+        "pssByTypeKiB": {
+          "browser": 139647,
+          "renderer": 261966,
+          "GPU": 29300,
+          "network.mojom.NetworkService": 43709,
+          "storage.mojom.StorageService": 9297
+        },
+        "pssKiB": 483919,
+        "processes": 6,
+        "heapBytes": 5245844,
+        "backingBytes": 9458372
+      },
+      {
+        "elapsedMs": 3949,
+        "rssKiB": 961888,
+        "pssByTypeKiB": {
+          "browser": 140690,
+          "renderer": 240855,
+          "GPU": 29298,
+          "network.mojom.NetworkService": 43708,
+          "storage.mojom.StorageService": 9296
+        },
+        "pssKiB": 463847,
+        "processes": 6,
+        "heapBytes": 5442484,
+        "backingBytes": 3111128
+      },
+      {
+        "elapsedMs": 4020,
+        "rssKiB": 961600,
+        "pssByTypeKiB": {
+          "browser": 140686,
+          "renderer": 240567,
+          "GPU": 29298,
+          "network.mojom.NetworkService": 43708,
+          "storage.mojom.StorageService": 9296
+        },
+        "pssKiB": 463555,
+        "processes": 6,
+        "heapBytes": 6239840,
+        "backingBytes": 3111128
+      },
+      {
+        "elapsedMs": 4096,
+        "rssKiB": 978740,
+        "pssByTypeKiB": {
+          "browser": 140698,
+          "renderer": 258420,
+          "GPU": 29298,
+          "network.mojom.NetworkService": 43708,
+          "storage.mojom.StorageService": 9296
+        },
+        "pssKiB": 481420,
+        "processes": 6,
+        "heapBytes": 8169648,
+        "backingBytes": 24229120
+      },
+      {
+        "elapsedMs": 4164,
+        "rssKiB": 996476,
+        "pssByTypeKiB": {
+          "browser": 140704,
+          "renderer": 276598,
+          "GPU": 29298,
+          "network.mojom.NetworkService": 43708,
+          "storage.mojom.StorageService": 9296
+        },
+        "pssKiB": 499604,
+        "processes": 6,
+        "heapBytes": 5366496,
+        "backingBytes": 28030209
+      },
+      {
+        "elapsedMs": 4232,
+        "rssKiB": 1020308,
+        "pssByTypeKiB": {
+          "browser": 140521,
+          "renderer": 299364,
+          "GPU": 29298,
+          "network.mojom.NetworkService": 43699,
+          "storage.mojom.StorageService": 9296
+        },
+        "pssKiB": 522178,
+        "processes": 6,
+        "heapBytes": 5592528,
+        "backingBytes": 38859009
+      },
+      {
+        "elapsedMs": 4299,
+        "rssKiB": 1037464,
+        "pssByTypeKiB": {
+          "browser": 140529,
+          "renderer": 316528,
+          "GPU": 29298,
+          "network.mojom.NetworkService": 43699,
+          "storage.mojom.StorageService": 9296
+        },
+        "pssKiB": 539350,
+        "processes": 6,
+        "heapBytes": 5438420,
+        "backingBytes": 34251009
+      },
+      {
+        "elapsedMs": 4383,
+        "rssKiB": 1067380,
+        "pssByTypeKiB": {
+          "browser": 140247,
+          "renderer": 346322,
+          "GPU": 29298,
+          "network.mojom.NetworkService": 43735,
+          "storage.mojom.StorageService": 9296
+        },
+        "pssKiB": 568898,
+        "processes": 6,
+        "heapBytes": 6641112,
+        "backingBytes": 29182308
+      },
+      {
+        "elapsedMs": 4444,
+        "rssKiB": 1066972,
+        "pssByTypeKiB": {
+          "browser": 140247,
+          "renderer": 346006,
+          "GPU": 29298,
+          "network.mojom.NetworkService": 43735,
+          "storage.mojom.StorageService": 9296
+        },
+        "pssKiB": 568582,
+        "processes": 6,
+        "heapBytes": 6641112,
+        "backingBytes": 29182308
+      },
+      {
+        "elapsedMs": 4515,
+        "rssKiB": 1069368,
+        "pssByTypeKiB": {
+          "browser": 140247,
+          "renderer": 348322,
+          "GPU": 29298,
+          "network.mojom.NetworkService": 43735,
+          "storage.mojom.StorageService": 9296
+        },
+        "pssKiB": 570898,
+        "processes": 6,
+        "heapBytes": 6641816,
+        "backingBytes": 29182308
+      },
+      {
+        "elapsedMs": 4588,
+        "rssKiB": 1074768,
+        "pssByTypeKiB": {
+          "browser": 140247,
+          "renderer": 353802,
+          "GPU": 29298,
+          "network.mojom.NetworkService": 43735,
+          "storage.mojom.StorageService": 9296
+        },
+        "pssKiB": 576378,
+        "processes": 6,
+        "heapBytes": 6642168,
+        "backingBytes": 29182308
+      },
+      {
+        "elapsedMs": 4656,
+        "rssKiB": 1076244,
+        "pssByTypeKiB": {
+          "browser": 140178,
+          "renderer": 355802,
+          "GPU": 29070,
+          "network.mojom.NetworkService": 43710,
+          "storage.mojom.StorageService": 9296
+        },
+        "pssKiB": 578056,
+        "processes": 6,
+        "heapBytes": 6642856,
+        "backingBytes": 29182308
+      },
+      {
+        "elapsedMs": 4728,
+        "rssKiB": 1079288,
+        "pssByTypeKiB": {
+          "browser": 140178,
+          "renderer": 358846,
+          "GPU": 29070,
+          "network.mojom.NetworkService": 43710,
+          "storage.mojom.StorageService": 9296
+        },
+        "pssKiB": 581100,
+        "processes": 6,
+        "heapBytes": 6643572,
+        "backingBytes": 29182308
+      },
+      {
+        "elapsedMs": 4796,
+        "rssKiB": 1080196,
+        "pssByTypeKiB": {
+          "browser": 140164,
+          "renderer": 359754,
+          "GPU": 29070,
+          "network.mojom.NetworkService": 43710,
+          "storage.mojom.StorageService": 9283
+        },
+        "pssKiB": 581981,
+        "processes": 6,
+        "heapBytes": 6644288,
+        "backingBytes": 29182308
+      },
+      {
+        "elapsedMs": 4869,
+        "rssKiB": 1089036,
+        "pssByTypeKiB": {
+          "browser": 140168,
+          "renderer": 368590,
+          "GPU": 29070,
+          "network.mojom.NetworkService": 43710,
+          "storage.mojom.StorageService": 9283
+        },
+        "pssKiB": 590821,
+        "processes": 6,
+        "heapBytes": 6644636,
+        "backingBytes": 29182308
+      },
+      {
+        "elapsedMs": 4937,
+        "rssKiB": 1089040,
+        "pssByTypeKiB": {
+          "browser": 140172,
+          "renderer": 368590,
+          "GPU": 29070,
+          "network.mojom.NetworkService": 43710,
+          "storage.mojom.StorageService": 9283
+        },
+        "pssKiB": 590825,
+        "processes": 6,
+        "heapBytes": 6644636,
+        "backingBytes": 29182308
+      },
+      {
+        "elapsedMs": 5005,
+        "rssKiB": 1091892,
+        "pssByTypeKiB": {
+          "browser": 139523,
+          "renderer": 372007,
+          "GPU": 29147,
+          "network.mojom.NetworkService": 43722,
+          "storage.mojom.StorageService": 9283
+        },
+        "pssKiB": 593682,
+        "processes": 6,
+        "heapBytes": 6644636,
+        "backingBytes": 29182308
+      },
+      {
+        "elapsedMs": 5074,
+        "rssKiB": 1091148,
+        "pssByTypeKiB": {
+          "browser": 138421,
+          "renderer": 372959,
+          "GPU": 29485,
+          "network.mojom.NetworkService": 43722,
+          "storage.mojom.StorageService": 9283
+        },
+        "pssKiB": 593870,
+        "processes": 6,
+        "heapBytes": 6644636,
+        "backingBytes": 29182308
+      },
+      {
+        "elapsedMs": 5146,
+        "rssKiB": 1091056,
+        "pssByTypeKiB": {
+          "browser": 138355,
+          "renderer": 372532,
+          "GPU": 29506,
+          "network.mojom.NetworkService": 43693,
+          "storage.mojom.StorageService": 9282
+        },
+        "pssKiB": 593368,
+        "processes": 6,
+        "heapBytes": 6644636,
+        "backingBytes": 29182308
+      },
+      {
+        "elapsedMs": 5218,
+        "rssKiB": 1091484,
+        "pssByTypeKiB": {
+          "browser": 138353,
+          "renderer": 373067,
+          "GPU": 29503,
+          "network.mojom.NetworkService": 43693,
+          "storage.mojom.StorageService": 9281
+        },
+        "pssKiB": 593897,
+        "processes": 6,
+        "heapBytes": 6644636,
+        "backingBytes": 29182308
+      },
+      {
+        "elapsedMs": 5286,
+        "rssKiB": 1091784,
+        "pssByTypeKiB": {
+          "browser": 138249,
+          "renderer": 373198,
+          "GPU": 29502,
+          "network.mojom.NetworkService": 43672,
+          "storage.mojom.StorageService": 9280
+        },
+        "pssKiB": 593901,
+        "processes": 6,
+        "heapBytes": 6644636,
+        "backingBytes": 29182308
+      },
+      {
+        "elapsedMs": 5358,
+        "rssKiB": 1094668,
+        "pssByTypeKiB": {
+          "browser": 138027,
+          "renderer": 374162,
+          "GPU": 29568,
+          "network.mojom.NetworkService": 43672,
+          "storage.mojom.StorageService": 9280
+        },
+        "pssKiB": 594709,
+        "processes": 6,
+        "heapBytes": 6644992,
+        "backingBytes": 29182308
+      },
+      {
+        "elapsedMs": 5426,
+        "rssKiB": 1052632,
+        "pssByTypeKiB": {
+          "browser": 137935,
+          "renderer": 334458,
+          "GPU": 29600,
+          "network.mojom.NetworkService": 43672,
+          "storage.mojom.StorageService": 9280
+        },
+        "pssKiB": 554945,
+        "processes": 6,
+        "heapBytes": 7122248,
+        "backingBytes": 38250320
+      },
+      {
+        "elapsedMs": 5505,
+        "rssKiB": 1057188,
+        "pssByTypeKiB": {
+          "browser": 138083,
+          "renderer": 338834,
+          "GPU": 29600,
+          "network.mojom.NetworkService": 43704,
+          "storage.mojom.StorageService": 9280
+        },
+        "pssKiB": 559501,
+        "processes": 6,
+        "heapBytes": 7265000,
+        "backingBytes": 39356240
+      },
+      {
+        "elapsedMs": 5572,
+        "rssKiB": 1060824,
+        "pssByTypeKiB": {
+          "browser": 138031,
+          "renderer": 342906,
+          "GPU": 29600,
+          "network.mojom.NetworkService": 43704,
+          "storage.mojom.StorageService": 9280
+        },
+        "pssKiB": 563521,
+        "processes": 6,
+        "heapBytes": 7267440,
+        "backingBytes": 39356240
+      },
+      {
+        "elapsedMs": 5639,
+        "rssKiB": 1060320,
+        "pssByTypeKiB": {
+          "browser": 138031,
+          "renderer": 342018,
+          "GPU": 29600,
+          "network.mojom.NetworkService": 43704,
+          "storage.mojom.StorageService": 9280
+        },
+        "pssKiB": 562633,
+        "processes": 6,
+        "heapBytes": 7268852,
+        "backingBytes": 39356240
+      },
+      {
+        "elapsedMs": 5706,
+        "rssKiB": 1055992,
+        "pssByTypeKiB": {
+          "browser": 138019,
+          "renderer": 337702,
+          "GPU": 29600,
+          "network.mojom.NetworkService": 43704,
+          "storage.mojom.StorageService": 9280
+        },
+        "pssKiB": 558305,
+        "processes": 6,
+        "heapBytes": 7667132,
+        "backingBytes": 40006716
+      },
+      {
+        "elapsedMs": 5779,
+        "rssKiB": 1044996,
+        "pssByTypeKiB": {
+          "browser": 137930,
+          "renderer": 326718,
+          "GPU": 29600,
+          "network.mojom.NetworkService": 43724,
+          "storage.mojom.StorageService": 9280
+        },
+        "pssKiB": 547252,
+        "processes": 6,
+        "heapBytes": 7896448,
+        "backingBytes": 12477070
+      },
+      {
+        "elapsedMs": 5846,
+        "rssKiB": 1021968,
+        "pssByTypeKiB": {
+          "browser": 139250,
+          "renderer": 302366,
+          "GPU": 29600,
+          "network.mojom.NetworkService": 43724,
+          "storage.mojom.StorageService": 9280
+        },
+        "pssKiB": 524220,
+        "processes": 6,
+        "heapBytes": 5634084,
+        "backingBytes": 3111128
+      },
+      {
+        "elapsedMs": 5919,
+        "rssKiB": 1021988,
+        "pssByTypeKiB": {
+          "browser": 139249,
+          "renderer": 302384,
+          "GPU": 29599,
+          "network.mojom.NetworkService": 43723,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 524234,
+        "processes": 6,
+        "heapBytes": 6309744,
+        "backingBytes": 3111128
+      },
+      {
+        "elapsedMs": 5989,
+        "rssKiB": 1024964,
+        "pssByTypeKiB": {
+          "browser": 139253,
+          "renderer": 305356,
+          "GPU": 29599,
+          "network.mojom.NetworkService": 43723,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 527210,
+        "processes": 6,
+        "heapBytes": 7557840,
+        "backingBytes": 19851520
+      },
+      {
+        "elapsedMs": 6059,
+        "rssKiB": 1024216,
+        "pssByTypeKiB": {
+          "browser": 139247,
+          "renderer": 305614,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43720,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 526399,
+        "processes": 6,
+        "heapBytes": 5161964,
+        "backingBytes": 18583809
+      },
+      {
+        "elapsedMs": 6129,
+        "rssKiB": 1036336,
+        "pssByTypeKiB": {
+          "browser": 139235,
+          "renderer": 317750,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43720,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 538523,
+        "processes": 6,
+        "heapBytes": 5448944,
+        "backingBytes": 28030209
+      },
+      {
+        "elapsedMs": 6202,
+        "rssKiB": 1044608,
+        "pssByTypeKiB": {
+          "browser": 139235,
+          "renderer": 326266,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43720,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 547039,
+        "processes": 6,
+        "heapBytes": 5500320,
+        "backingBytes": 31716609
+      },
+      {
+        "elapsedMs": 6267,
+        "rssKiB": 1036200,
+        "pssByTypeKiB": {
+          "browser": 139235,
+          "renderer": 317894,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43720,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 538667,
+        "processes": 6,
+        "heapBytes": 5263564,
+        "backingBytes": 20427009
+      },
+      {
+        "elapsedMs": 6343,
+        "rssKiB": 1047028,
+        "pssByTypeKiB": {
+          "browser": 139211,
+          "renderer": 328462,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43720,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 549211,
+        "processes": 6,
+        "heapBytes": 6395912,
+        "backingBytes": 12363108
+      },
+      {
+        "elapsedMs": 6411,
+        "rssKiB": 1055868,
+        "pssByTypeKiB": {
+          "browser": 138527,
+          "renderer": 337958,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43748,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 558051,
+        "processes": 6,
+        "heapBytes": 6396920,
+        "backingBytes": 12363108
+      },
+      {
+        "elapsedMs": 6480,
+        "rssKiB": 1057072,
+        "pssByTypeKiB": {
+          "browser": 138527,
+          "renderer": 338470,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43748,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 558563,
+        "processes": 6,
+        "heapBytes": 6397260,
+        "backingBytes": 12363108
+      },
+      {
+        "elapsedMs": 6554,
+        "rssKiB": 1058148,
+        "pssByTypeKiB": {
+          "browser": 138527,
+          "renderer": 340710,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43748,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 560803,
+        "processes": 6,
+        "heapBytes": 6397624,
+        "backingBytes": 12363108
+      },
+      {
+        "elapsedMs": 6626,
+        "rssKiB": 1064524,
+        "pssByTypeKiB": {
+          "browser": 138527,
+          "renderer": 346614,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43748,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 566707,
+        "processes": 6,
+        "heapBytes": 6397976,
+        "backingBytes": 12363108
+      },
+      {
+        "elapsedMs": 6689,
+        "rssKiB": 1065252,
+        "pssByTypeKiB": {
+          "browser": 138527,
+          "renderer": 347342,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43748,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 567435,
+        "processes": 6,
+        "heapBytes": 6398664,
+        "backingBytes": 12363108
+      },
+      {
+        "elapsedMs": 6766,
+        "rssKiB": 1068736,
+        "pssByTypeKiB": {
+          "browser": 138527,
+          "renderer": 350826,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43748,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 570919,
+        "processes": 6,
+        "heapBytes": 6399380,
+        "backingBytes": 12363108
+      },
+      {
+        "elapsedMs": 6829,
+        "rssKiB": 1069540,
+        "pssByTypeKiB": {
+          "browser": 138527,
+          "renderer": 351630,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43748,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 571723,
+        "processes": 6,
+        "heapBytes": 6400096,
+        "backingBytes": 12363108
+      },
+      {
+        "elapsedMs": 6904,
+        "rssKiB": 1077004,
+        "pssByTypeKiB": {
+          "browser": 138527,
+          "renderer": 359094,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43748,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 579187,
+        "processes": 6,
+        "heapBytes": 6400444,
+        "backingBytes": 12363108
+      },
+      {
+        "elapsedMs": 6971,
+        "rssKiB": 1077004,
+        "pssByTypeKiB": {
+          "browser": 138527,
+          "renderer": 359094,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43748,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 579187,
+        "processes": 6,
+        "heapBytes": 6400444,
+        "backingBytes": 12363108
+      },
+      {
+        "elapsedMs": 7041,
+        "rssKiB": 1081032,
+        "pssByTypeKiB": {
+          "browser": 138527,
+          "renderer": 363122,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43748,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 583215,
+        "processes": 6,
+        "heapBytes": 6400444,
+        "backingBytes": 12363108
+      },
+      {
+        "elapsedMs": 7117,
+        "rssKiB": 1081348,
+        "pssByTypeKiB": {
+          "browser": 138527,
+          "renderer": 363462,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43748,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 583555,
+        "processes": 6,
+        "heapBytes": 6400444,
+        "backingBytes": 12363108
+      },
+      {
+        "elapsedMs": 7185,
+        "rssKiB": 1081664,
+        "pssByTypeKiB": {
+          "browser": 138527,
+          "renderer": 363754,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43748,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 583847,
+        "processes": 6,
+        "heapBytes": 6400444,
+        "backingBytes": 12363108
+      },
+      {
+        "elapsedMs": 7257,
+        "rssKiB": 1082140,
+        "pssByTypeKiB": {
+          "browser": 138527,
+          "renderer": 364230,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43748,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 584323,
+        "processes": 6,
+        "heapBytes": 6400444,
+        "backingBytes": 12363108
+      },
+      {
+        "elapsedMs": 7324,
+        "rssKiB": 1082444,
+        "pssByTypeKiB": {
+          "browser": 138527,
+          "renderer": 364534,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43748,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 584627,
+        "processes": 6,
+        "heapBytes": 6400444,
+        "backingBytes": 12363108
+      },
+      {
+        "elapsedMs": 7391,
+        "rssKiB": 1041192,
+        "pssByTypeKiB": {
+          "browser": 138303,
+          "renderer": 323698,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43748,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 543567,
+        "processes": 6,
+        "heapBytes": 6854740,
+        "backingBytes": 21123920
+      },
+      {
+        "elapsedMs": 7461,
+        "rssKiB": 1046756,
+        "pssByTypeKiB": {
+          "browser": 138279,
+          "renderer": 328742,
+          "GPU": 28539,
+          "network.mojom.NetworkService": 43752,
+          "storage.mojom.StorageService": 9279
+        },
+        "pssKiB": 548591,
+        "processes": 6,
+        "heapBytes": 7015684,
+        "backingBytes": 22537040
+      },
+      {
+        "elapsedMs": 7540,
+        "rssKiB": 1047456,
+        "pssByTypeKiB": {
+          "browser": 138277,
+          "renderer": 330276,
+          "GPU": 28538,
+          "network.mojom.NetworkService": 43751,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 550119,
+        "processes": 6,
+        "heapBytes": 7018152,
+        "backingBytes": 22537040
+      },
+      {
+        "elapsedMs": 7610,
+        "rssKiB": 1044044,
+        "pssByTypeKiB": {
+          "browser": 138276,
+          "renderer": 326375,
+          "GPU": 28537,
+          "network.mojom.NetworkService": 43750,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 546215,
+        "processes": 6,
+        "heapBytes": 7332692,
+        "backingBytes": 23187516
+      },
+      {
+        "elapsedMs": 7677,
+        "rssKiB": 1049260,
+        "pssByTypeKiB": {
+          "browser": 138052,
+          "renderer": 331815,
+          "GPU": 28537,
+          "network.mojom.NetworkService": 43750,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 551431,
+        "processes": 6,
+        "heapBytes": 5358416,
+        "backingBytes": 11958670
+      },
+      {
+        "elapsedMs": 7742,
+        "rssKiB": 1028556,
+        "pssByTypeKiB": {
+          "browser": 140341,
+          "renderer": 308460,
+          "GPU": 28537,
+          "network.mojom.NetworkService": 44057,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 530672,
+        "processes": 6,
+        "heapBytes": 5974764,
+        "backingBytes": 3372559
+      },
+      {
+        "elapsedMs": 7811,
+        "rssKiB": 1032060,
+        "pssByTypeKiB": {
+          "browser": 140297,
+          "renderer": 312076,
+          "GPU": 28537,
+          "network.mojom.NetworkService": 44057,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 534244,
+        "processes": 6,
+        "heapBytes": 6362060,
+        "backingBytes": 36586007
+      },
+      {
+        "elapsedMs": 7882,
+        "rssKiB": 1046968,
+        "pssByTypeKiB": {
+          "browser": 140297,
+          "renderer": 326908,
+          "GPU": 28537,
+          "network.mojom.NetworkService": 44057,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 549076,
+        "processes": 6,
+        "heapBytes": 5387504,
+        "backingBytes": 47990779
+      },
+      {
+        "elapsedMs": 7954,
+        "rssKiB": 1059268,
+        "pssByTypeKiB": {
+          "browser": 140299,
+          "renderer": 339834,
+          "GPU": 28537,
+          "network.mojom.NetworkService": 44057,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 562004,
+        "processes": 6,
+        "heapBytes": 5466024,
+        "backingBytes": 50582779
+      },
+      {
+        "elapsedMs": 8023,
+        "rssKiB": 1057908,
+        "pssByTypeKiB": {
+          "browser": 140303,
+          "renderer": 338350,
+          "GPU": 28537,
+          "network.mojom.NetworkService": 44057,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 560524,
+        "processes": 6,
+        "heapBytes": 5334924,
+        "backingBytes": 36585979
+      },
+      {
+        "elapsedMs": 8094,
+        "rssKiB": 1093100,
+        "pssByTypeKiB": {
+          "browser": 140309,
+          "renderer": 373868,
+          "GPU": 28537,
+          "network.mojom.NetworkService": 44057,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 596048,
+        "processes": 6,
+        "heapBytes": 5526576,
+        "backingBytes": 56285179
+      },
+      {
+        "elapsedMs": 8166,
+        "rssKiB": 1096256,
+        "pssByTypeKiB": {
+          "browser": 140317,
+          "renderer": 376768,
+          "GPU": 28537,
+          "network.mojom.NetworkService": 44057,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 598956,
+        "processes": 6,
+        "heapBytes": 5222152,
+        "backingBytes": 39177979
+      },
+      {
+        "elapsedMs": 8238,
+        "rssKiB": 1134160,
+        "pssByTypeKiB": {
+          "browser": 140325,
+          "renderer": 414676,
+          "GPU": 28537,
+          "network.mojom.NetworkService": 44057,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 636872,
+        "processes": 6,
+        "heapBytes": 5326784,
+        "backingBytes": 57321979
+      },
+      {
+        "elapsedMs": 8307,
+        "rssKiB": 1159828,
+        "pssByTypeKiB": {
+          "browser": 140333,
+          "renderer": 439664,
+          "GPU": 28537,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 661896,
+        "processes": 6,
+        "heapBytes": 6506312,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 8376,
+        "rssKiB": 1169136,
+        "pssByTypeKiB": {
+          "browser": 139567,
+          "renderer": 449536,
+          "GPU": 28536,
+          "network.mojom.NetworkService": 44207,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 671123,
+        "processes": 6,
+        "heapBytes": 6507572,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 8456,
+        "rssKiB": 1169960,
+        "pssByTypeKiB": {
+          "browser": 139567,
+          "renderer": 451356,
+          "GPU": 28536,
+          "network.mojom.NetworkService": 44207,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 672943,
+        "processes": 6,
+        "heapBytes": 6507912,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 8526,
+        "rssKiB": 1170044,
+        "pssByTypeKiB": {
+          "browser": 139567,
+          "renderer": 450444,
+          "GPU": 28536,
+          "network.mojom.NetworkService": 44207,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 672031,
+        "processes": 6,
+        "heapBytes": 6507912,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 8586,
+        "rssKiB": 1173332,
+        "pssByTypeKiB": {
+          "browser": 139567,
+          "renderer": 453864,
+          "GPU": 28536,
+          "network.mojom.NetworkService": 44207,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 675451,
+        "processes": 6,
+        "heapBytes": 6508628,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 8658,
+        "rssKiB": 1176312,
+        "pssByTypeKiB": {
+          "browser": 139567,
+          "renderer": 456744,
+          "GPU": 28536,
+          "network.mojom.NetworkService": 44207,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 678331,
+        "processes": 6,
+        "heapBytes": 6508628,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 8728,
+        "rssKiB": 1175660,
+        "pssByTypeKiB": {
+          "browser": 139566,
+          "renderer": 456003,
+          "GPU": 28536,
+          "network.mojom.NetworkService": 44206,
+          "storage.mojom.StorageService": 9277
+        },
+        "pssKiB": 677588,
+        "processes": 6,
+        "heapBytes": 6509316,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 8798,
+        "rssKiB": 1176328,
+        "pssByTypeKiB": {
+          "browser": 139550,
+          "renderer": 456666,
+          "GPU": 28531,
+          "network.mojom.NetworkService": 44183,
+          "storage.mojom.StorageService": 9266
+        },
+        "pssKiB": 678196,
+        "processes": 6,
+        "heapBytes": 6509680,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 8868,
+        "rssKiB": 1178200,
+        "pssByTypeKiB": {
+          "browser": 139484,
+          "renderer": 458888,
+          "GPU": 28491,
+          "network.mojom.NetworkService": 44140,
+          "storage.mojom.StorageService": 9255
+        },
+        "pssKiB": 680258,
+        "processes": 6,
+        "heapBytes": 6510032,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 8940,
+        "rssKiB": 1179592,
+        "pssByTypeKiB": {
+          "browser": 139479,
+          "renderer": 460579,
+          "GPU": 28491,
+          "network.mojom.NetworkService": 44135,
+          "storage.mojom.StorageService": 9255
+        },
+        "pssKiB": 681939,
+        "processes": 6,
+        "heapBytes": 6510748,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 9007,
+        "rssKiB": 1177828,
+        "pssByTypeKiB": {
+          "browser": 139479,
+          "renderer": 459602,
+          "GPU": 28490,
+          "network.mojom.NetworkService": 44135,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 680960,
+        "processes": 6,
+        "heapBytes": 6511096,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 9079,
+        "rssKiB": 1177348,
+        "pssByTypeKiB": {
+          "browser": 139484,
+          "renderer": 458352,
+          "GPU": 28475,
+          "network.mojom.NetworkService": 44140,
+          "storage.mojom.StorageService": 9255
+        },
+        "pssKiB": 679706,
+        "processes": 6,
+        "heapBytes": 6511096,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 9149,
+        "rssKiB": 1177348,
+        "pssByTypeKiB": {
+          "browser": 139483,
+          "renderer": 458352,
+          "GPU": 28474,
+          "network.mojom.NetworkService": 44140,
+          "storage.mojom.StorageService": 9255
+        },
+        "pssKiB": 679704,
+        "processes": 6,
+        "heapBytes": 6511096,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 9219,
+        "rssKiB": 1177348,
+        "pssByTypeKiB": {
+          "browser": 139483,
+          "renderer": 458352,
+          "GPU": 28474,
+          "network.mojom.NetworkService": 44140,
+          "storage.mojom.StorageService": 9255
+        },
+        "pssKiB": 679704,
+        "processes": 6,
+        "heapBytes": 6511096,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 9291,
+        "rssKiB": 1177348,
+        "pssByTypeKiB": {
+          "browser": 139482,
+          "renderer": 458350,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44139,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 679698,
+        "processes": 6,
+        "heapBytes": 6511096,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 9370,
+        "rssKiB": 1184300,
+        "pssByTypeKiB": {
+          "browser": 139482,
+          "renderer": 465238,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44139,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 686586,
+        "processes": 6,
+        "heapBytes": 6511096,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 9434,
+        "rssKiB": 1184520,
+        "pssByTypeKiB": {
+          "browser": 139482,
+          "renderer": 465522,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44139,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 686870,
+        "processes": 6,
+        "heapBytes": 6511096,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 9500,
+        "rssKiB": 1185768,
+        "pssByTypeKiB": {
+          "browser": 139482,
+          "renderer": 465878,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44139,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 687226,
+        "processes": 6,
+        "heapBytes": 6511096,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 9571,
+        "rssKiB": 1184964,
+        "pssByTypeKiB": {
+          "browser": 139482,
+          "renderer": 465966,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44139,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 687314,
+        "processes": 6,
+        "heapBytes": 6511096,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 9641,
+        "rssKiB": 1185324,
+        "pssByTypeKiB": {
+          "browser": 139482,
+          "renderer": 466326,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44139,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 687674,
+        "processes": 6,
+        "heapBytes": 6511096,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 9710,
+        "rssKiB": 1185600,
+        "pssByTypeKiB": {
+          "browser": 139482,
+          "renderer": 466602,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44139,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 687950,
+        "processes": 6,
+        "heapBytes": 6511096,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 9784,
+        "rssKiB": 1185880,
+        "pssByTypeKiB": {
+          "browser": 139491,
+          "renderer": 466875,
+          "GPU": 28474,
+          "network.mojom.NetworkService": 44140,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 688234,
+        "processes": 6,
+        "heapBytes": 6511096,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 9854,
+        "rssKiB": 1186032,
+        "pssByTypeKiB": {
+          "browser": 139331,
+          "renderer": 467187,
+          "GPU": 28474,
+          "network.mojom.NetworkService": 44140,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 688386,
+        "processes": 6,
+        "heapBytes": 6511096,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 9927,
+        "rssKiB": 1186328,
+        "pssByTypeKiB": {
+          "browser": 139331,
+          "renderer": 467459,
+          "GPU": 28474,
+          "network.mojom.NetworkService": 44164,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 688682,
+        "processes": 6,
+        "heapBytes": 6511096,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 9993,
+        "rssKiB": 1186612,
+        "pssByTypeKiB": {
+          "browser": 139327,
+          "renderer": 467739,
+          "GPU": 28474,
+          "network.mojom.NetworkService": 44164,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 688958,
+        "processes": 6,
+        "heapBytes": 6511096,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 10065,
+        "rssKiB": 1186884,
+        "pssByTypeKiB": {
+          "browser": 139327,
+          "renderer": 468011,
+          "GPU": 28474,
+          "network.mojom.NetworkService": 44164,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 689230,
+        "processes": 6,
+        "heapBytes": 6511096,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 10131,
+        "rssKiB": 1187120,
+        "pssByTypeKiB": {
+          "browser": 139327,
+          "renderer": 468283,
+          "GPU": 28474,
+          "network.mojom.NetworkService": 44164,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 689502,
+        "processes": 6,
+        "heapBytes": 6511096,
+        "backingBytes": 38659678
+      },
+      {
+        "elapsedMs": 10203,
+        "rssKiB": 1142408,
+        "pssByTypeKiB": {
+          "browser": 139103,
+          "renderer": 417595,
+          "GPU": 28474,
+          "network.mojom.NetworkService": 44164,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 638590,
+        "processes": 6,
+        "heapBytes": 6706024,
+        "backingBytes": 46872330
+      },
+      {
+        "elapsedMs": 10273,
+        "rssKiB": 1143972,
+        "pssByTypeKiB": {
+          "browser": 138629,
+          "renderer": 425984,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44166,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 646506,
+        "processes": 6,
+        "heapBytes": 7121960,
+        "backingBytes": 52217610
+      },
+      {
+        "elapsedMs": 10345,
+        "rssKiB": 1146804,
+        "pssByTypeKiB": {
+          "browser": 138629,
+          "renderer": 428568,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44166,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 649090,
+        "processes": 6,
+        "heapBytes": 7124776,
+        "backingBytes": 52217610
+      },
+      {
+        "elapsedMs": 10419,
+        "rssKiB": 1144996,
+        "pssByTypeKiB": {
+          "browser": 138629,
+          "renderer": 427436,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44166,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 647958,
+        "processes": 6,
+        "heapBytes": 8616036,
+        "backingBytes": 54100043
+      },
+      {
+        "elapsedMs": 10486,
+        "rssKiB": 1132768,
+        "pssByTypeKiB": {
+          "browser": 138325,
+          "renderer": 413892,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44166,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 634110,
+        "processes": 6,
+        "heapBytes": 8274708,
+        "backingBytes": 18347325
+      },
+      {
+        "elapsedMs": 10575,
+        "rssKiB": 1124428,
+        "pssByTypeKiB": {
+          "browser": 139933,
+          "renderer": 400464,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44166,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 622290,
+        "processes": 6,
+        "heapBytes": 11862652,
+        "backingBytes": 22674563
+      },
+      {
+        "elapsedMs": 10621,
+        "rssKiB": 1114156,
+        "pssByTypeKiB": {
+          "browser": 139905,
+          "renderer": 394644,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44166,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 616442,
+        "processes": 6,
+        "heapBytes": 6465620,
+        "backingBytes": 16952285
+      },
+      {
+        "elapsedMs": 10696,
+        "rssKiB": 1103544,
+        "pssByTypeKiB": {
+          "browser": 139889,
+          "renderer": 384408,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44166,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 606190,
+        "processes": 6,
+        "heapBytes": 6118688,
+        "backingBytes": 37193100
+      },
+      {
+        "elapsedMs": 10769,
+        "rssKiB": 1109160,
+        "pssByTypeKiB": {
+          "browser": 139889,
+          "renderer": 389760,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44166,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 611542,
+        "processes": 6,
+        "heapBytes": 5364704,
+        "backingBytes": 37622779
+      },
+      {
+        "elapsedMs": 10837,
+        "rssKiB": 1142824,
+        "pssByTypeKiB": {
+          "browser": 139895,
+          "renderer": 424450,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44166,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 646238,
+        "processes": 6,
+        "heapBytes": 5580924,
+        "backingBytes": 56803579
+      },
+      {
+        "elapsedMs": 10908,
+        "rssKiB": 1144816,
+        "pssByTypeKiB": {
+          "browser": 139901,
+          "renderer": 425804,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44166,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 647598,
+        "processes": 6,
+        "heapBytes": 5447652,
+        "backingBytes": 43325179
+      },
+      {
+        "elapsedMs": 10976,
+        "rssKiB": 1161760,
+        "pssByTypeKiB": {
+          "browser": 139903,
+          "renderer": 442230,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44166,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 664026,
+        "processes": 6,
+        "heapBytes": 5528256,
+        "backingBytes": 52656379
+      },
+      {
+        "elapsedMs": 11047,
+        "rssKiB": 1180500,
+        "pssByTypeKiB": {
+          "browser": 139907,
+          "renderer": 461458,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44166,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 683258,
+        "processes": 6,
+        "heapBytes": 5615548,
+        "backingBytes": 62505979
+      },
+      {
+        "elapsedMs": 11116,
+        "rssKiB": 1203696,
+        "pssByTypeKiB": {
+          "browser": 139911,
+          "renderer": 485098,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44166,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 706902,
+        "processes": 6,
+        "heapBytes": 5699252,
+        "backingBytes": 73392379
+      },
+      {
+        "elapsedMs": 11186,
+        "rssKiB": 1194408,
+        "pssByTypeKiB": {
+          "browser": 139919,
+          "renderer": 475482,
+          "GPU": 28473,
+          "network.mojom.NetworkService": 44166,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 697294,
+        "processes": 6,
+        "heapBytes": 5443660,
+        "backingBytes": 46435579
+      },
+      {
+        "elapsedMs": 11253,
+        "rssKiB": 1228408,
+        "pssByTypeKiB": {
+          "browser": 139927,
+          "renderer": 508798,
+          "GPU": 28471,
+          "network.mojom.NetworkService": 44164,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 730614,
+        "processes": 6,
+        "heapBytes": 6572204,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 11325,
+        "rssKiB": 1236708,
+        "pssByTypeKiB": {
+          "browser": 139162,
+          "renderer": 517852,
+          "GPU": 28471,
+          "network.mojom.NetworkService": 44172,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 738911,
+        "processes": 6,
+        "heapBytes": 6573212,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 11395,
+        "rssKiB": 1237488,
+        "pssByTypeKiB": {
+          "browser": 139162,
+          "renderer": 518632,
+          "GPU": 28471,
+          "network.mojom.NetworkService": 44172,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 739691,
+        "processes": 6,
+        "heapBytes": 6573552,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 11468,
+        "rssKiB": 1238996,
+        "pssByTypeKiB": {
+          "browser": 139162,
+          "renderer": 520296,
+          "GPU": 28471,
+          "network.mojom.NetworkService": 44172,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 741355,
+        "processes": 6,
+        "heapBytes": 6573916,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 11542,
+        "rssKiB": 1243380,
+        "pssByTypeKiB": {
+          "browser": 139162,
+          "renderer": 524712,
+          "GPU": 28471,
+          "network.mojom.NetworkService": 44172,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 745771,
+        "processes": 6,
+        "heapBytes": 6574268,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 11609,
+        "rssKiB": 1245996,
+        "pssByTypeKiB": {
+          "browser": 139162,
+          "renderer": 527140,
+          "GPU": 28471,
+          "network.mojom.NetworkService": 44172,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 748199,
+        "processes": 6,
+        "heapBytes": 6574956,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 11680,
+        "rssKiB": 1249664,
+        "pssByTypeKiB": {
+          "browser": 139162,
+          "renderer": 530120,
+          "GPU": 28471,
+          "network.mojom.NetworkService": 44171,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 751178,
+        "processes": 6,
+        "heapBytes": 6575320,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 11745,
+        "rssKiB": 1249036,
+        "pssByTypeKiB": {
+          "browser": 139150,
+          "renderer": 530128,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44167,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 751169,
+        "processes": 6,
+        "heapBytes": 6575672,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 11817,
+        "rssKiB": 1249844,
+        "pssByTypeKiB": {
+          "browser": 139150,
+          "renderer": 530936,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44167,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 751977,
+        "processes": 6,
+        "heapBytes": 6576388,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 11890,
+        "rssKiB": 1244668,
+        "pssByTypeKiB": {
+          "browser": 139150,
+          "renderer": 525760,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44167,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 746801,
+        "processes": 6,
+        "heapBytes": 6576736,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 11961,
+        "rssKiB": 1244668,
+        "pssByTypeKiB": {
+          "browser": 139150,
+          "renderer": 525760,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44167,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 746801,
+        "processes": 6,
+        "heapBytes": 6576736,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 12026,
+        "rssKiB": 1244668,
+        "pssByTypeKiB": {
+          "browser": 139150,
+          "renderer": 525760,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44167,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 746801,
+        "processes": 6,
+        "heapBytes": 6576736,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 12097,
+        "rssKiB": 1244668,
+        "pssByTypeKiB": {
+          "browser": 139150,
+          "renderer": 525760,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44167,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 746801,
+        "processes": 6,
+        "heapBytes": 6576736,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 12169,
+        "rssKiB": 1244668,
+        "pssByTypeKiB": {
+          "browser": 139150,
+          "renderer": 525760,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44167,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 746801,
+        "processes": 6,
+        "heapBytes": 6576736,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 12243,
+        "rssKiB": 1251372,
+        "pssByTypeKiB": {
+          "browser": 139150,
+          "renderer": 532464,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44167,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 753505,
+        "processes": 6,
+        "heapBytes": 6576736,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 12310,
+        "rssKiB": 1251112,
+        "pssByTypeKiB": {
+          "browser": 139150,
+          "renderer": 532416,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44167,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 753457,
+        "processes": 6,
+        "heapBytes": 6576736,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 12381,
+        "rssKiB": 1252312,
+        "pssByTypeKiB": {
+          "browser": 139150,
+          "renderer": 533132,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44167,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 754173,
+        "processes": 6,
+        "heapBytes": 6576736,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 12453,
+        "rssKiB": 1252348,
+        "pssByTypeKiB": {
+          "browser": 139150,
+          "renderer": 533764,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44167,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 754805,
+        "processes": 6,
+        "heapBytes": 6576736,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 12525,
+        "rssKiB": 1251940,
+        "pssByTypeKiB": {
+          "browser": 139150,
+          "renderer": 533032,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44167,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 754073,
+        "processes": 6,
+        "heapBytes": 6576736,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 12598,
+        "rssKiB": 1252352,
+        "pssByTypeKiB": {
+          "browser": 139150,
+          "renderer": 533444,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44167,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 754485,
+        "processes": 6,
+        "heapBytes": 6576736,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 12659,
+        "rssKiB": 1252488,
+        "pssByTypeKiB": {
+          "browser": 139150,
+          "renderer": 533580,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44167,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 754621,
+        "processes": 6,
+        "heapBytes": 6576736,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 12731,
+        "rssKiB": 1252808,
+        "pssByTypeKiB": {
+          "browser": 139145,
+          "renderer": 533900,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44165,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 754934,
+        "processes": 6,
+        "heapBytes": 6576736,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 12801,
+        "rssKiB": 1253080,
+        "pssByTypeKiB": {
+          "browser": 139145,
+          "renderer": 534172,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44165,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 755206,
+        "processes": 6,
+        "heapBytes": 6576736,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 12867,
+        "rssKiB": 1253352,
+        "pssByTypeKiB": {
+          "browser": 139145,
+          "renderer": 534444,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44165,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 755478,
+        "processes": 6,
+        "heapBytes": 6576736,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 12941,
+        "rssKiB": 1253760,
+        "pssByTypeKiB": {
+          "browser": 139145,
+          "renderer": 534852,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44165,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 755886,
+        "processes": 6,
+        "heapBytes": 6576736,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 13008,
+        "rssKiB": 1256508,
+        "pssByTypeKiB": {
+          "browser": 139145,
+          "renderer": 537076,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44165,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 758110,
+        "processes": 6,
+        "heapBytes": 6576736,
+        "backingBytes": 31920478
+      },
+      {
+        "elapsedMs": 13076,
+        "rssKiB": 1206592,
+        "pssByTypeKiB": {
+          "browser": 138901,
+          "renderer": 488000,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44165,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 708790,
+        "processes": 6,
+        "heapBytes": 7052420,
+        "backingBytes": 44495370
+      },
+      {
+        "elapsedMs": 13146,
+        "rssKiB": 1211200,
+        "pssByTypeKiB": {
+          "browser": 138436,
+          "renderer": 492954,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44183,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 713297,
+        "processes": 6,
+        "heapBytes": 7193440,
+        "backingBytes": 45478410
+      },
+      {
+        "elapsedMs": 13219,
+        "rssKiB": 1213476,
+        "pssByTypeKiB": {
+          "browser": 138436,
+          "renderer": 495214,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44183,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 715557,
+        "processes": 6,
+        "heapBytes": 7195892,
+        "backingBytes": 45478410
+      },
+      {
+        "elapsedMs": 13288,
+        "rssKiB": 1200632,
+        "pssByTypeKiB": {
+          "browser": 138420,
+          "renderer": 482526,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44183,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 702853,
+        "processes": 6,
+        "heapBytes": 7361144,
+        "backingBytes": 15445475
+      },
+      {
+        "elapsedMs": 13357,
+        "rssKiB": 1206412,
+        "pssByTypeKiB": {
+          "browser": 138420,
+          "renderer": 488166,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44183,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 708493,
+        "processes": 6,
+        "heapBytes": 8386136,
+        "backingBytes": 18907438
+      },
+      {
+        "elapsedMs": 13426,
+        "rssKiB": 1187444,
+        "pssByTypeKiB": {
+          "browser": 140008,
+          "renderer": 467610,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44183,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 689525,
+        "processes": 6,
+        "heapBytes": 5980976,
+        "backingBytes": 16952285
+      },
+      {
+        "elapsedMs": 13497,
+        "rssKiB": 1187472,
+        "pssByTypeKiB": {
+          "browser": 140008,
+          "renderer": 467638,
+          "GPU": 28470,
+          "network.mojom.NetworkService": 44183,
+          "storage.mojom.StorageService": 9254
+        },
+        "pssKiB": 689553,
+        "processes": 6,
+        "heapBytes": 6369152,
+        "backingBytes": 16952285
+      },
+      {
+        "elapsedMs": 13568,
+        "rssKiB": 1187836,
+        "pssByTypeKiB": {
+          "browser": 139562,
+          "renderer": 467782,
+          "GPU": 28450,
+          "network.mojom.NetworkService": 44141,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 689176,
+        "processes": 6,
+        "heapBytes": 7395568,
+        "backingBytes": 17559556
+      },
+      {
+        "elapsedMs": 13636,
+        "rssKiB": 1181820,
+        "pssByTypeKiB": {
+          "browser": 139546,
+          "renderer": 462178,
+          "GPU": 28450,
+          "network.mojom.NetworkService": 44141,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 683556,
+        "processes": 6,
+        "heapBytes": 5808436,
+        "backingBytes": 42895500
+      },
+      {
+        "elapsedMs": 13707,
+        "rssKiB": 1193876,
+        "pssByTypeKiB": {
+          "browser": 139546,
+          "renderer": 474142,
+          "GPU": 28450,
+          "network.mojom.NetworkService": 44141,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 695520,
+        "processes": 6,
+        "heapBytes": 5896552,
+        "backingBytes": 52745100
+      },
+      {
+        "elapsedMs": 13780,
+        "rssKiB": 1204552,
+        "pssByTypeKiB": {
+          "browser": 139550,
+          "renderer": 485070,
+          "GPU": 28450,
+          "network.mojom.NetworkService": 44141,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 706452,
+        "processes": 6,
+        "heapBytes": 5581828,
+        "backingBytes": 50582779
+      },
+      {
+        "elapsedMs": 13850,
+        "rssKiB": 1222008,
+        "pssByTypeKiB": {
+          "browser": 139556,
+          "renderer": 502032,
+          "GPU": 28450,
+          "network.mojom.NetworkService": 44141,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 723420,
+        "processes": 6,
+        "heapBytes": 5548824,
+        "backingBytes": 46435579
+      },
+      {
+        "elapsedMs": 13923,
+        "rssKiB": 1269628,
+        "pssByTypeKiB": {
+          "browser": 139547,
+          "renderer": 551364,
+          "GPU": 28449,
+          "network.mojom.NetworkService": 44045,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 772646,
+        "processes": 6,
+        "heapBytes": 5754716,
+        "backingBytes": 70281979
+      },
+      {
+        "elapsedMs": 13990,
+        "rssKiB": 1274560,
+        "pssByTypeKiB": {
+          "browser": 139557,
+          "renderer": 555738,
+          "GPU": 28449,
+          "network.mojom.NetworkService": 44045,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 777030,
+        "processes": 6,
+        "heapBytes": 5547332,
+        "backingBytes": 51101179
+      },
+      {
+        "elapsedMs": 14064,
+        "rssKiB": 1302992,
+        "pssByTypeKiB": {
+          "browser": 139033,
+          "renderer": 583370,
+          "GPU": 28449,
+          "network.mojom.NetworkService": 44053,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 804146,
+        "processes": 6,
+        "heapBytes": 6680992,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 14132,
+        "rssKiB": 1310640,
+        "pssByTypeKiB": {
+          "browser": 138789,
+          "renderer": 591258,
+          "GPU": 28449,
+          "network.mojom.NetworkService": 44053,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 811790,
+        "processes": 6,
+        "heapBytes": 6682324,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 14201,
+        "rssKiB": 1311620,
+        "pssByTypeKiB": {
+          "browser": 138789,
+          "renderer": 592238,
+          "GPU": 28449,
+          "network.mojom.NetworkService": 44053,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 812770,
+        "processes": 6,
+        "heapBytes": 6682664,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 14271,
+        "rssKiB": 1313348,
+        "pssByTypeKiB": {
+          "browser": 138789,
+          "renderer": 593982,
+          "GPU": 28449,
+          "network.mojom.NetworkService": 44053,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 814514,
+        "processes": 6,
+        "heapBytes": 6683028,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 14342,
+        "rssKiB": 1318516,
+        "pssByTypeKiB": {
+          "browser": 138789,
+          "renderer": 599134,
+          "GPU": 28449,
+          "network.mojom.NetworkService": 44053,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 819666,
+        "processes": 6,
+        "heapBytes": 6683380,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 14411,
+        "rssKiB": 1318748,
+        "pssByTypeKiB": {
+          "browser": 138789,
+          "renderer": 599366,
+          "GPU": 28449,
+          "network.mojom.NetworkService": 44053,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 819898,
+        "processes": 6,
+        "heapBytes": 6684068,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 14481,
+        "rssKiB": 1320888,
+        "pssByTypeKiB": {
+          "browser": 138789,
+          "renderer": 601506,
+          "GPU": 28449,
+          "network.mojom.NetworkService": 44053,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 822038,
+        "processes": 6,
+        "heapBytes": 6684784,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 14555,
+        "rssKiB": 1321240,
+        "pssByTypeKiB": {
+          "browser": 138789,
+          "renderer": 602026,
+          "GPU": 28449,
+          "network.mojom.NetworkService": 44053,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 822558,
+        "processes": 6,
+        "heapBytes": 6685500,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 14626,
+        "rssKiB": 1319180,
+        "pssByTypeKiB": {
+          "browser": 138793,
+          "renderer": 599682,
+          "GPU": 28449,
+          "network.mojom.NetworkService": 44053,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 820218,
+        "processes": 6,
+        "heapBytes": 6685848,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 14695,
+        "rssKiB": 1319060,
+        "pssByTypeKiB": {
+          "browser": 138793,
+          "renderer": 599674,
+          "GPU": 28449,
+          "network.mojom.NetworkService": 44053,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 820210,
+        "processes": 6,
+        "heapBytes": 6685848,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 14771,
+        "rssKiB": 1319060,
+        "pssByTypeKiB": {
+          "browser": 138793,
+          "renderer": 599674,
+          "GPU": 28449,
+          "network.mojom.NetworkService": 44053,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 820210,
+        "processes": 6,
+        "heapBytes": 6685848,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 14833,
+        "rssKiB": 1318888,
+        "pssByTypeKiB": {
+          "browser": 138621,
+          "renderer": 599674,
+          "GPU": 28449,
+          "network.mojom.NetworkService": 44053,
+          "storage.mojom.StorageService": 9241
+        },
+        "pssKiB": 820038,
+        "processes": 6,
+        "heapBytes": 6685848,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 14905,
+        "rssKiB": 1318888,
+        "pssByTypeKiB": {
+          "browser": 138534,
+          "renderer": 599270,
+          "GPU": 28414,
+          "network.mojom.NetworkService": 44002,
+          "storage.mojom.StorageService": 9232
+        },
+        "pssKiB": 819452,
+        "processes": 6,
+        "heapBytes": 6685848,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 14973,
+        "rssKiB": 1326216,
+        "pssByTypeKiB": {
+          "browser": 138534,
+          "renderer": 606670,
+          "GPU": 28414,
+          "network.mojom.NetworkService": 44002,
+          "storage.mojom.StorageService": 9232
+        },
+        "pssKiB": 826852,
+        "processes": 6,
+        "heapBytes": 6685848,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 15047,
+        "rssKiB": 1326252,
+        "pssByTypeKiB": {
+          "browser": 138534,
+          "renderer": 606538,
+          "GPU": 28414,
+          "network.mojom.NetworkService": 44002,
+          "storage.mojom.StorageService": 9232
+        },
+        "pssKiB": 826720,
+        "processes": 6,
+        "heapBytes": 6685848,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 15119,
+        "rssKiB": 1326504,
+        "pssByTypeKiB": {
+          "browser": 138534,
+          "renderer": 606886,
+          "GPU": 28414,
+          "network.mojom.NetworkService": 44002,
+          "storage.mojom.StorageService": 9232
+        },
+        "pssKiB": 827068,
+        "processes": 6,
+        "heapBytes": 6685848,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 15186,
+        "rssKiB": 1326868,
+        "pssByTypeKiB": {
+          "browser": 138534,
+          "renderer": 607250,
+          "GPU": 28414,
+          "network.mojom.NetworkService": 44002,
+          "storage.mojom.StorageService": 9232
+        },
+        "pssKiB": 827432,
+        "processes": 6,
+        "heapBytes": 6685848,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 15255,
+        "rssKiB": 1327140,
+        "pssByTypeKiB": {
+          "browser": 138508,
+          "renderer": 607492,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 43999,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 827641,
+        "processes": 6,
+        "heapBytes": 6685848,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 15325,
+        "rssKiB": 1327416,
+        "pssByTypeKiB": {
+          "browser": 138508,
+          "renderer": 607768,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 43999,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 827917,
+        "processes": 6,
+        "heapBytes": 6685848,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 15395,
+        "rssKiB": 1327732,
+        "pssByTypeKiB": {
+          "browser": 138508,
+          "renderer": 608084,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 43999,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 828233,
+        "processes": 6,
+        "heapBytes": 6685848,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 15465,
+        "rssKiB": 1327768,
+        "pssByTypeKiB": {
+          "browser": 138272,
+          "renderer": 608356,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 43999,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 828269,
+        "processes": 6,
+        "heapBytes": 6685848,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 15536,
+        "rssKiB": 1328176,
+        "pssByTypeKiB": {
+          "browser": 138272,
+          "renderer": 608764,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 43999,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 828677,
+        "processes": 6,
+        "heapBytes": 6685848,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 15604,
+        "rssKiB": 1328448,
+        "pssByTypeKiB": {
+          "browser": 138272,
+          "renderer": 609036,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 43999,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 828949,
+        "processes": 6,
+        "heapBytes": 6685848,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 15675,
+        "rssKiB": 1330468,
+        "pssByTypeKiB": {
+          "browser": 138272,
+          "renderer": 611432,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 43999,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 831345,
+        "processes": 6,
+        "heapBytes": 6686204,
+        "backingBytes": 33475678
+      },
+      {
+        "elapsedMs": 15743,
+        "rssKiB": 1286260,
+        "pssByTypeKiB": {
+          "browser": 138028,
+          "renderer": 567084,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 44015,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 786769,
+        "processes": 6,
+        "heapBytes": 7292516,
+        "backingBytes": 47033610
+      },
+      {
+        "elapsedMs": 15814,
+        "rssKiB": 1289540,
+        "pssByTypeKiB": {
+          "browser": 138028,
+          "renderer": 570468,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 44015,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 790153,
+        "processes": 6,
+        "heapBytes": 7295332,
+        "backingBytes": 47033610
+      },
+      {
+        "elapsedMs": 15895,
+        "rssKiB": 1306460,
+        "pssByTypeKiB": {
+          "browser": 138032,
+          "renderer": 592720,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 44011,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 812405,
+        "processes": 6,
+        "heapBytes": 6869060,
+        "backingBytes": 52237643
+      },
+      {
+        "elapsedMs": 15955,
+        "rssKiB": 1276500,
+        "pssByTypeKiB": {
+          "browser": 138016,
+          "renderer": 557332,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 44011,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 777001,
+        "processes": 6,
+        "heapBytes": 6471756,
+        "backingBytes": 15019438
+      },
+      {
+        "elapsedMs": 16023,
+        "rssKiB": 1244832,
+        "pssByTypeKiB": {
+          "browser": 139532,
+          "renderer": 524148,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 44011,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 745333,
+        "processes": 6,
+        "heapBytes": 5898340,
+        "backingBytes": 3789865
+      },
+      {
+        "elapsedMs": 16096,
+        "rssKiB": 1244792,
+        "pssByTypeKiB": {
+          "browser": 139532,
+          "renderer": 524108,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 44011,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 745293,
+        "processes": 6,
+        "heapBytes": 6885892,
+        "backingBytes": 4397174
+      },
+      {
+        "elapsedMs": 16179,
+        "rssKiB": 1263856,
+        "pssByTypeKiB": {
+          "browser": 139516,
+          "renderer": 544400,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 44011,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 765569,
+        "processes": 6,
+        "heapBytes": 5509932,
+        "backingBytes": 48295708
+      },
+      {
+        "elapsedMs": 16238,
+        "rssKiB": 1275748,
+        "pssByTypeKiB": {
+          "browser": 139516,
+          "renderer": 555684,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 44011,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 776853,
+        "processes": 6,
+        "heapBytes": 5626256,
+        "backingBytes": 55034908
+      },
+      {
+        "elapsedMs": 16317,
+        "rssKiB": 1276216,
+        "pssByTypeKiB": {
+          "browser": 139516,
+          "renderer": 555964,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 44011,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 777133,
+        "processes": 6,
+        "heapBytes": 5562788,
+        "backingBytes": 49850908
+      },
+      {
+        "elapsedMs": 16382,
+        "rssKiB": 1298684,
+        "pssByTypeKiB": {
+          "browser": 139516,
+          "renderer": 565888,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 44011,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 787057,
+        "processes": 6,
+        "heapBytes": 5443908,
+        "backingBytes": 72660508
+      },
+      {
+        "elapsedMs": 16458,
+        "rssKiB": 1292472,
+        "pssByTypeKiB": {
+          "browser": 139516,
+          "renderer": 573236,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 44011,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 794405,
+        "processes": 6,
+        "heapBytes": 5562196,
+        "backingBytes": 56071708
+      },
+      {
+        "elapsedMs": 16518,
+        "rssKiB": 1314156,
+        "pssByTypeKiB": {
+          "browser": 139472,
+          "renderer": 593532,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 44011,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 814657,
+        "processes": 6,
+        "heapBytes": 6675828,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 16593,
+        "rssKiB": 1321212,
+        "pssByTypeKiB": {
+          "browser": 138316,
+          "renderer": 601648,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 44099,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 821705,
+        "processes": 6,
+        "heapBytes": 6676836,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 16662,
+        "rssKiB": 1323692,
+        "pssByTypeKiB": {
+          "browser": 138316,
+          "renderer": 602408,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 44099,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 822465,
+        "processes": 6,
+        "heapBytes": 6677176,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 16738,
+        "rssKiB": 1321932,
+        "pssByTypeKiB": {
+          "browser": 138316,
+          "renderer": 602368,
+          "GPU": 28412,
+          "network.mojom.NetworkService": 44099,
+          "storage.mojom.StorageService": 9230
+        },
+        "pssKiB": 822425,
+        "processes": 6,
+        "heapBytes": 6677176,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 16811,
+        "rssKiB": 1325932,
+        "pssByTypeKiB": {
+          "browser": 138213,
+          "renderer": 607266,
+          "GPU": 28403,
+          "network.mojom.NetworkService": 44086,
+          "storage.mojom.StorageService": 9225
+        },
+        "pssKiB": 827193,
+        "processes": 6,
+        "heapBytes": 6677892,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 16869,
+        "rssKiB": 1331256,
+        "pssByTypeKiB": {
+          "browser": 138212,
+          "renderer": 612164,
+          "GPU": 28403,
+          "network.mojom.NetworkService": 44086,
+          "storage.mojom.StorageService": 9225
+        },
+        "pssKiB": 832090,
+        "processes": 6,
+        "heapBytes": 6678240,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 16942,
+        "rssKiB": 1331012,
+        "pssByTypeKiB": {
+          "browser": 138212,
+          "renderer": 611396,
+          "GPU": 28403,
+          "network.mojom.NetworkService": 44086,
+          "storage.mojom.StorageService": 9225
+        },
+        "pssKiB": 831322,
+        "processes": 6,
+        "heapBytes": 6678580,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 17013,
+        "rssKiB": 1333852,
+        "pssByTypeKiB": {
+          "browser": 138212,
+          "renderer": 614234,
+          "GPU": 28402,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 834157,
+        "processes": 6,
+        "heapBytes": 6679296,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 17084,
+        "rssKiB": 1334596,
+        "pssByTypeKiB": {
+          "browser": 138212,
+          "renderer": 614522,
+          "GPU": 28402,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 834445,
+        "processes": 6,
+        "heapBytes": 6680012,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 17151,
+        "rssKiB": 1328368,
+        "pssByTypeKiB": {
+          "browser": 138212,
+          "renderer": 609570,
+          "GPU": 28402,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 829493,
+        "processes": 6,
+        "heapBytes": 6680360,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 17221,
+        "rssKiB": 1329244,
+        "pssByTypeKiB": {
+          "browser": 138212,
+          "renderer": 609626,
+          "GPU": 28402,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 829549,
+        "processes": 6,
+        "heapBytes": 6680360,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 17288,
+        "rssKiB": 1329244,
+        "pssByTypeKiB": {
+          "browser": 138212,
+          "renderer": 609626,
+          "GPU": 28402,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 829549,
+        "processes": 6,
+        "heapBytes": 6680360,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 17359,
+        "rssKiB": 1329244,
+        "pssByTypeKiB": {
+          "browser": 138212,
+          "renderer": 609626,
+          "GPU": 28402,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 829549,
+        "processes": 6,
+        "heapBytes": 6680360,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 17437,
+        "rssKiB": 1329244,
+        "pssByTypeKiB": {
+          "browser": 138212,
+          "renderer": 609626,
+          "GPU": 28402,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 829549,
+        "processes": 6,
+        "heapBytes": 6680360,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 17501,
+        "rssKiB": 1336300,
+        "pssByTypeKiB": {
+          "browser": 138212,
+          "renderer": 616842,
+          "GPU": 28402,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 836765,
+        "processes": 6,
+        "heapBytes": 6680360,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 17571,
+        "rssKiB": 1336528,
+        "pssByTypeKiB": {
+          "browser": 138212,
+          "renderer": 616910,
+          "GPU": 28402,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 836833,
+        "processes": 6,
+        "heapBytes": 6680360,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 17647,
+        "rssKiB": 1336796,
+        "pssByTypeKiB": {
+          "browser": 138212,
+          "renderer": 617178,
+          "GPU": 28402,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 837101,
+        "processes": 6,
+        "heapBytes": 6680360,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 17718,
+        "rssKiB": 1337088,
+        "pssByTypeKiB": {
+          "browser": 138212,
+          "renderer": 617470,
+          "GPU": 28402,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 837393,
+        "processes": 6,
+        "heapBytes": 6680360,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 17786,
+        "rssKiB": 1337360,
+        "pssByTypeKiB": {
+          "browser": 138212,
+          "renderer": 617742,
+          "GPU": 28402,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 837665,
+        "processes": 6,
+        "heapBytes": 6680360,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 17852,
+        "rssKiB": 1337632,
+        "pssByTypeKiB": {
+          "browser": 138212,
+          "renderer": 618014,
+          "GPU": 28402,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 837937,
+        "processes": 6,
+        "heapBytes": 6680360,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 17927,
+        "rssKiB": 1338048,
+        "pssByTypeKiB": {
+          "browser": 138009,
+          "renderer": 618419,
+          "GPU": 28397,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 838134,
+        "processes": 6,
+        "heapBytes": 6680360,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 17995,
+        "rssKiB": 1338324,
+        "pssByTypeKiB": {
+          "browser": 138009,
+          "renderer": 618695,
+          "GPU": 28397,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 838410,
+        "processes": 6,
+        "heapBytes": 6680360,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 18066,
+        "rssKiB": 1338596,
+        "pssByTypeKiB": {
+          "browser": 138009,
+          "renderer": 618967,
+          "GPU": 28397,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 838682,
+        "processes": 6,
+        "heapBytes": 6680360,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 18135,
+        "rssKiB": 1338868,
+        "pssByTypeKiB": {
+          "browser": 138009,
+          "renderer": 619239,
+          "GPU": 28397,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 838954,
+        "processes": 6,
+        "heapBytes": 6680360,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 18205,
+        "rssKiB": 1339504,
+        "pssByTypeKiB": {
+          "browser": 138009,
+          "renderer": 619859,
+          "GPU": 28397,
+          "network.mojom.NetworkService": 44085,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 839574,
+        "processes": 6,
+        "heapBytes": 6680716,
+        "backingBytes": 37714336
+      },
+      {
+        "elapsedMs": 18273,
+        "rssKiB": 1295448,
+        "pssByTypeKiB": {
+          "browser": 137649,
+          "renderer": 576195,
+          "GPU": 28397,
+          "network.mojom.NetworkService": 44069,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 795534,
+        "processes": 6,
+        "heapBytes": 7292080,
+        "backingBytes": 51272268
+      },
+      {
+        "elapsedMs": 18344,
+        "rssKiB": 1297036,
+        "pssByTypeKiB": {
+          "browser": 137649,
+          "renderer": 577795,
+          "GPU": 28397,
+          "network.mojom.NetworkService": 44069,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 797134,
+        "processes": 6,
+        "heapBytes": 7294884,
+        "backingBytes": 51272268
+      },
+      {
+        "elapsedMs": 18427,
+        "rssKiB": 1305644,
+        "pssByTypeKiB": {
+          "browser": 137709,
+          "renderer": 585503,
+          "GPU": 28397,
+          "network.mojom.NetworkService": 44129,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 804962,
+        "processes": 6,
+        "heapBytes": 9945708,
+        "backingBytes": 55144417
+      },
+      {
+        "elapsedMs": 18478,
+        "rssKiB": 1281580,
+        "pssByTypeKiB": {
+          "browser": 137701,
+          "renderer": 562215,
+          "GPU": 28397,
+          "network.mojom.NetworkService": 44129,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 781666,
+        "processes": 6,
+        "heapBytes": 6466928,
+        "backingBytes": 14612939
+      },
+      {
+        "elapsedMs": 18571,
+        "rssKiB": 1270236,
+        "pssByTypeKiB": {
+          "browser": 139113,
+          "renderer": 528867,
+          "GPU": 28397,
+          "network.mojom.NetworkService": 44129,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 749730,
+        "processes": 6,
+        "heapBytes": 8035404,
+        "backingBytes": 24275574
+      },
+      {
+        "elapsedMs": 18583,
+        "rssKiB": 1249644,
+        "pssByTypeKiB": {
+          "browser": 139113,
+          "renderer": 528867,
+          "GPU": 28397,
+          "network.mojom.NetworkService": 44129,
+          "storage.mojom.StorageService": 9224
+        },
+        "pssKiB": 749730,
+        "processes": 6,
+        "heapBytes": 5161596,
+        "backingBytes": 22331136
+      }
+    ],
+    "peakPageHeapBytes": 11862652,
+    "peakPageBackingBytes": 73392379,
+    "maxBrowserProcesses": 6
+  },
+  "sourceHashes": {
+    "test/benchmark.browser.ts": "c7bdae3ec06a203b5f7d21574f4849ce46bcf809e490cd164066857cc18b0ae3",
+    "src/engine/index.ts": "7c8721edc25d580c972d08bff32eb2e2050a50f4461b893fbcbdabb8944376e3",
+    "src/engine/analyze.ts": "74077b5ab9f64f7b370c4fc08ea4b0cc91221d6b2de51c0b98f5cae953d17505",
+    "src/media/index.ts": "d0fe3c9bee32389e23f4a08addea7cf080abe008e33f1e1ab37f1a28c87818b3",
+    "src/media/video.ts": "ebfb3e188f88a4d657fc9269e5cfe59bb6f91fa3ada97695312e6687a1be4d78",
+    "src/export/video/index.ts": "632f173337e115a052fe09f3e5997ab277768ac1c5df0ed871665d03fd8a9991",
+    "src/dsp/spectral/index.ts": "15fa5f32397430ddd2a12b58dbd84029a79a2f66b043c0b4c5d7d51c26a83216",
+    "src/dsp/tracking/index.ts": "89f91ce0f4a5c9a31eedc23c466d1686b9fd9cf735b33183f88639be7f968e15",
+    "src/dsp/field/index.ts": "7edb7d6ca8d13605c492924bc9a4c44333ec45291f061596e276e66d07923d30",
+    "src/render/warp.ts": "069fee170ed45e8b59ef66462528cd9031ae0a91780d6d3c4e89bfd60e11821d",
+    "src/workers/transport.ts": "7c819bd3fa0590f9bbf939bb293014398f1d79f108a13cccb4ec519102bee843",
+    "package-lock.json": "cec1273d7535e60a0411b17eb9e4084496f2ede875c92f227fb5d1fc498172c3"
+  }
+}

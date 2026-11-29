@@ -16,3 +16,8 @@ Reproduce with the commands in [README](../README.md). To regenerate the test in
 The fixture workflow measured 8.271 Hz and 11.428 Hz, with a 3.157 Hz estimated shift. The saved amplified VP9 file contains ten re-decoded frames at 160 × 96. Its settings and presentation timestamps are in the workflow sidecar. [Source fixture](../test/fixtures/engine/before.webm) · [Amplified export](../evidence/sonophase-amplified.webm)
 
 In the final benchmark, the repeated complete workflow took a median 1.58 s at 320 × 180 and 2.38 s at 480 × 270, with 240 analysis frames in the first take. Three repeats per size make the nearest-rank p95 the largest measured repeat. Incremental browser-process PSS reached about 677 MiB above the initial browser sample. The 450 MiB provisional target remains open. [Benchmark](../evidence/production-benchmark.json)
+
+
+## Engine 0.2 sample
+
+The hardening workflow selects an ordered pair of arbitrary probe IDs with a separate render region. The source clips are generated fixtures. The new export binds the amplified frames to the measured field candidate, source PTS and analysis revision. The report includes the frequency comparison and the reason for withholding a cross-take phase difference. [Source fixture](../test/fixtures/engine/before.webm) · [Amplified WebM](../evidence/hardening-sonophase-amplified.webm) · [Validated evidence JSON](../evidence/hardening-sample-evidence.json) · [Browser workflow](../evidence/hardening-browser-workflow.json)

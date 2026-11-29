@@ -1,0 +1,299 @@
+{
+  "metadata": {
+    "id": "sha256:2fa7fc3242c19f466e8d35b3f98fc6c7acf539c82349dfbfcfd5efff6fafe7ce",
+    "label": "local media",
+    "kind": "video",
+    "container": "video/webm; codecs=\"vp09.00.10.08.01.02.02.02.00, opus\"",
+    "sourceSize": {
+      "width": 160,
+      "height": 90
+    },
+    "orientation": 0,
+    "orientationSource": "container",
+    "codedSize": {
+      "width": 160,
+      "height": 90
+    },
+    "codedVisibleRect": {
+      "x": 0,
+      "y": 0,
+      "width": 160,
+      "height": 90
+    },
+    "flipped": false,
+    "pixelAspectRatio": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "durationUs": 1959000,
+    "timeline": {
+      "origin": "decoded-pts",
+      "frames": [
+        {
+          "index": 0,
+          "ptsUs": 0,
+          "durationUs": 42000
+        },
+        {
+          "index": 1,
+          "ptsUs": 42000,
+          "durationUs": 83000
+        },
+        {
+          "index": 2,
+          "ptsUs": 125000,
+          "durationUs": 42000
+        },
+        {
+          "index": 3,
+          "ptsUs": 167000,
+          "durationUs": 41000
+        },
+        {
+          "index": 4,
+          "ptsUs": 208000,
+          "durationUs": 42000
+        },
+        {
+          "index": 5,
+          "ptsUs": 250000,
+          "durationUs": 83000
+        },
+        {
+          "index": 6,
+          "ptsUs": 333000,
+          "durationUs": 42000
+        },
+        {
+          "index": 7,
+          "ptsUs": 375000,
+          "durationUs": 42000
+        },
+        {
+          "index": 8,
+          "ptsUs": 417000,
+          "durationUs": 41000
+        },
+        {
+          "index": 9,
+          "ptsUs": 458000,
+          "durationUs": 84000
+        },
+        {
+          "index": 10,
+          "ptsUs": 542000,
+          "durationUs": 41000
+        },
+        {
+          "index": 11,
+          "ptsUs": 583000,
+          "durationUs": 42000
+        },
+        {
+          "index": 12,
+          "ptsUs": 625000,
+          "durationUs": 42000
+        },
+        {
+          "index": 13,
+          "ptsUs": 667000,
+          "durationUs": 83000
+        },
+        {
+          "index": 14,
+          "ptsUs": 750000,
+          "durationUs": 42000
+        },
+        {
+          "index": 15,
+          "ptsUs": 792000,
+          "durationUs": 41000
+        },
+        {
+          "index": 16,
+          "ptsUs": 833000,
+          "durationUs": 42000
+        },
+        {
+          "index": 17,
+          "ptsUs": 875000,
+          "durationUs": 83000
+        },
+        {
+          "index": 18,
+          "ptsUs": 958000,
+          "durationUs": 42000
+        },
+        {
+          "index": 19,
+          "ptsUs": 1000000,
+          "durationUs": 42000
+        },
+        {
+          "index": 20,
+          "ptsUs": 1042000,
+          "durationUs": 41000
+        },
+        {
+          "index": 21,
+          "ptsUs": 1083000,
+          "durationUs": 84000
+        },
+        {
+          "index": 22,
+          "ptsUs": 1167000,
+          "durationUs": 41000
+        },
+        {
+          "index": 23,
+          "ptsUs": 1208000,
+          "durationUs": 42000
+        },
+        {
+          "index": 24,
+          "ptsUs": 1250000,
+          "durationUs": 42000
+        },
+        {
+          "index": 25,
+          "ptsUs": 1292000,
+          "durationUs": 83000
+        },
+        {
+          "index": 26,
+          "ptsUs": 1375000,
+          "durationUs": 42000
+        },
+        {
+          "index": 27,
+          "ptsUs": 1417000,
+          "durationUs": 41000
+        },
+        {
+          "index": 28,
+          "ptsUs": 1458000,
+          "durationUs": 42000
+        },
+        {
+          "index": 29,
+          "ptsUs": 1500000,
+          "durationUs": 83000
+        },
+        {
+          "index": 30,
+          "ptsUs": 1583000,
+          "durationUs": 42000
+        },
+        {
+          "index": 31,
+          "ptsUs": 1625000,
+          "durationUs": 42000
+        },
+        {
+          "index": 32,
+          "ptsUs": 1667000,
+          "durationUs": 41000
+        },
+        {
+          "index": 33,
+          "ptsUs": 1708000,
+          "durationUs": 84000
+        },
+        {
+          "index": 34,
+          "ptsUs": 1792000,
+          "durationUs": 41000
+        },
+        {
+          "index": 35,
+          "ptsUs": 1833000,
+          "durationUs": 42000
+        },
+        {
+          "index": 36,
+          "ptsUs": 1875000,
+          "durationUs": 42000
+        },
+        {
+          "index": 37,
+          "ptsUs": 1917000,
+          "durationUs": 42000
+        }
+      ]
+    },
+    "videoCodec": "vp9",
+    "audio": {
+      "state": "available",
+      "codec": "opus",
+      "sampleRate": 48000,
+      "channels": 1
+    }
+  },
+  "times": [
+    0,
+    42000,
+    125000,
+    167000,
+    208000,
+    250000,
+    333000,
+    375000,
+    417000,
+    458000,
+    542000,
+    583000,
+    625000,
+    667000,
+    750000,
+    792000,
+    833000,
+    875000,
+    958000,
+    1000000,
+    1042000,
+    1083000,
+    1167000,
+    1208000,
+    1250000,
+    1292000,
+    1375000,
+    1417000,
+    1458000,
+    1500000,
+    1583000,
+    1625000,
+    1667000,
+    1708000,
+    1792000,
+    1833000,
+    1875000,
+    1917000
+  ],
+  "frame": [
+    160,
+    90,
+    1917000
+  ],
+  "window": [
+    125000,
+    167000,
+    208000,
+    250000,
+    333000,
+    375000,
+    417000,
+    458000,
+    542000,
+    583000,
+    625000,
+    667000,
+    750000,
+    792000,
+    833000,
+    875000,
+    958000,
+    1000000,
+    1042000
+  ],
+  "audioStart": -500
+}
