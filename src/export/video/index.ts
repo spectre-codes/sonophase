@@ -1,5 +1,5 @@
 import { AudioSample, AudioSampleSource, BufferTarget, canEncodeAudio, canEncodeVideo, Mp4OutputFormat, Output, VideoSample, VideoSampleSource, WebMOutputFormat } from 'mediabunny';
-import type { ColorFrame, MediaSource } from '../../types';
+import type { ColorFrame, MediaMetadata, MediaSource } from '../../types';
 import { MediaError } from '../../media';
 
 export interface VideoExportOptions {
@@ -13,6 +13,49 @@ export interface VideoExportOptions {
   finalFrameDurationUs?: number;
   signal?: AbortSignal;
   onProgress?: (completed: number, total: number) => void;
+}
+
+const VIDEO_BITRATE = 4_000_000;
+const AUDIO_BITRATE = 128_000;
+const EXPORT_ENCODERS = [
+  { container: 'webm', codec: 'vp9', audioCodec: 'opus' },
+  { container: 'webm', codec: 'vp8', audioCodec: 'opus' },
+  { container: 'mp4', codec: 'avc', audioCodec: 'aac' }
+] as const;
+
+export type VideoExportUnavailableReason = 'VIDEO_ENCODER_UNAVAILABLE' | 'SOURCE_AUDIO_ABSENT' |
+  'SOURCE_AUDIO_UNAVAILABLE' | 'AUDIO_ENCODER_UNAVAILABLE';
+export type VideoExportSupport = { readonly supported: true } |
+  { readonly supported: false; readonly reason: VideoExportUnavailableReason };
+export interface VideoExportCapability {
+  readonly container: VideoExportOptions['container'];
+  readonly codec: VideoExportOptions['codec'];
+  readonly audioCodec: 'opus' | 'aac';
+  readonly silent: VideoExportSupport;
+  readonly preserve: VideoExportSupport;
+}
+
+type ExportMetadata = Pick<MediaMetadata, 'sourceSize' | 'audio'>;
+type ExportEncoder = typeof EXPORT_ENCODERS[number];
+
+async function probeEncoder(metadata: ExportMetadata, encoder: ExportEncoder): Promise<VideoExportCapability> {
+  const { width, height } = metadata.sourceSize;
+  const silent: VideoExportSupport = await canEncodeVideo(encoder.codec, { width, height, bitrate: VIDEO_BITRATE }).catch(() => false)
+    ? { supported: true } : { supported: false, reason: 'VIDEO_ENCODER_UNAVAILABLE' };
+  if (!silent.supported) return { ...encoder, silent, preserve: silent };
+  const { state, sampleRate, channels } = metadata.audio;
+  if (state === 'absent') return { ...encoder, silent, preserve: { supported: false, reason: 'SOURCE_AUDIO_ABSENT' } };
+  if (state !== 'available' || !sampleRate || !channels) {
+    return { ...encoder, silent, preserve: { supported: false, reason: 'SOURCE_AUDIO_UNAVAILABLE' } };
+  }
+  const supportsAudio = await canEncodeAudio(encoder.audioCodec, { numberOfChannels: channels, sampleRate, bitrate: AUDIO_BITRATE })
+    .catch(() => false);
+  return { ...encoder, silent, preserve: supportsAudio ? { supported: true } : { supported: false, reason: 'AUDIO_ENCODER_UNAVAILABLE' } };
+}
+
+/** Local runtime capabilities for the source's dimensions and native audio parameters. */
+export function probeVideoExportCapabilities(metadata: ExportMetadata): Promise<readonly VideoExportCapability[]> {
+  return Promise.all(EXPORT_ENCODERS.map(encoder => probeEncoder(metadata, encoder)));
 }
 
 export interface ProcessedVideoExport {
@@ -49,22 +92,41 @@ export async function exportProcessedVideo(
   if (options.audio !== 'silent' && options.audio !== 'preserve') throw new MediaError('UNSUPPORTED_MEDIA', 'Select silent or preserve audio explicitly.');
   if (!Number.isInteger(startIndex) || !Number.isInteger(endIndex) || startIndex < 0 || endIndex >= timeline.length || startIndex > endIndex) throw new MediaError('OUT_OF_RANGE', 'Invalid export interval.');
   if (endIndex - startIndex + 1 > 300) throw new MediaError('WINDOW_TOO_LARGE', 'Export is limited to 300 frames.');
-  if ((options.container === 'webm' && options.codec === 'avc') || (options.container === 'mp4' && options.codec !== 'avc')) throw new MediaError('UNSUPPORTED_MEDIA', 'Codec and container are incompatible.');
+  const encoder = EXPORT_ENCODERS.find(candidate => candidate.container === options.container && candidate.codec === options.codec);
+  if (!encoder) throw new MediaError('UNSUPPORTED_MEDIA', 'Codec and container are incompatible.');
   const { width, height } = source.metadata.sourceSize;
-  if (!(await canEncodeVideo(options.codec, { width, height }))) throw new MediaError('UNSUPPORTED_VIDEO_CODEC', 'The runtime cannot encode the requested video configuration.');
   const basePts = timeline[startIndex].ptsUs;
+  if (options.container === 'webm') {
+    let previousMilliseconds = -1;
+    for (let index = startIndex; index <= endIndex; index++) {
+      // The muxer's WebM timecode scale is 1 ms. Refuse to merge two distinct source times.
+      const milliseconds = Math.round((timeline[index].ptsUs - basePts) / 1000);
+      if (milliseconds <= previousMilliseconds) {
+        throw new MediaError('INVALID_TIMESTAMPS', 'Distinct source frame times cannot be represented in WebM.');
+      }
+      previousMilliseconds = milliseconds;
+    }
+  }
+  const capability = await probeEncoder(source.metadata, encoder);
+  options.signal?.throwIfAborted();
+  const mode = capability[options.audio];
+  if (!mode.supported) {
+    if (mode.reason === 'VIDEO_ENCODER_UNAVAILABLE') throw new MediaError('UNSUPPORTED_VIDEO_CODEC', 'The runtime cannot encode the requested video configuration.');
+    if (mode.reason === 'AUDIO_ENCODER_UNAVAILABLE') throw new MediaError('UNSUPPORTED_MEDIA', 'The runtime cannot encode audio with the requested container.');
+    throw new MediaError('UNSUPPORTED_MEDIA', 'Audio cannot be preserved from this source.');
+  }
   const lastDuration = timeline[endIndex].durationUs > 0 ? timeline[endIndex].durationUs : options.finalFrameDurationUs;
   if (!Number.isSafeInteger(lastDuration) || !lastDuration || lastDuration <= 0) throw new MediaError('INVALID_TIMESTAMPS', 'A positive final frame duration is required.');
   const endPts = timeline[endIndex].ptsUs + lastDuration;
   const audio = options.audio === 'preserve' ? await source.audio(options.signal, { startUs: basePts, endUs: endPts }) : null;
   if (options.audio === 'preserve' && (!audio || audio.blocks.length === 0)) throw new MediaError('UNSUPPORTED_MEDIA', 'Audio cannot be preserved from this source and interval.');
-  const audioCodec = options.container === 'webm' ? 'opus' : 'aac';
-  if (audio && !(await canEncodeAudio(audioCodec, { numberOfChannels: audio.channels, sampleRate: audio.sampleRate }))) throw new MediaError('UNSUPPORTED_MEDIA', 'The runtime cannot encode audio with the requested container.');
+  const { audioCodec } = encoder;
+  options.signal?.throwIfAborted();
   const target = new BufferTarget();
   const output = new Output({ target, format: options.container === 'webm' ? new WebMOutputFormat() : new Mp4OutputFormat() });
-  const video = new VideoSampleSource({ codec: options.codec, bitrate: 4_000_000 });
+  const video = new VideoSampleSource({ codec: options.codec, bitrate: VIDEO_BITRATE });
   output.addVideoTrack(video);
-  const audioSource = audio ? new AudioSampleSource({ codec: audioCodec, bitrate: 128_000 }) : null;
+  const audioSource = audio ? new AudioSampleSource({ codec: audioCodec, bitrate: AUDIO_BITRATE }) : null;
   if (audioSource) output.addAudioTrack(audioSource);
   const controller = new AbortController();
   const signal = options.signal ? AbortSignal.any([options.signal, controller.signal]) : controller.signal;
@@ -72,7 +134,10 @@ export async function exportProcessedVideo(
   let activeStreams: Promise<unknown>[] = [];
   let audioFirstSourcePtsUs: number | null = null;
   const durationsUs: number[] = [];
+  const cancelOutput = () => { if (output.state !== 'finalized') void output.cancel().catch(() => {}); };
+  signal.addEventListener('abort', cancelOutput, { once: true });
   try {
+    signal.throwIfAborted();
     await output.start();
     async function *individualFrames() {
       for (let index = startIndex; index <= endIndex; index++) yield await source.frame(index, signal);
@@ -83,7 +148,10 @@ export async function exportProcessedVideo(
       for await (const original of originals) {
         signal.throwIfAborted();
         const frame = await processFrame(original);
-        if (frame.index !== index || frame.ptsUs !== original.ptsUs || frame.width !== width || frame.height !== height || frame.rgba.length !== width * height * 4) throw new MediaError('DECODE_FAILED', 'Processed frame geometry or presentation timestamp changed.');
+        if (frame.index !== index || frame.ptsUs !== timeline[index]?.ptsUs || frame.ptsUs !== original.ptsUs ||
+            frame.width !== width || frame.height !== height || frame.rgba.length !== width * height * 4) {
+          throw new MediaError('DECODE_FAILED', 'Processed frame geometry or presentation timestamp changed.');
+        }
         const durationUs = original.durationUs > 0 ? original.durationUs : index === endIndex ? options.finalFrameDurationUs : undefined;
         if (!Number.isSafeInteger(durationUs) || !durationUs || durationUs <= 0) throw new MediaError('INVALID_TIMESTAMPS', 'A positive frame duration is required for every exported frame.');
         const pts = frame.ptsUs - basePts;
@@ -95,6 +163,7 @@ export async function exportProcessedVideo(
         index++;
       }
       if (index !== endIndex + 1) throw new MediaError('DECODE_FAILED', 'Export frame stream is incomplete.');
+      video.close();
     };
     const writeAudio = async () => {
       if (!audio || !audioSource) return;
@@ -113,6 +182,10 @@ export async function exportProcessedVideo(
         const sample = new AudioSample({ data: planar, format: 'f32-planar', numberOfChannels: audio.channels, sampleRate: audio.sampleRate, timestamp });
         try { await audioSource.add(sample); } finally { sample.close(); }
       }
+      if (audioFirstSourcePtsUs === null) {
+        throw new MediaError('UNSUPPORTED_MEDIA', 'Audio does not overlap the selected video interval.');
+      }
+      audioSource.close();
     };
     activeStreams = [writeVideo(), writeAudio()];
     await Promise.all(activeStreams);
@@ -130,6 +203,9 @@ export async function exportProcessedVideo(
     controller.abort(error);
     if (output.state !== 'finalized' && output.state !== 'canceled') await output.cancel();
     await Promise.allSettled(activeStreams);
+    if (options.signal?.aborted) options.signal.throwIfAborted();
     throw error;
+  } finally {
+    signal.removeEventListener('abort', cancelOutput);
   }
 }

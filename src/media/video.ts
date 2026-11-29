@@ -1,6 +1,6 @@
 import { ALL_FORMATS, AudioSampleSink, BlobSource, Input, VideoSampleSink, type VideoSample } from 'mediabunny';
 import type { FrameTiming, LumaFrame, MediaMetadata, MediaSource, NativeAudio, Rect } from '../types';
-import { abort, analysisSize, canvas, contentId, MediaError, sanitizedLabel, validateGeometry, validateTimestamps, type MediaOptions } from './index';
+import { abort, analysisSize, canvas, contentId, createLumaWindow, MediaError, releaseCanvas, sanitizedLabel, validateGeometry, validateTimestamps, type MediaOptions } from './index';
 
 /** Opens a local container, indexing actual decoded frames in presentation order. */
 export async function openVideo(blob: Blob, options: MediaOptions = {}, signal?: AbortSignal): Promise<MediaSource> {
@@ -123,18 +123,23 @@ export async function openVideo(blob: Blob, options: MediaOptions = {}, signal?:
         ensure(); abort(requestSignal);
         if (sample.microsecondTimestamp !== timing.ptsUs) throw new MediaError('DECODE_FAILED', 'Decoded frame timestamp differs from the indexed presentation timestamp.');
         const source = canvas(width, height);
-        const context = source.getContext('2d', { willReadFrequently: true });
-        if (!context) throw new MediaError('UNSUPPORTED_MEDIA', 'Canvas 2D is unavailable.');
-        return renderColor(context, sample, timing);
+        try {
+          const context = source.getContext('2d', { willReadFrequently: true });
+          if (!context) throw new MediaError('UNSUPPORTED_MEDIA', 'Canvas 2D is unavailable.');
+          return renderColor(context, sample, timing);
+        } finally { releaseCanvas(source); }
       } finally { sample.close(); }
     };
     return {
       metadata,
       frame: readFrame,
       async *colorFrames(startIndex, endIndex, requestSignal) {
-        const context = canvas(width, height).getContext('2d', { willReadFrequently: true });
-        if (!context) throw new MediaError('UNSUPPORTED_MEDIA', 'Canvas 2D is unavailable.');
-        yield* samples(startIndex, endIndex, requestSignal, (sample, timing) => renderColor(context, sample, timing));
+        const target = canvas(width, height);
+        try {
+          const context = target.getContext('2d', { willReadFrequently: true });
+          if (!context) throw new MediaError('UNSUPPORTED_MEDIA', 'Canvas 2D is unavailable.');
+          yield* samples(startIndex, endIndex, requestSignal, (sample, timing) => renderColor(context, sample, timing));
+        } finally { releaseCanvas(target); }
       },
       async analysisWindow(selection, requestSignal) {
         ensure(); abort(requestSignal);
@@ -142,19 +147,17 @@ export async function openVideo(blob: Blob, options: MediaOptions = {}, signal?:
         validateIndices(startIndex, endIndex);
         const [analysisWidth, analysisHeight] = analysisSize(width, height, selection.detail ? { analysisMaxWidth: 480, analysisMaxHeight: 270 } : options);
         const frames: LumaFrame[] = [];
-        const target = canvas(analysisWidth, analysisHeight);
-        const context = target.getContext('2d', { willReadFrequently: true });
-        if (!context) throw new MediaError('UNSUPPORTED_MEDIA', 'Canvas 2D is unavailable.');
-        const lumaFrames = samples(startIndex, endIndex, requestSignal, (sample, timing) => {
-          context.clearRect(0, 0, analysisWidth, analysisHeight);
-          sample.draw(context, 0, 0, analysisWidth, analysisHeight);
-          const pixels = context.getImageData(0, 0, analysisWidth, analysisHeight).data;
-          const luma = new Uint8Array(analysisWidth * analysisHeight);
-          for (let p = 0; p < luma.length; p++) luma[p] = Math.round(0.2126 * pixels[p * 4] + 0.7152 * pixels[p * 4 + 1] + 0.0722 * pixels[p * 4 + 2]);
-          return { ...timing, width: analysisWidth, height: analysisHeight, luma };
-        });
-        for await (const frame of lumaFrames) frames.push(frame);
-        return { frames, sourceSize: { width, height }, analysisSize: { width: analysisWidth, height: analysisHeight }, timing: 'decoded-pts', selection };
+        const window = createLumaWindow(analysisWidth, analysisHeight, endIndex - startIndex + 1);
+        try {
+          const lumaFrames = samples(startIndex, endIndex, requestSignal, (sample, timing) => {
+            window.context.clearRect(0, 0, analysisWidth, analysisHeight);
+            sample.draw(window.context, 0, 0, analysisWidth, analysisHeight);
+            return window.read(timing);
+          });
+          for await (const frame of lumaFrames) frames.push(frame);
+          return { frames, lumaPixels: window.lumaPixels, sourceSize: { width, height },
+            analysisSize: { width: analysisWidth, height: analysisHeight }, timing: 'decoded-pts', selection };
+        } finally { window.close(); }
       },
       async audio(requestSignal, interval): Promise<NativeAudio | null> {
         ensure(); abort(requestSignal);

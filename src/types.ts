@@ -37,6 +37,8 @@ export interface WindowSelection {
 }
 export interface AnalysisWindow {
   readonly frames: readonly LumaFrame[]
+  /** Owned buffer shared with the frame views when provided by the decoder. */
+  readonly lumaPixels?: Uint8Array
   readonly sourceSize: Size
   readonly analysisSize: Size
   readonly timing: TimingOrigin

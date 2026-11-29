@@ -11,7 +11,7 @@ export class MediaError extends Error {
   }
 }
 
-import type { MediaSource, MediaMetadata, ColorFrame, LumaFrame, WindowSelection } from '../types';
+import type { MediaSource, MediaMetadata, ColorFrame, FrameTiming, LumaFrame, WindowSelection } from '../types';
 
 export type SequenceTiming = { timestampsUs: readonly number[] } | { framePeriodUs: number; startUs?: number };
 export interface MediaOptions { analysisMaxWidth?: number; analysisMaxHeight?: number; label?: string }
@@ -62,6 +62,32 @@ export async function contentId(blobs: readonly Blob[], signal?: AbortSignal): P
 export function canvas(width: number, height: number): OffscreenCanvas {
   if (typeof OffscreenCanvas === 'undefined') throw new MediaError('UNSUPPORTED_MEDIA', 'OffscreenCanvas is required to inspect local image pixels.');
   return new OffscreenCanvas(width, height);
+}
+
+/** Each decoded frame is a compatibility view into one bounded transferable buffer. */
+export function createLumaWindow(width: number, height: number, frameCount: number) {
+  const target = canvas(width, height);
+  const context = target.getContext('2d', { willReadFrequently: true });
+  if (!context) throw new MediaError('UNSUPPORTED_MEDIA', 'Canvas 2D is unavailable.');
+  const frameSize = width * height;
+  const lumaPixels = new Uint8Array(frameSize * frameCount);
+  let offset = 0;
+  return {
+    context, lumaPixels,
+    read(timing: FrameTiming): LumaFrame {
+      const pixels = context.getImageData(0, 0, width, height).data;
+      const luma = lumaPixels.subarray(offset, offset + frameSize);
+      offset += frameSize;
+      for (let p = 0; p < luma.length; p++) luma[p] = Math.round(0.2126 * pixels[p * 4] + 0.7152 * pixels[p * 4 + 1] + 0.0722 * pixels[p * 4 + 2]);
+      return { ...timing, width, height, luma };
+    },
+    close() { releaseCanvas(target); }
+  };
+}
+
+export function releaseCanvas(target: OffscreenCanvas): void {
+  // Drop the backing surface after the last readback instead of waiting for canvas collection.
+  target.width = target.height = 0;
 }
 
 type ImageKind = 'image/png' | 'image/jpeg'
@@ -162,12 +188,13 @@ async function createImages(blobs: readonly Blob[], timestampsUs: readonly numbe
     try {
       ensure(); abort(requestSignal);
       const source = canvas(width, height);
-      const context = source.getContext('2d', { willReadFrequently: true });
-      if (!context) throw new MediaError('UNSUPPORTED_MEDIA', 'Canvas 2D is unavailable.');
-      context.drawImage(image, 0, 0);
-      const rgba = context.getImageData(0, 0, width, height).data;
-      return { index, ptsUs: timestampsUs[index], durationUs: timeline[index].durationUs, width, height, rgba, colorSpace: 'srgb' };
-
+      try {
+        const context = source.getContext('2d', { willReadFrequently: true });
+        if (!context) throw new MediaError('UNSUPPORTED_MEDIA', 'Canvas 2D is unavailable.');
+        context.drawImage(image, 0, 0);
+        const rgba = context.getImageData(0, 0, width, height).data;
+        return { index, ptsUs: timestampsUs[index], durationUs: timeline[index].durationUs, width, height, rgba, colorSpace: 'srgb' };
+      } finally { releaseCanvas(source); }
     } finally { image.close(); }
   };
   return {
@@ -179,22 +206,21 @@ async function createImages(blobs: readonly Blob[], timestampsUs: readonly numbe
       if (endIndex - startIndex + 1 > MAX_WINDOW) throw new MediaError('WINDOW_TOO_LARGE', 'Analysis windows are limited to 300 frames.');
       const [targetWidth, targetHeight] = selection.detail ? analysisSize(width, height, { analysisMaxWidth: 480, analysisMaxHeight: 270 }) : [analysisWidth, analysisHeight];
       const frames: LumaFrame[] = [];
-      const analysis = canvas(targetWidth, targetHeight);
-      const ctx = analysis.getContext('2d', { willReadFrequently: true });
-      if (!ctx) throw new MediaError('UNSUPPORTED_MEDIA', 'Canvas 2D is unavailable.');
-      for (let i = startIndex; i <= endIndex; i++) {
-        ensure(); abort(requestSignal);
-        const image = await bitmap(blobs[i]);
-        try {
-          ctx.clearRect(0, 0, targetWidth, targetHeight);
-          ctx.drawImage(image, 0, 0, targetWidth, targetHeight);
-          const pixels = ctx.getImageData(0, 0, targetWidth, targetHeight).data;
-          const luma = new Uint8Array(targetWidth * targetHeight);
-          for (let p = 0; p < luma.length; p++) luma[p] = Math.round(0.2126 * pixels[p * 4] + 0.7152 * pixels[p * 4 + 1] + 0.0722 * pixels[p * 4 + 2]);
-          frames.push({ ...timeline[i], width: targetWidth, height: targetHeight, luma });
-        } finally { image.close(); }
-      }
-      return { frames, sourceSize: { width, height }, analysisSize: { width: targetWidth, height: targetHeight }, timing: provenance, selection };
+      const window = createLumaWindow(targetWidth, targetHeight, endIndex - startIndex + 1);
+      try {
+        for (let i = startIndex; i <= endIndex; i++) {
+          ensure(); abort(requestSignal);
+          const image = await bitmap(blobs[i]);
+          try {
+            ensure(); abort(requestSignal);
+            window.context.clearRect(0, 0, targetWidth, targetHeight);
+            window.context.drawImage(image, 0, 0, targetWidth, targetHeight);
+            frames.push(window.read(timeline[i]));
+          } finally { image.close(); }
+        }
+        return { frames, lumaPixels: window.lumaPixels, sourceSize: { width, height },
+          analysisSize: { width: targetWidth, height: targetHeight }, timing: provenance, selection };
+      } finally { window.close(); }
     },
     async audio(requestSignal) { ensure(); abort(requestSignal); return null; },
     dispose() { disposed = true; }

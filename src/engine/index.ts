@@ -1,16 +1,17 @@
 import { UI_UX_STATUS } from '../contracts.v3'
-import { PRODUCT_CONTRACT, type AnalysisSettings, type AnalysisSummary, type Comparison, type Slot } from '../contracts.product'
+import { PRODUCT_CONTRACT, type AnalysisSettings, type AnalysisSummary, type Comparison, type ComparisonOptions, type Slot } from '../contracts.product'
 import { EvidenceAssistant, type AiConsent, type AiResult } from '../ai/assistant'
 import { encodeMask, evidenceCsv, evidenceJson, evidenceMarkdown, makeEvidence, type TraceEvidence } from '../evidence'
 import { IndexedDbHistory, MemoryHistory, type HistoryStore } from '../history'
 import { openImageSequence, openMedia, MediaError, type MediaOptions, type SequenceTiming } from '../media'
-import { exportProcessedVideo, type VideoExportOptions } from '../export/video'
+import { exportProcessedVideo, probeVideoExportCapabilities, type VideoExportOptions } from '../export/video'
 import { warpFrame, type WarpedFrame } from '../render/warp'
 import { computeInWorker } from '../workers/transport'
-import type { ColorFrame, FrameTiming, MediaMetadata, MediaSource, NativeAudio } from '../types'
+import type { ColorFrame, FrameTiming, MediaMetadata, MediaSource, NativeAudio, Rect } from '../types'
 import { solveAnalysis, type SolvedAnalysis } from './analyze'
 import { compareAnalyses } from './compare'
 import { normalizedRegionToPixels } from './geometry'
+import { buildCandidateCatalog, copyFieldTile, type FieldLayer } from './inspection'
 import { findFrame, linkedTime, type PlaybackState, type SeekPolicy } from './timeline'
 
 export interface ProcessedFrame extends Omit<WarpedFrame, 'timestampUs'> {
@@ -19,6 +20,7 @@ export interface ProcessedFrame extends Omit<WarpedFrame, 'timestampUs'> {
   readonly durationUs: number
   readonly colorSpace: ColorFrame['colorSpace']
   readonly revision: number | null
+  readonly candidateId: string | null
 }
 
 export interface EngineSnapshot {
@@ -48,7 +50,7 @@ interface Take {
   source: MediaSource
   playback: PlaybackState
   result: SolvedAnalysis | null
-  playbackClock: { startMs: number; startPtsUs: number } | null
+  playbackClock: { startMs: number; startPtsUs: number; lastMs: number } | null
 }
 type Job = { slot: Slot; controller: AbortController }
 const slots = ['before', 'after'] as const
@@ -84,11 +86,21 @@ function validateSettings(source: MediaSource, settings: AnalysisSettings): void
 }
 
 function canonicalSettings(settings: AnalysisSettings): AnalysisSettings {
-  const { window, regions, spatialRegionId, candidateFrequencyHz, exposureMs, audioChannel, calibration } = settings
+  const { window, regions, spatialRegionId, spatialCandidateId, candidateFrequencyHz, exposureMs, audioChannel, calibration, phasePair } = settings
+  if (phasePair != null && (!/^[A-Za-z][A-Za-z0-9_-]{0,31}$/.test(phasePair.referenceRegionId) ||
+      !/^[A-Za-z][A-Za-z0-9_-]{0,31}$/.test(phasePair.targetRegionId) ||
+      phasePair.referenceRegionId === phasePair.targetRegionId ||
+      phasePair.mode !== undefined && !['optical-baseband', 'conditional-audio'].includes(phasePair.mode))) {
+    throw new RangeError('INVALID_PHASE_PAIR')
+  }
+  if (spatialCandidateId !== undefined && (!/^[A-Za-z][A-Za-z0-9_.-]{0,79}$/.test(spatialCandidateId) ||
+      candidateFrequencyHz !== undefined)) throw new RangeError('INVALID_SPATIAL_CANDIDATE')
   const result = {
     window: { startIndex: window.startIndex, endIndex: window.endIndex, ...(window.detail ? { detail: true } : {}) },
     regions: regions.map(({ id, role, rect: { x, y, width, height } }) => ({ id, role, rect: { x, y, width, height } })),
-    spatialRegionId, candidateFrequencyHz, exposureMs, audioChannel
+    spatialRegionId, spatialCandidateId, candidateFrequencyHz, exposureMs, audioChannel,
+    phasePair: phasePair == null ? phasePair : { referenceRegionId: phasePair.referenceRegionId,
+      targetRegionId: phasePair.targetRegionId, mode: phasePair.mode }
   }
   if (!calibration) return result
   const { mode, axis } = calibration
@@ -287,8 +299,8 @@ export class SonophaseEngine {
       const window = await this.#decode(signal, () => take.source.analysisWindow(settings.window, signal))
       const decodeMs = performance.now() - decodeStart
       const size = window.analysisSize
-      const lumaPixels = new Uint8Array(size.width * size.height * window.frames.length)
-      window.frames.forEach((frame, i) => lumaPixels.set(frame.luma, i * size.width * size.height))
+      const lumaPixels = window.lumaPixels ?? new Uint8Array(size.width * size.height * window.frames.length)
+      if (!window.lumaPixels) window.frames.forEach((frame, i) => lumaPixels.set(frame.luma, i * size.width * size.height))
       const timestampsUs = Float64Array.from(window.frames, frame => frame.ptsUs)
       let audio: NativeAudio | null = null
       let audioError: string | null = null
@@ -319,6 +331,52 @@ export class SonophaseEngine {
 
   getAnalysis(slot: Slot): SolvedAnalysis | null { return structuredClone(this.#require(slot).result) }
 
+  getAnalysisSummary(slot: Slot): AnalysisSummary | null {
+    return structuredClone(this.#require(slot).result?.summary ?? null)
+  }
+
+  #analysisRevision(slot: Slot, revision: number): SolvedAnalysis {
+    const result = this.#require(slot).result
+    if (!result || result.summary.revision !== revision) throw new Error('STALE_ANALYSIS_REVISION')
+    return result
+  }
+
+  getRegionAnalysis(slot: Slot, revision: number, regionId: string) {
+    return structuredClone(this.#analysisRevision(slot, revision).regions.find(region => region.id === regionId) ?? null)
+  }
+
+  getCandidateCatalog(slot: Slot, revision: number, regionId?: string) {
+    return buildCandidateCatalog(this.#analysisRevision(slot, revision), regionId)
+  }
+
+  getAcousticSpectrum(slot: Slot, revision: number) {
+    return structuredClone(this.#analysisRevision(slot, revision).audioSpectrum)
+  }
+
+  getFieldInfo(slot: Slot, revision: number) {
+    const result = this.#analysisRevision(slot, revision)
+    const { field } = result
+    if (!field) return { status: 'UNAVAILABLE' as const, revision,
+      reason: result.summary.settings.spatialCandidateId || result.summary.settings.candidateFrequencyHz != null
+        ? 'REQUESTED_CANDIDATE_UNAVAILABLE' as const : 'NO_MEASURED_FIELD' as const }
+    return { status: 'AVAILABLE' as const, revision, candidateId: field.candidateId, frequencyHz: field.frequencyHz,
+      size: { width: field.width, height: field.height }, referenceTimeUs: field.referenceTimeUs,
+      interpretation: field.frequencyInterpretation, supportedCoverage: field.supportedCoverage,
+      maxSafeMagnificationGain: field.maxSafeMagnificationGain, coherenceRegime: field.coherenceRegime,
+      reason: field.reason, rollingShutter: structuredClone(field.rollingShutter) }
+  }
+
+  getFieldTile(slot: Slot, revision: number, layer: FieldLayer, bounds: Rect) {
+    const { field } = this.#analysisRevision(slot, revision)
+    return field ? copyFieldTile(field, revision, layer, bounds) : null
+  }
+
+  getFrameTiming(slot: Slot, index: number): FrameTiming {
+    const timing = this.#require(slot).source.metadata.timeline.frames[index]
+    if (!Number.isSafeInteger(index) || !timing) throw new RangeError('FRAME_INDEX_OUT_OF_RANGE')
+    return { ...timing }
+  }
+
   async audio(slot: Slot, interval?: { readonly startUs: number; readonly endUs: number }, signal?: AbortSignal): Promise<NativeAudio | null> {
     const source = this.#require(slot).source
     return this.#decode(signal, () => source.audio(signal, interval))
@@ -338,7 +396,7 @@ export class SonophaseEngine {
     const { timestampUs, ...warped } = warpFrame({ ...original, timestampUs: original.ptsUs }, field,
       gain, { scaleX: sx, scaleY: sy, offsetX: (sx - 1) / 2, offsetY: (sy - 1) / 2 }, region?.bounds, signal)
     return { ...warped, ptsUs: timestampUs, index: original.index, durationUs: original.durationUs,
-      colorSpace: original.colorSpace, revision: take.result?.summary.revision ?? null }
+      colorSpace: original.colorSpace, revision: take.result?.summary.revision ?? null, candidateId: field?.candidateId ?? null }
   }
 
   async processedFrame(slot: Slot, index: number, gain: number, regionId?: string, signal?: AbortSignal): Promise<ProcessedFrame> {
@@ -394,8 +452,10 @@ export class SonophaseEngine {
     const take = this.#require(slot)
     if (!take.playback.playing) return { ...take.playback }
     if (!Number.isFinite(wallTimeMs)) throw new RangeError('INVALID_PLAYBACK_CLOCK')
-    take.playbackClock ??= { startMs: wallTimeMs, startPtsUs: take.playback.ptsUs }
+    take.playbackClock ??= { startMs: wallTimeMs, startPtsUs: take.playback.ptsUs, lastMs: wallTimeMs }
     const clock = take.playbackClock
+    if (wallTimeMs < clock.lastMs) throw new RangeError('NON_MONOTONIC_PLAYBACK_CLOCK')
+    clock.lastMs = wallTimeMs
     const ptsUs = clock.startPtsUs + Math.max(0, wallTimeMs - clock.startMs) * 1000 * take.playback.rate
     const timeline = take.source.metadata.timeline
     const next = findFrame(timeline, ptsUs, 'before')
@@ -411,11 +471,11 @@ export class SonophaseEngine {
       relativeUs, afterOffsetUs)
   }
 
-  compare(regionId: string): Comparison {
+  compare(regionId: string, options?: ComparisonOptions): Comparison {
     const a = this.#require('before').result
     const b = this.#require('after').result
     if (!a || !b) throw new Error('BOTH_TAKES_REQUIRE_ANALYSIS')
-    this.#comparison = compareAnalyses(a, b, regionId)
+    this.#comparison = compareAnalyses(a, b, regionId, options)
     this.#assistant.invalidate()
     this.#ai = null
     this.#publish()
@@ -483,6 +543,7 @@ export class SonophaseEngine {
       const field = solved.field
       const fieldEvidence = field ? {
         width: field.width, height: field.height, frequencyHz: field.frequencyHz, interpretation: field.frequencyInterpretation,
+        candidateId: field.candidateId ?? undefined, referenceTimeUs: field.referenceTimeUs,
         supportedCoverage: field.supportedCoverage, rollingShutterMode: field.rollingShutter.mode,
         rollingShutterDeskewApplied: field.rollingShutter.applied,
         validMaskRunLengths: encodeMask(field.validMask), renderMaskRunLengths: encodeMask(field.renderMask)
@@ -493,6 +554,13 @@ export class SonophaseEngine {
     if (format === 'json') return evidenceJson(evidence)
     if (format === 'csv') return evidenceCsv(evidence)
     return evidenceMarkdown(evidence)
+  }
+
+  async exportCapabilities(slot: Slot) {
+    const take = this.#require(slot)
+    const capabilities = await probeVideoExportCapabilities(take.source.metadata)
+    if (this.#takes[slot] !== take) throw cancelled()
+    return capabilities
   }
 
   exportVideo(slot: Slot, gain: number, options: VideoExportOptions & { readonly regionId?: string }) {
@@ -516,6 +584,8 @@ export class SonophaseEngine {
       return { blob: output.blob, sidecar: { ...output.sidecar, engineContract: PRODUCT_CONTRACT,
         revision: result?.summary.revision ?? null, requestedGain: gain, effectiveGains: gains,
         supportedCoverage: coverage, frequencyInterpretation: result?.field?.frequencyInterpretation ?? null,
+        fieldCandidateId: result?.field?.candidateId ?? null, fieldFrequencyHz: result?.field?.frequencyHz ?? null,
+        fieldReferenceTimeUs: result?.field?.referenceTimeUs ?? null,
         settings: result ? structuredClone(result.summary.settings) : null } }
     })
   }

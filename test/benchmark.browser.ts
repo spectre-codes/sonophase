@@ -6,11 +6,11 @@ test('reports production-path timing and browser memory at baseline and detail r
   test.setTimeout(180_000)
   const session = await browser.newBrowserCDPSession()
   const heapSession = await page.context().newCDPSession(page)
-  const samples: { rssKiB: number; pssKiB: number | null; processes: number; heapBytes: number; backingBytes: number }[] = []
-  let sampling = false
+  const samples: { elapsedMs: number; rssKiB: number; pssKiB: number | null; pssByTypeKiB: Record<string, number>;
+    processes: number; heapBytes: number; backingBytes: number }[] = []
+  const benchmarkStarted = Date.now()
+  let sampling: Promise<void> | undefined
   async function sampleMemory() {
-    if (sampling) return
-    sampling = true
     try {
       const { processInfo } = await session.send('SystemInfo.getProcessInfo')
       const usage = await heapSession.send('Runtime.getHeapUsage')
@@ -20,19 +20,24 @@ test('reports production-path timing and browser memory at baseline and detail r
           readFile('/proc/' + process.id + '/smaps_rollup', 'utf8').catch(() => '')
         ])
         return {
-          rss: Number(/VmRSS:\s+(\d+)/.exec(status)?.[1] ?? 0),
+          type: process.type, rss: Number(/VmRSS:\s+(\d+)/.exec(status)?.[1] ?? 0),
           pss: Number(/^Pss:\s+(\d+)/m.exec(rollup)?.[1] ?? 0)
         }
       }))
-      samples.push({ rssKiB: memory.reduce((sum, item) => sum + item.rss, 0),
+      const pssByTypeKiB: Record<string, number> = {}
+      for (const item of memory) {
+        if (item.pss) pssByTypeKiB[item.type] = (pssByTypeKiB[item.type] ?? 0) + item.pss
+      }
+      samples.push({ elapsedMs: Date.now() - benchmarkStarted, rssKiB: memory.reduce((sum, item) => sum + item.rss, 0), pssByTypeKiB,
         pssKiB: memory.every(item => item.pss > 0) ? memory.reduce((sum, item) => sum + item.pss, 0) : null,
         processes: memory.filter(item => item.rss > 0).length, heapBytes: usage.usedSize,
         backingBytes: usage.backingStorageSize ?? 0 })
     } catch { /* memory may be unavailable in a different runtime */ }
-    finally { sampling = false }
   }
-  const timer = setInterval(() => void sampleMemory(), 70)
   await sampleMemory()
+  const timer = setInterval(() => {
+    if (!sampling) sampling = sampleMemory().finally(() => { sampling = undefined })
+  }, 70)
   try {
     await page.goto('/harness/')
     const result = await page.evaluate(async () => {
@@ -58,7 +63,7 @@ test('reports production-path timing and browser memory at baseline and detail r
             { window: { startIndex: 0, endIndex: 239, detail }, regions }))
           await observe('second-take analysis', () => engine.analyze('after',
             { window: { startIndex: 0, endIndex: 119 }, regions }))
-          const comparison = await observe('compare', () => engine.compare('A'))
+          const comparison = await observe('compare', () => engine.compare('A', { acquisition: 'independent' }))
           const revealed = await observe('seek and color warp', () => engine.processedFrame('before', 11, 8))
           const output = await observe('decode, warp, encode and mux', () => engine.exportVideo('before', 5, {
             startIndex: 0, endIndex: 11, codec: 'vp9', container: 'webm', audio: 'silent'
@@ -94,6 +99,11 @@ test('reports production-path timing and browser memory at baseline and detail r
       } finally { warm.dispose() }
       return { runtime: navigator.userAgent, trials }
     })
+    clearInterval(timer)
+    await sampling
+    const atDisposalSampleCount = samples.length
+    await sampleMemory()
+    const afterDispose = samples.length > atDisposalSampleCount ? samples.at(-1) : null
     const durations = Object.fromEntries([false, true].map(detail => {
       const times = result.trials.filter(trial => trial.detail === detail && trial.label === 'repeat')
         .map(trial => trial.totalMs).sort((a, b) => a - b)
@@ -101,11 +111,17 @@ test('reports production-path timing and browser memory at baseline and detail r
     }))
     const peakRssKiB = samples.length ? Math.max(...samples.map(item => item.rssKiB)) : null
     const pss = samples.flatMap(item => item.pssKiB == null ? [] : [item.pssKiB])
+    const processPeakKiB: Record<string, number> = {}
+    for (const sample of samples) {
+      for (const [role, kib] of Object.entries(sample.pssByTypeKiB)) {
+        processPeakKiB[role] = Math.max(processPeakKiB[role] ?? 0, kib)
+      }
+    }
     const memory = samples.length ? {
       scope: 'Sampled browser-process PSS apportions shared pages. RSS can double-count them. Page heap and backing are separate CDP estimates.',
       samples: samples.length, peakRssKiB, baselineRssKiB: samples[0].rssKiB,
       peakPssKiB: pss.length ? Math.max(...pss) : null, baselinePssKiB: samples[0].pssKiB,
-      pssSampleCount: pss.length,
+      pssSampleCount: pss.length, afterDispose, processPeakKiB, series: samples,
       peakPageHeapBytes: Math.max(...samples.map(item => item.heapBytes)),
       peakPageBackingBytes: Math.max(...samples.map(item => item.backingBytes)),
       maxBrowserProcesses: Math.max(...samples.map(item => item.processes))

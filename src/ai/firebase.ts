@@ -1,40 +1,22 @@
 import type { FirebaseApp } from 'firebase/app'
 import type { AppCheck } from 'firebase/app-check'
 import type { Schema as FirebaseSchema } from 'firebase/ai'
-import type { CloudProvider } from './assistant'
+import { claimTemplates, type CloudProvider } from './assistant'
+import { consumeCloudRequest, isCanonicalCloudPayload, registerCloudProvider } from './context'
+import { suggestionCodes } from './guidance'
 
 const makeSchema = (Schema: typeof FirebaseSchema) => Schema.object({
   properties: {
     claims: Schema.array({
       minItems: 1, maxItems: 8,
       items: Schema.object({ properties: {
-        template: Schema.enumString({ enum: ['INTERPRETATION', 'LIMITATION', 'COMPARE', 'QUESTION', 'HYPOTHESIS'] }),
+        template: Schema.enumString({ enum: [...claimTemplates] }),
         metricIds: Schema.array({ items: Schema.string(), maxItems: 4 }),
-        suggestion: Schema.string()
+        suggestion: Schema.enumString({ enum: ['', ...suggestionCodes] })
       } })
     })
   }
 })
-
-function isCloudSummary(body: string): boolean {
-  if (new TextEncoder().encode(body).length > 1536) return false
-  try {
-    const summary = JSON.parse(body)
-    if (!summary || Array.isArray(summary) || Object.keys(summary).join(',') !== 'schema,session,revisions,metrics,comparison') return false
-    return summary.schema === 'sonophase.assist.v1' &&
-      typeof summary.session === 'string' && /^[a-f0-9-]{36}$/.test(summary.session) &&
-      Array.isArray(summary.revisions) && summary.revisions.length >= 1 && summary.revisions.length <= 2 &&
-      summary.revisions.every(Number.isSafeInteger) &&
-      [null, 'SHIFT_DETECTED', 'NO_SIGNIFICANT_SHIFT', 'INCOMPARABLE'].includes(summary.comparison) &&
-      Array.isArray(summary.metrics) && summary.metrics.every((entry: unknown) => {
-        if (!Array.isArray(entry) || entry.length !== 3) return false
-        return typeof entry[0] === 'string' && /^(?:d|t[12]m[1-9][0-9]?)$/.test(entry[0]) &&
-          Number.isFinite(entry[1]) && ['Hz', 'deg', 'analysis-px', 'ratio'].includes(entry[2])
-      })
-  } catch {
-    return false
-  }
-}
 
 export interface FirebaseCloudOptions {
   readonly app: FirebaseApp
@@ -48,12 +30,12 @@ export function createFirebaseCloudProvider(options: FirebaseCloudOptions): Clou
   const { app, appCheck, model, isAuthorized } = options
   if (!/^gemini-[a-z0-9.-]{1,60}$/.test(model)) throw new RangeError('INVALID_FIREBASE_MODEL_ID')
   if (appCheck.app !== app) throw new Error('APP_CHECK_APP_MISMATCH')
-  return Object.freeze({
+  const provider: CloudProvider = Object.freeze({
     implementation: 'firebase' as const,
     model,
     async generate(canonicalEvidence: string) {
       if (!isAuthorized()) throw new Error('FIREBASE_NOT_AUTHORIZED')
-      if (!isCloudSummary(canonicalEvidence)) throw new Error('INVALID_FIREBASE_EVIDENCE')
+      if (!consumeCloudRequest(provider, canonicalEvidence) || !isCanonicalCloudPayload(canonicalEvidence)) throw new Error('INVALID_FIREBASE_EVIDENCE')
       // This is reached only after consent in EvidenceAssistant.
       const [{ getToken }, { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, Schema }] =
         await Promise.all([import('firebase/app-check'), import('firebase/ai')])
@@ -66,11 +48,13 @@ export function createFirebaseCloudProvider(options: FirebaseCloudOptions): Clou
         inCloudParams: {
           model,
           generationConfig: { responseMimeType: 'application/json', responseSchema: makeSchema(Schema), maxOutputTokens: 600 },
-          systemInstruction: 'Interpret only the structured evidence. Cite supplied metric IDs. Use an empty suggestion for interpretation, limitation and comparison templates. Mark context as a hypothesis or question. Use no numeric prose or physical directives.'
+          systemInstruction: 'Structured evidence metrics are [id, value, unit, kind, interpretation, anonymous region, nominal interval, phase systematic bound]. Takes are [revision, status, timing, quality flags, withholding reasons]. Cite supplied metric IDs. Use an empty suggestion for interpretation, limitation and comparison. For questions or hypotheses return only an applicable analytical suggestion code. The comparison metric d may appear only in the comparison template. Use no independent numerical or causal claims.'
         }
       })
       const result = await cloud.generateContent(canonicalEvidence)
       return { source: result.response.inferenceSource, response: result.response.text() }
     }
   })
+  registerCloudProvider(provider)
+  return provider
 }

@@ -34,7 +34,7 @@ try {
   if (JSON.stringify(result) !== JSON.stringify({
     contract: 'sonophase.product.v1', kind: 'image', rgbaBytes: 256, status: 'STATIC_ONLY'
   })) throw new Error('Built engine produced an unexpected result')
-  await writeFile('evidence/build-smoke.json', JSON.stringify(result, null, 2) + '\n')
+  await writeFile(process.argv[2] ?? 'evidence/build-smoke.json', JSON.stringify(result, null, 2) + '\n')
   console.log(result)
 } finally {
   await browser?.close()

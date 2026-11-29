@@ -1,3 +1,4 @@
+import { suggestionCodes } from './guidance'
 import type { IsolatedLocalProvider } from './assistant'
 
 export const LOCAL_PROMPT_CSP = "default-src 'none'; connect-src 'none'; img-src 'none'; media-src 'none'; object-src 'none'; child-src 'none'; worker-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"
@@ -18,7 +19,7 @@ export function canReceivePrivateFrame(provider: IsolatedLocalProvider): boolean
 }
 
 // Stringified into the fixed script of an opaque, network-denied document.
-function serveLocalPrompt() {
+function serveLocalPrompt(codes: string[] = []) {
   globalThis.addEventListener('message', async event => {
     const port = event.ports[0]
     if (!port || event.source !== parent || event.data?.type !== 'sonophase-local') return
@@ -38,13 +39,13 @@ function serveLocalPrompt() {
           properties: {
             template: { enum: ['INTERPRETATION', 'LIMITATION', 'QUESTION', 'HYPOTHESIS'] },
             metricIds: { type: 'array', items: { type: 'string' }, maxItems: 4 },
-            suggestion: { type: 'string', maxLength: 160 }
+            suggestion: { type: 'string', enum: ['', ...codes] }
           }
         } } }
       }
       const prompt = 'Interpret structured evidence. Offer optional visual context as a HYPOTHESIS or a QUESTION. ' +
-        'Use only the supplied metric identifiers. Use no numeric prose and give no physical instructions. ' +
-        'For other templates use an empty suggestion. Evidence: ' + event.data.evidence
+        'Use only the supplied metric identifiers and an applicable analytical suggestion code. ' +
+        'Give no numerical, physical or causal instructions. For other templates use an empty suggestion. Evidence: ' + event.data.evidence
       model = await languageModel.create(settings)
       const input = frame ? [{ role: 'user', content: [{ type: 'text', value: prompt }, { type: 'image', value: frame }] }] : prompt
       const response = await model.prompt(input, { responseConstraint: constraint })
@@ -60,8 +61,8 @@ function serveLocalPrompt() {
 
 /** Runs a fixed local adapter script with one message port and an opaque origin. */
 export async function exchangePromptSandbox(
-  fixedScript: () => void,
-  args: { readonly evidence: string; readonly frame: Blob | null }
+  fixedScript: (...args: string[][]) => void,
+  args: { readonly evidence: string; readonly frame: Blob | null; readonly codes?: readonly string[] }
 ): Promise<{ source: unknown; response: unknown } | null> {
   if (typeof document === 'undefined' || !globalThis.isSecureContext || !document.body) return null
   const iframe = document.createElement('iframe')
@@ -73,7 +74,7 @@ export async function exchangePromptSandbox(
   const nonce = Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('')
   iframe.srcdoc = '<!doctype html><meta http-equiv="Content-Security-Policy" content="' +
     LOCAL_PROMPT_CSP + "; script-src 'nonce-" + nonce + "'" +
-    '"><script nonce="' + nonce + '">(' + fixedScript.toString() + ')();' +
+    '"><script nonce="' + nonce + '">(' + fixedScript.toString() + ')(' + (args.codes ? JSON.stringify(args.codes).replaceAll('<', '\\u003c') : '') + ');' +
     'parent.postMessage({type:"sonophase-local-ready",nonce:"' + nonce + '"},"*");</' + 'script>'
   return new Promise(resolve => {
     const channel = new MessageChannel()
@@ -106,7 +107,7 @@ export function createNativeLocalProvider(): IsolatedLocalProvider {
     model: 'Browser LanguageModel',
     async generate(evidence: string, frame: Blob | null) {
       if (frame && (frame.size > 512 * 1024 || !['image/png', 'image/jpeg'].includes(frame.type))) return null
-      return exchangePromptSandbox(serveLocalPrompt, { evidence, frame })
+      return exchangePromptSandbox(serveLocalPrompt, { evidence, frame, codes: suggestionCodes })
     }
   }
   localProviders.add(provider)

@@ -1,5 +1,6 @@
 import type { AnalysisSummary } from '../contracts.product'
-import { isAnalysisSummary } from '../evidence'
+import { isAnalysisSummary, isoDate } from '../evidence/validate'
+import { keys } from '../evidence/shape'
 
 export interface HistoryEntry {
   readonly id: string
@@ -7,9 +8,14 @@ export interface HistoryEntry {
   readonly analysis: AnalysisSummary
 }
 
+interface StoredEntry extends HistoryEntry {
+  readonly schema: 'sonophase.history.v2'
+}
+
 const MAX_ENTRIES = 24
 const MAX_ENTRY_BYTES = 100_000
 const STORE = 'analyses'
+const encoder = new TextEncoder()
 
 export interface HistoryStore {
   save(summary: AnalysisSummary): Promise<HistoryEntry>
@@ -20,8 +26,23 @@ export interface HistoryStore {
 function entryFor(analysis: AnalysisSummary): HistoryEntry {
   if (!isAnalysisSummary(analysis)) throw new TypeError('INVALID_HISTORY_ANALYSIS')
   const entry = { id: crypto.randomUUID(), savedAt: new Date().toISOString(), analysis: structuredClone(analysis) }
-  if (new TextEncoder().encode(JSON.stringify(entry)).length > MAX_ENTRY_BYTES) throw new RangeError('HISTORY_ENTRY_TOO_LARGE')
+  if (encoder.encode(JSON.stringify(entry)).length > MAX_ENTRY_BYTES) throw new RangeError('HISTORY_ENTRY_TOO_LARGE')
   return entry
+}
+
+function idValid(value: unknown): value is string {
+  return typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value)
+}
+
+/** v1 records had no wrapper schema. Valid legacy analyses keep their original version. */
+export function readHistoryEntry(value: unknown): HistoryEntry | null {
+  try {
+    if (!keys(value, ['id', 'savedAt', 'analysis'], ['schema']) || !idValid(value.id) ||
+        !isoDate(value.savedAt) || !isAnalysisSummary(value.analysis)) return null
+    if (Object.hasOwn(value, 'schema') ? value.schema !== 'sonophase.history.v2' : value.analysis.version !== '0.1.0') return null
+    const entry = { id: value.id, savedAt: value.savedAt, analysis: value.analysis }
+    return encoder.encode(JSON.stringify(value)).length <= MAX_ENTRY_BYTES ? entry : null
+  } catch { return null }
 }
 
 function newest(entries: HistoryEntry[]): HistoryEntry[] {
@@ -49,44 +70,70 @@ export class MemoryHistory implements HistoryStore {
 export class IndexedDbHistory implements HistoryStore {
   constructor(private readonly storage: IDBFactory = indexedDB) {}
 
-  private async use<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore) => IDBRequest<T>, after?: (store: IDBObjectStore, result: T) => void): Promise<T> {
+  private async use<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore) => Promise<T>): Promise<T> {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
       const open = this.storage.open('sonophase-private-history', 1)
+      let blocked = false
       open.onupgradeneeded = () => { open.result.createObjectStore(STORE, { keyPath: 'id' }) }
-      open.onsuccess = () => resolve(open.result)
+      open.onsuccess = () => { if (blocked) open.result.close(); else resolve(open.result) }
       open.onerror = () => reject(open.error)
-      open.onblocked = () => reject(new Error('HISTORY_BLOCKED'))
+      open.onblocked = () => { blocked = true; reject(new Error('HISTORY_BLOCKED')) }
     })
     try {
-      return await new Promise<T>((resolve, reject) => {
-        const transaction = db.transaction(STORE, mode)
-        const store = transaction.objectStore(STORE)
-        const request = work(store)
-        if (after) request.onsuccess = () => after(store, request.result)
-        transaction.oncomplete = () => resolve(request.result)
+      const transaction = db.transaction(STORE, mode)
+      const done = new Promise<void>((resolve, reject) => {
+        transaction.oncomplete = () => resolve()
         transaction.onabort = () => reject(transaction.error ?? new Error('HISTORY_ABORTED'))
         transaction.onerror = () => reject(transaction.error)
       })
+      const [result] = await Promise.all([work(transaction.objectStore(STORE)), done])
+      return result
     } finally {
       db.close()
     }
   }
 
+  /** Read one record at a time. The top set remains bounded if a database was externally modified. */
+  private scan(store: IDBObjectStore, collect: (items: HistoryEntry[]) => void): Promise<HistoryEntry[]> {
+    return new Promise((resolve, reject) => {
+      const entries: HistoryEntry[] = []
+      const request = store.openCursor()
+      request.onerror = () => reject(request.error)
+      request.onsuccess = () => {
+        const cursor = request.result
+        if (!cursor) { collect(entries); resolve(entries); return }
+        const entry = readHistoryEntry(cursor.value)
+        if (entry) {
+          entries.push(entry)
+          newest(entries)
+          collect(entries)
+        }
+        cursor.continue()
+      }
+    })
+  }
+
   async save(summary: AnalysisSummary): Promise<HistoryEntry> {
     const entry = entryFor(summary)
-    await this.use<HistoryEntry[]>('readwrite', store => store.getAll(), (store, entries) => {
-      store.put(entry)
-      for (const old of newest([...entries, entry]).slice(MAX_ENTRIES)) store.delete(old.id)
+    await this.use('readwrite', store => {
+      const record: StoredEntry = { ...entry, schema: 'sonophase.history.v2' }
+      store.put(record)
+      return this.scan(store, entries => {
+        while (entries.length > MAX_ENTRIES) store.delete(entries.pop()!.id)
+      })
     })
     return entry
   }
 
   async list(): Promise<readonly HistoryEntry[]> {
-    return newest((await this.use<HistoryEntry[]>('readonly', store => store.getAll()))
-      .filter(entry => typeof entry.id === 'string' && typeof entry.savedAt === 'string' && isAnalysisSummary(entry.analysis)))
+    return this.use('readonly', store => this.scan(store, entries => { entries.length = Math.min(entries.length, MAX_ENTRIES) }))
   }
 
   async delete(id: string): Promise<void> {
-    await this.use('readwrite', store => store.delete(id))
+    await this.use('readwrite', store => new Promise<void>((resolve, reject) => {
+      const request = store.delete(id)
+      request.onsuccess = () => resolve()
+      request.onerror = () => reject(request.error)
+    }))
   }
 }

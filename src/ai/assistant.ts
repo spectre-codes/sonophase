@@ -1,24 +1,21 @@
 import type { AnalysisSummary, Comparison, MetricUnit } from '../contracts.product'
+import { integer, items, keys, member, metricUnits, text } from '../evidence/shape'
+import {
+  cancelCloudRequest, grantCloudRequest, isCanonicalCloudPayload, isOfficialCloudProvider, payloadFor, semanticMetrics,
+  type MetricTuple, type SemanticMetric, type SemanticPayload
+} from './context'
+import { buildAnalysisGuidance, suggestionCodes, suggestions, type AnalyticalGuidance, type SuggestionCode } from './guidance'
 import { canReceivePrivateFrame } from './local'
 
-const MAX_PAYLOAD = 1536
 const encoder = new TextEncoder()
-const numericUnits = new Set<MetricUnit>(['Hz', 'deg', 'analysis-px', 'ratio'])
 type Route = 'local' | 'cloud'
 type Source = 'on_device' | 'in_cloud'
-type MetricTuple = readonly [id: string, value: number, unit: MetricUnit]
-type Template = 'INTERPRETATION' | 'LIMITATION' | 'COMPARE' | 'QUESTION' | 'HYPOTHESIS'
-
-interface Payload {
-  readonly schema: 'sonophase.assist.v1'
-  readonly revisions: readonly number[]
-  readonly session: string
-  readonly metrics: readonly MetricTuple[]
-  readonly comparison: Comparison['outcome'] | null
-}
+export const claimTemplates = ['INTERPRETATION', 'LIMITATION', 'COMPARE', 'QUESTION', 'HYPOTHESIS'] as const
+type Template = typeof claimTemplates[number]
 
 export interface AiPreview {
   readonly json: string
+  readonly context: SemanticPayload
   readonly sha256: string
   readonly bytes: number
   readonly revisions: readonly number[]
@@ -28,6 +25,7 @@ export interface ValidatedClaim {
   readonly template: Template
   readonly evidence: readonly { readonly id: string; readonly value: number; readonly unit: MetricUnit }[]
   readonly suggestion?: string
+  readonly suggestionCode?: SuggestionCode
 }
 export interface AiResult {
   readonly status: 'DETERMINISTIC' | 'UNAVAILABLE' | 'DECLINED' | 'STALE' | 'REJECTED' | 'ERROR' | 'VALIDATED' | 'CONTRACT_ONLY'
@@ -38,6 +36,7 @@ export interface AiResult {
   readonly revisions: readonly number[]
   readonly reason: string | null
   readonly claims: readonly ValidatedClaim[]
+  readonly guidance?: readonly AnalyticalGuidance[]
 }
 export interface CloudProvider {
   readonly implementation: 'firebase' | 'test'
@@ -50,86 +49,101 @@ export interface IsolatedLocalProvider {
   generate(canonicalEvidence: string, frame: Blob | null): Promise<{ readonly source: unknown; readonly response: unknown } | null>
 }
 
-function payloadFor(analyses: readonly AnalysisSummary[], comparison: Comparison | null, session: string): Payload {
-  const metrics: MetricTuple[] = []
-  const payload: Payload = {
-    schema: 'sonophase.assist.v1', session,
-    revisions: analyses.slice(0, 2).flatMap(analysis => Number.isSafeInteger(analysis.revision) ? [analysis.revision] : []),
-    metrics,
-    comparison: comparison && ['SHIFT_DETECTED', 'NO_SIGNIFICANT_SHIFT', 'INCOMPARABLE'].includes(comparison.outcome) ? comparison.outcome : null
-  }
-  if (comparison?.differenceHz != null && Number.isFinite(comparison.differenceHz)) {
-    metrics.push(['d', comparison.differenceHz, 'Hz'])
-  }
-  for (const [takeIndex, analysis] of analyses.slice(0, 2).entries()) {
-    for (const [metricIndex, metric] of analysis.metrics.entries()) {
-      if (metric.value === null || metric.reason || !Number.isFinite(metric.value) ||
-          !numericUnits.has(metric.unit)) continue
-      metrics.push([`t${takeIndex + 1}m${metricIndex + 1}`, metric.value, metric.unit])
-      if (encoder.encode(JSON.stringify(payload)).byteLength > MAX_PAYLOAD) {
-        metrics.pop()
-        return payload
-      }
-    }
-  }
-  return payload
-}
-
-async function previewOf(payload: Payload): Promise<AiPreview> {
+async function previewOf(payload: SemanticPayload): Promise<AiPreview> {
   const json = JSON.stringify(payload)
   const bytes = encoder.encode(json)
   const hash = await crypto.subtle.digest('SHA-256', bytes)
   return {
-    json, bytes: bytes.length, revisions: [...payload.revisions],
+    json, context: structuredClone(payload), bytes: bytes.length, revisions: payload.takes.map(take => take[0]),
     sha256: Array.from(new Uint8Array(hash), value => value.toString(16).padStart(2, '0')).join('')
   }
 }
 
-const templates = new Set<Template>(['INTERPRETATION', 'LIMITATION', 'COMPARE', 'QUESTION', 'HYPOTHESIS'])
-const forbidden = /[\p{N}\p{Cc}\p{Cf}<>\[\]{}]|`|https?:|\b(ignore|override|system prompt|command|execute|touch|grab|poke|remove the guard|turn (it|the machine|the motor) on|start (the machine|the motor)|disable|bypass|operate|loosen|disassemble|safe for operation|certif\w*|caus\w*|proves?|radiat\w*|responsible for|definitely|guarantee\w*)\b/iu
-
-function record(value: unknown, keys: readonly string[]): value is Record<string, unknown> {
-  if (!value || typeof value !== 'object') return false
-  const prototype = Object.getPrototypeOf(value)
-  const descriptors = Object.getOwnPropertyDescriptors(value)
-  return (prototype === Object.prototype || prototype === null) &&
-    Reflect.ownKeys(value).length === keys.length &&
-    keys.every(key => Object.hasOwn(descriptors, key) && 'value' in descriptors[key])
+export const suggestionApplies = (template: Template, code: SuggestionCode, metrics: readonly (MetricTuple | SemanticMetric)[],
+  payload?: SemanticPayload): boolean => {
+  if (template === 'HYPOTHESIS') return code === 'REVIEW_SHARED_EXCITATION' &&
+    metrics.some(metric => metric.length === 8 && metric[3] === 'association')
+  if (template !== 'QUESTION' || !payload) return false
+  switch (code) {
+    case 'CHECK_ANALYSIS_TIMING': return payload.takes.some(take => take[3].includes('TIMING_ASSUMED') || take[4].includes('TIMESTAMP_GAPS'))
+    case 'REVIEW_REGION_SUPPORT': return payload.takes.some(take => take[3].includes('MOTION_CONFIDENCE_LIMITED'))
+    case 'REVIEW_FREQUENCY_INTERPRETATION': return metrics.some(metric => metric.length === 8 && metric[4] === 'conditional-audio')
+    case 'REVIEW_PHASE_BOUNDS': return metrics.some(metric => metric.length === 8 && metric[3] === 'relative-phase' && (metric[7] ?? 0) > 0)
+    case 'REVIEW_COMPARISON_ASSUMPTIONS': return payload.comparison !== null
+    default: return false
+  }
 }
 
-export function verifyStructuredClaims(value: unknown, evidence: readonly MetricTuple[]): readonly ValidatedClaim[] {
+export function verifyStructuredClaims(value: unknown, evidence: readonly (MetricTuple | SemanticMetric)[],
+  payload?: SemanticPayload): readonly ValidatedClaim[] {
   if (typeof value === 'string') {
     if (value.length > 5_000) throw new Error('OVERSIZED_RESPONSE')
     value = JSON.parse(value)
   }
-  if (!record(value, ['claims']) || !Array.isArray(value.claims) ||
-      value.claims.length < 1 || value.claims.length > 8) throw new Error('INVALID_SCHEMA')
+  if (!keys(value, ['claims']) || !items(value.claims, 8, (claim): claim is Record<string, unknown> =>
+    keys(claim, ['template', 'metricIds', 'suggestion'])) || value.claims.length < 1) throw new Error('INVALID_SCHEMA')
   const byId = new Map(evidence.map(entry => [entry[0], entry]))
-  return value.claims.map((claim: unknown): ValidatedClaim => {
-    if (!record(claim, ['template', 'metricIds', 'suggestion']) ||
-        typeof claim.template !== 'string' || !templates.has(claim.template as Template) ||
-        !Array.isArray(claim.metricIds) || claim.metricIds.length > 4) throw new Error('INVALID_CLAIM')
-    const template = claim.template as Template
-    const semantic = template === 'HYPOTHESIS' || template === 'QUESTION'
-    if (semantic) {
-      if (typeof claim.suggestion !== 'string' || !claim.suggestion.trim() ||
-          claim.suggestion.length > 160 || forbidden.test(claim.suggestion.normalize('NFKC'))) {
-        throw new Error('UNSAFE_SUGGESTION')
-      }
-    } else if (claim.suggestion !== '' || (!claim.metricIds.length && template !== 'LIMITATION')) {
+  return value.claims.map(claim => {
+    if (!member(claim.template, claimTemplates) ||
+        !items(claim.metricIds, 4, (item): item is string => text(item, 12))) throw new Error('INVALID_CLAIM')
+    const template = claim.template
+    const isSuggestion = template === 'HYPOTHESIS' || template === 'QUESTION'
+    if (!isSuggestion && (claim.suggestion !== '' || !claim.metricIds.length && template !== 'LIMITATION')) {
       throw new Error('UNGROUNDED_CLAIM')
     }
     if (new Set(claim.metricIds).size !== claim.metricIds.length) throw new Error('DUPLICATE_METRIC')
-    const citations = claim.metricIds.map((id: unknown) => {
-      const metric = typeof id === 'string' ? byId.get(id) : undefined
-      if (!metric || !Number.isFinite(metric[1]) || !numericUnits.has(metric[2])) throw new Error('INVALID_METRIC')
-      return { id: metric[0], value: metric[1], unit: metric[2] }
+    const referenced = claim.metricIds.map(id => {
+      const metric = byId.get(id)
+      if (!metric || !Number.isFinite(metric[1]) || !member(metric[2], metricUnits)) throw new Error('INVALID_METRIC')
+      return metric
     })
-    if (template === 'COMPARE' && !citations.some(citation => citation.id === 'd')) {
-      throw new Error('INAPPLICABLE_COMPARISON')
+    if (template === 'COMPARE' && (referenced.length !== 1 || referenced[0][0] !== 'd') ||
+        template === 'INTERPRETATION' && referenced.some(metric => metric[0] === 'd')) throw new Error('INAPPLICABLE_COMPARISON')
+    const citations = referenced.map(([id, value, unit]) => ({ id, value, unit }))
+    if (isSuggestion) {
+      if (!member(claim.suggestion, suggestionCodes) || !suggestionApplies(template, claim.suggestion, referenced, payload)) {
+        throw new Error('INAPPLICABLE_SUGGESTION')
+      }
+      return { template, evidence: citations, suggestionCode: claim.suggestion, suggestion: suggestions[claim.suggestion] }
     }
-    return { template, evidence: citations, ...(semantic ? { suggestion: claim.suggestion as string } : {}) }
+    return { template, evidence: citations }
   })
+}
+
+// Legacy archival prose is view-only and not used as an executable prompt or as live verification.
+const legacyUnsafe = /[\p{N}\p{Cc}\p{Cf}<>\[\]{}]|`|https?:|\b(ignore|override|system prompt|execute|touch|grab|poke|remove the guard|operate|certif\w*|caus\w*|proves?|definitely|guarantee\w*)\b/iu
+
+export function validAuditClaims(value: Record<string, unknown>, analyses: readonly AnalysisSummary[],
+  comparison: Comparison | null, legacy: boolean): boolean {
+  const payload = payloadFor(analyses, comparison, '')
+  const byId = new Map(semanticMetrics(analyses, comparison).map(metric => [metric[0], metric]))
+  if (!items(value.claims, 8, (claim): claim is ValidatedClaim => {
+    if (!keys(claim, ['template', 'evidence'], legacy ? ['suggestion'] : ['suggestion', 'suggestionCode']) ||
+        !member(claim.template, claimTemplates) || !items(claim.evidence, 4, (citation): citation is ValidatedClaim['evidence'][number] => {
+          if (!keys(citation, ['id', 'value', 'unit']) || typeof citation.id !== 'string') return false
+          const entry = byId.get(citation.id)
+          return !!entry && entry[1] === citation.value && entry[2] === citation.unit
+        }) || new Set(claim.evidence.map(item => item.id)).size !== claim.evidence.length) return false
+    const refs = claim.evidence.map(citation => byId.get(citation.id)!)
+    if (claim.template === 'COMPARE') return refs.some(ref => ref[0] === 'd') &&
+      (legacy || refs.length === 1) && claim.suggestion === undefined && claim.suggestionCode === undefined
+    if (claim.template === 'INTERPRETATION') return refs.length > 0 && (legacy || refs.every(ref => ref[0] !== 'd')) &&
+      claim.suggestion === undefined && claim.suggestionCode === undefined
+    if (claim.template === 'LIMITATION') return claim.suggestion === undefined && claim.suggestionCode === undefined
+    if (legacy) return text(claim.suggestion, 160) && !legacyUnsafe.test(claim.suggestion.normalize('NFKC'))
+    return member(claim.suggestionCode, suggestionCodes) && claim.suggestion === suggestions[claim.suggestionCode] &&
+      suggestionApplies(claim.template, claim.suggestionCode, refs, payload)
+  }) || value.claims.length < 1) return false
+  if (legacy) return true
+  if (!items(value.guidance, 40, (guidance): guidance is AnalyticalGuidance =>
+    keys(guidance, ['origin', 'code', 'revision', 'regionId', 'text']) && guidance.origin === 'deterministic' &&
+    member(guidance.code, suggestionCodes) && guidance.text === suggestions[guidance.code] &&
+    (guidance.revision === null || integer(guidance.revision, 1)) &&
+    (guidance.regionId === null || text(guidance.regionId, 32)))) return false
+  const expected = buildAnalysisGuidance(analyses, comparison)
+  return value.guidance.length === expected.length && value.guidance.every((item, index) =>
+    item.origin === expected[index].origin && item.code === expected[index].code &&
+    item.regionId === expected[index].regionId && item.revision === expected[index].revision && item.text === expected[index].text)
 }
 
 export class EvidenceAssistant {
@@ -157,7 +171,8 @@ export class EvidenceAssistant {
     }))
     if (!claims.length) claims.push({ template: 'LIMITATION', evidence: [] })
     return { status: 'DETERMINISTIC', requested: 'deterministic', source: null, implementation: 'deterministic',
-      reason: null, revisions: payload.revisions, model: null, claims }
+      reason: null, revisions: payload.takes.map(take => take[0]), model: null, claims,
+      guidance: buildAnalysisGuidance(analyses, comparison) }
   }
 
   async request(route: Route, analyses: readonly AnalysisSummary[], comparison: Comparison | null,
@@ -167,7 +182,7 @@ export class EvidenceAssistant {
     const fallback = (status: AiResult['status'], reason: string): AiResult =>
       ({ ...deterministic, requested: route, status, reason })
     const payload = payloadFor(analyses, comparison, this.#session)
-    if (!analyses.length) return fallback('UNAVAILABLE', 'NO_ANALYSIS')
+    if (!payload.takes.length) return fallback('UNAVAILABLE', 'NO_ANALYSIS')
     if (route === 'cloud') {
       if (options.frame) return fallback('REJECTED', 'MEDIA_IN_CLOUD_REQUEST')
       if (options.consent?.allow !== true) return fallback('DECLINED', 'CONSENT_REQUIRED')
@@ -178,30 +193,35 @@ export class EvidenceAssistant {
     if (generation !== this.#generation) return fallback('STALE', 'REVISION_CHANGED')
     const provider = route === 'cloud' ? this.cloud : this.local
     if (!provider) return fallback('UNAVAILABLE', route === 'cloud' ? 'CLOUD_UNCONFIGURED' : 'ISOLATED_LOCAL_UNAVAILABLE')
+    const trusted = route === 'cloud' ? isOfficialCloudProvider(provider) : canReceivePrivateFrame(provider as IsolatedLocalProvider)
+    if (!trusted && provider.implementation !== 'test') return fallback('REJECTED', 'UNVERIFIED_PROVIDER')
     if (this.#busy) return fallback('UNAVAILABLE', 'PROVIDER_BUSY')
     this.#busy = true
     if (route === 'cloud') this.#preview = null
     try {
       const json = JSON.stringify(payload)
+      if (route === 'cloud' && !isCanonicalCloudPayload(json)) return fallback('REJECTED', 'INVALID_PROVIDER_EVIDENCE')
+      if (route === 'cloud' && trusted) grantCloudRequest(provider, json)
       const reply = route === 'cloud'
         ? await this.cloud?.generate(json)
-        : this.local && await this.local.generate(json, canReceivePrivateFrame(this.local) ? options.frame ?? null : null)
+        : this.local && await this.local.generate(json, trusted ? options.frame ?? null : null)
       if (generation !== this.#generation) return fallback('STALE', 'REVISION_CHANGED')
       const expected = route === 'cloud' ? 'in_cloud' : 'on_device'
       if (!reply) return fallback('UNAVAILABLE', 'PROVIDER_UNAVAILABLE')
       if (reply.source !== expected) return fallback('REJECTED', 'UNEXPECTED_INFERENCE_SOURCE')
       let claims: readonly ValidatedClaim[]
-      try { claims = verifyStructuredClaims(reply.response, payload.metrics) }
+      try { claims = verifyStructuredClaims(reply.response, payload.metrics, payload) }
       catch { return fallback('REJECTED', 'INVALID_PROVIDER_CLAIMS') }
       return {
-        status: provider.implementation === 'test' ? 'CONTRACT_ONLY' : 'VALIDATED',
-        requested: route, source: provider.implementation === 'test' ? null : expected,
-        model: provider.model, implementation: provider.implementation,
-        reason: null, revisions: payload.revisions, claims
+        status: trusted ? 'VALIDATED' : 'CONTRACT_ONLY',
+        requested: route, source: trusted ? expected : null, model: provider.model,
+        implementation: trusted ? provider.implementation : 'test',
+        reason: null, revisions: deterministic.revisions, claims, guidance: deterministic.guidance
       }
     } catch {
-      return fallback(generation === this.#generation ? 'ERROR' : 'STALE', 'PROVIDER_REQUEST_FAILED')
+      return generation === this.#generation ? fallback('ERROR', 'PROVIDER_REQUEST_FAILED') : fallback('STALE', 'REVISION_CHANGED')
     } finally {
+      cancelCloudRequest(provider)
       this.#busy = false
     }
   }

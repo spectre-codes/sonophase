@@ -7,5 +7,7 @@ export * from './engine/geometry'
 export * from './history'
 export * from './ai'
 export * from './evidence'
-export type { VideoExportOptions, ProcessedVideoExport } from './export/video'
+export { probeVideoExportCapabilities, type VideoExportCapability, type VideoExportSupport,
+  type VideoExportUnavailableReason, type VideoExportOptions, type ProcessedVideoExport } from './export/video'
 export { MediaError, type MediaErrorCode, type MediaOptions, type SequenceTiming } from './media'
+export type { CandidateInfo, FieldLayer, FieldTile } from './engine/inspection'

@@ -1,9 +1,12 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { cpus, homedir, release, totalmem } from 'node:os'
 import { resolve } from 'node:path'
 
-for (const file of ['evidence/unit.json', 'evidence/browser.json']) {
+const hardening = process.argv.includes('--hardening')
+const prefix = hardening ? 'hardening-' : ''
+const output = name => 'evidence/' + prefix + name
+for (const file of [output('unit.json'), output('browser.json')]) {
   if (!existsSync(file)) continue
   const base = resolve('.')
   const report = JSON.parse(readFileSync(file, 'utf8'), (_, value) =>
@@ -16,7 +19,7 @@ for (const file of ['evidence/unit.json', 'evidence/browser.json']) {
         for (const test of spec.tests ?? []) {
           for (const result of test.results ?? []) for (const attachment of result.attachments ?? []) {
             if (attachment.name === 'processed-video' && attachment.body && attachment.contentType === 'video/webm') {
-              writeFileSync('evidence/sonophase-amplified.webm', Buffer.from(attachment.body, 'base64'))
+              writeFileSync(output('sonophase-amplified.webm'), Buffer.from(attachment.body, 'base64'))
               continue
             }
             if (!attachment.body || attachment.contentType !== 'application/json') continue
@@ -24,6 +27,9 @@ for (const file of ['evidence/unit.json', 'evidence/browser.json']) {
               'production-benchmark': 'production-benchmark',
               'workflow': 'browser-workflow',
               'transport-audit': 'browser-transport-audit',
+              'hardening-media-long-vfr': 'browser-lifecycle',
+              'history-integrity': 'browser-history-integrity',
+              'evidence-export': 'sample-evidence',
               'mp4-export-capability': 'browser-export-avc',
               'decoded-metadata': 'browser-decoded-' + spec.title.split(' ').at(-1).replaceAll('.', '-')
             }
@@ -33,7 +39,7 @@ for (const file of ['evidence/unit.json', 'evidence/browser.json']) {
             if (attachment.name === 'production-benchmark') {
               data.host = { osRelease: release(), cores: cpus().length, cpu: cpus()[0]?.model, memoryBytes: totalmem() }
             }
-            writeFileSync('evidence/' + name + '.json', JSON.stringify(data, null, 2) + '\n')
+            writeFileSync(output(name + '.json'), JSON.stringify(data, null, 2) + '\n')
           }
         }
       }
@@ -43,7 +49,15 @@ for (const file of ['evidence/unit.json', 'evidence/browser.json']) {
   }
 }
 const paths = ['package-lock.json', 'src/contracts.v3.ts', 'src/contracts.product.ts']
+if (hardening) {
+  const walk = directory => readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+    const path = directory + '/' + entry.name
+    return entry.isDirectory() ? walk(path) : [path]
+  })
+  const sourceFiles = ['src', 'scripts'].flatMap(walk).filter(path => !paths.includes(path))
+  paths.push(...sourceFiles.sort(), 'package.json')
+}
 const hashes = paths.map(path => ({
   path, sha256: createHash('sha256').update(readFileSync(path)).digest('hex')
 }))
-writeFileSync('evidence/contract-hashes.json', JSON.stringify(hashes, null, 2) + '\n')
+writeFileSync(output(hardening ? 'source-hashes.json' : 'contract-hashes.json'), JSON.stringify(hashes, null, 2) + '\n')

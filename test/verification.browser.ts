@@ -103,7 +103,11 @@ test('round-trips source-oriented AVC video and delayed audio where encoder supp
     let source
     try { source = await media.openMedia(blob) }
     catch (error) { if (error instanceof media.MediaError) return { codecState: error.code, detail: error.message }; throw error }
+    const capabilities = await exporter.probeVideoExportCapabilities(source.metadata)
     try {
+      const webm = capabilities.find(capability => capability.container === 'webm' && capability.codec === 'vp9')
+      const mp4 = capabilities.find(capability => capability.container === 'mp4')
+      const capabilitiesSummary = { mp4: mp4?.preserve, webm: webm?.preserve }
       const output = await exporter.exportProcessedVideo(source, original => original, {
         startIndex: 0, endIndex: 16, container: 'mp4', codec: 'avc', audio: 'preserve'
       })
@@ -111,19 +115,24 @@ test('round-trips source-oriented AVC video and delayed audio where encoder supp
       try {
         const pcm = await reopen.audio()
         return {
-          codecState: 'available', count: reopen.metadata.timeline.frames.length, dimensions: reopen.metadata.sourceSize,
+          codecState: 'available', ...capabilitiesSummary, count: reopen.metadata.timeline.frames.length, dimensions: reopen.metadata.sourceSize,
           audioStart: pcm?.blocks[0]?.ptsUs, timeline: reopen.metadata.timeline.frames.map(frame => frame.ptsUs),
           sidecar: output.sidecar
         }
       } finally { reopen.dispose() }
     } catch (error) {
-      if (error instanceof media.MediaError && ['UNSUPPORTED_VIDEO_CODEC', 'UNSUPPORTED_MEDIA'].includes(error.code)) return { codecState: error.code, detail: error.message }
+      if (error instanceof media.MediaError && ['UNSUPPORTED_VIDEO_CODEC', 'UNSUPPORTED_MEDIA'].includes(error.code)) return { codecState: error.code, detail: error.message, mp4: capabilities.find(capability => capability.container === 'mp4')?.preserve,
+        webm: capabilities.find(capability => capability.container === 'webm' && capability.codec === 'vp9')?.preserve }
       throw error
     } finally { source.dispose() }
   })
   await info.attach('mp4-export-capability', { body: JSON.stringify(result), contentType: 'application/json' })
   if (result.codecState !== 'available') {
     expect(['UNSUPPORTED_VIDEO_CODEC', 'UNSUPPORTED_MEDIA']).toContain(result.codecState)
+    if ('mp4' in result && result.mp4) {
+      expect(result.mp4.supported).toBe(false)
+      if ('webm' in result && result.webm) expect(result.webm.supported).toBe(true)
+    }
     return
   }
   expect(result.count).toBe(17)

@@ -1,12 +1,13 @@
 import { ENGINE_VERSION, PRODUCT_CONTRACT, type AnalysisSettings, type AnalysisSummary, type Metric } from '../contracts.product'
 import type { MediaMetadata, NativeAudio } from '../types'
-import { analyzeSpectrum, type SignalTrace, type SpectrumAnalysis } from '../dsp/spectral'
+import { analyzeSpectrum, type SpectrumAnalysis } from '../dsp/spectral'
 import { audioSpectrum, prepareWelchAudio, resolveAlias, sinc, type AliasResolution, type AudioSpectrum } from '../dsp/acoustic'
 import { jointBootstrap, type JointUncertainty } from '../dsp/statistics'
-import { estimateField, rollingShutterForPoints, type RollingShutterOptions, type SpatialField } from '../dsp/field'
+import { estimateField, type RollingShutterOptions, type SpatialField } from '../dsp/field'
 import { correctTrace, stabilizeAnchor, type StabilizationResult } from '../dsp/stabilization'
 import { trackRegion, type OpticalBatch, type PixelBounds, type TrackTrace } from '../dsp/tracking'
 import { normalizedRegionToPixels } from './geometry'
+import { emptyPhase, measurePhasePair, projectTrace, selectedPhase } from './phase'
 
 export interface SolveInput {
   readonly media: Pick<MediaMetadata, 'id' | 'kind' | 'audio' | 'sourceSize'>
@@ -38,8 +39,6 @@ export interface SolvedAnalysis {
 }
 
 type Progress = (stage: string, fraction: number) => void
-const radians = Math.PI / 180
-const wrap = (degrees: number) => ((degrees + 180) % 360 + 360) % 360 - 180
 
 function axisOf(trace: TrackTrace): [number, number] | null {
   if (trace.trackingMode === 'INVALID') return null
@@ -53,14 +52,6 @@ function axisOf(trace: TrackTrace): [number, number] | null {
   if (!n) return null
   const angle = 0.5 * Math.atan2(2 * (xy - x * y / n), xx - x * x / n - yy + y * y / n)
   return [Math.cos(angle), Math.sin(angle)]
-}
-
-function projectionOf(trace: TrackTrace, axis: [number, number] | null): SignalTrace {
-  return {
-    timestampsUs: trace.timestampsUs,
-    valid: trace.valid,
-    values: axis ? trace.dxPx.map((x, i) => axis[0] * x + axis[1] * trace.dyPx[i]) : new Float64Array(trace.valid.length).fill(NaN)
-  }
 }
 
 function rollingOptions(settings: AnalysisSettings, batch: OpticalBatch): RollingShutterOptions {
@@ -90,6 +81,7 @@ function makeMetric(region: string | null, kind: Metric['kind'], unit: Metric['u
 export function solveAnalysis(input: SolveInput, progress: Progress = () => {}, signal?: AbortSignal): SolvedAnalysis {
   const { batch, settings, media, revision, timing, audio, audioError } = input
   const stamps = batch.timestampsUs
+  const pair = selectedPhase(settings)
   const base = {
     contract: PRODUCT_CONTRACT, version: ENGINE_VERSION, mediaId: media.id, settings, revision, timing,
     size: { width: batch.width, height: batch.height }, sourceSize: media.sourceSize,
@@ -98,7 +90,8 @@ export function solveAnalysis(input: SolveInput, progress: Progress = () => {}, 
   }
   if (media.kind === 'image' || stamps.length < 24) {
     const status = media.kind === 'image' ? 'STATIC_ONLY' : 'INSUFFICIENT_FRAMES'
-    return { summary: { ...base, status, metrics: [], limitations: [status], stageMs: {} },
+    return { summary: { ...base, status, metrics: [], limitations: [status], stageMs: {},
+      phase: pair ? emptyPhase(pair, settings, 'INSUFFICIENT_PHASE_FRAMES') : null },
       regions: [], field: null, stabilization: null, audioSpectrum: null, phase: null }
   }
 
@@ -146,7 +139,7 @@ export function solveAnalysis(input: SolveInput, progress: Progress = () => {}, 
     const raw = measured('tracking', fraction, () => trackRegion(batch, probe.bounds, signal))
     const corrected = correctTrace(raw, stabilization)
     const projection = axisOf(corrected)
-    const trace = projectionOf(corrected, projection)
+    const trace = projectTrace(corrected, projection)
     const spectrum = measured('tone discovery and significance', fraction, () => analyzeSpectrum(trace, { signal }))
     const alias = measured('acoustic association', fraction, () => resolveAlias(trace, spectrum, audio, settings.exposureMs, channel, acoustic))
     const frequency = blocked ? null : spectrum.frequencyHz
@@ -178,17 +171,21 @@ export function solveAnalysis(input: SolveInput, progress: Progress = () => {}, 
     return { ...probe, raw, corrected, projection, spectrum, alias, uncertainty }
   })
 
-  const probe = settings.spatialRegionId ? regions.find(region => region.id === settings.spatialRegionId) :
-    regions.find(region => region.uncertainty !== null)
+  const requestedId = settings.spatialCandidateId
+  const sourceRegion = requestedId?.slice(0, requestedId.indexOf('.'))
+  const regionId = settings.spatialRegionId ?? sourceRegion
+  const probe = regionId ? regions.find(region => region.id === regionId) : regions.find(region => region.uncertainty !== null)
   let field: SpatialField | null = null
   let phase: SolvedAnalysis['phase'] = null
   if (probe?.uncertainty && probe.spectrum.frequencyHz !== null) {
     const requested = settings.candidateFrequencyHz
     const audioHz = probe.alias.conditionalFrequencyHz
     const opticalHz = probe.spectrum.frequencyHz
-    const observed = requested == null || Math.abs(requested - opticalHz) <= 1e-6
-    const conditional = requested != null && audioHz != null && Math.abs(requested - audioHz) <= 1e-6
-    const frequencyHz = conditional ? audioHz : opticalHz
+    const observed = requestedId == null ? requested == null || Math.abs(requested - opticalHz) <= 1e-6 :
+      requestedId === probe.id + '.frequency'
+    const conditional = audioHz != null && (requestedId == null ? requested != null && Math.abs(requested - audioHz) <= 1e-6 :
+      requestedId === probe.id + '.conditional-frequency')
+    const frequencyHz = conditional && audioHz !== null ? audioHz : opticalHz
     if (!observed && !conditional) limitations.add('REQUESTED_CANDIDATE_NOT_IDENTIFIED')
     else {
       const resolutionHz = 1e6 / (interval.endUs - interval.startUs)
@@ -208,38 +205,20 @@ export function solveAnalysis(input: SolveInput, progress: Progress = () => {}, 
       }))
       if (field.reason) limitations.add(field.reason)
       if (field.rollingShutter.reason) limitations.add(field.rollingShutter.reason)
-      const first = cleanRegions.find(region => region.id === 'A')
-      const second = cleanRegions.find(region => region.id === 'B')
-      if (first?.projection && second?.projection) {
-        // Use a shared signed measurement axis. Independent probe-axis signs would make phase arbitrary.
-        const firstAxis = first.projection
-        const alignment = Math.abs(firstAxis[0] * second.projection[0] + firstAxis[1] * second.projection[1])
-        const aperture = first.corrected.trackingMode !== '2D_FULL' || second.corrected.trackingMode !== '2D_FULL'
-        if (alignment >= Math.cos((aperture ? 5 : 30) * radians)) {
-          const phaseResult = measured('paired phase bootstrap', 0.90, () => jointBootstrap(
-            projectionOf(first.corrected, firstAxis), projectionOf(second.corrected, firstAxis), frequencyHz, { signal }))
-          const center = (bounds: PixelBounds) => ({ x: bounds.x + (bounds.width - 1) / 2, y: bounds.y + (bounds.height - 1) / 2 })
-          const rolling = rollingShutterForPoints(field.rollingShutter, center(first.bounds), center(second.bounds),
-            frequencyHz, batch.width, batch.height)
-          const degrees = phaseResult.phaseDegrees === null ? null : wrap(phaseResult.phaseDegrees - rolling.correctionDeg)
-          const half = phaseResult.phaseHalfWidth95Degrees
-          const point = makeMetric(null, 'relative-phase', 'deg', degrees, degrees === null ? phaseResult.phaseStatus : null,
-            conditional ? 'conditional-audio' : 'observed',
-            degrees === null || half === null ? null : [degrees - half, degrees + half], rolling.systematicBoundDeg)
-          metrics.push(point)
-          if (aperture) limitations.add('A/B phase is measured along the shared aperture-normal component.')
-          if (field.rollingShutter.applied) limitations.add('Sparse probe phase uses the patch center for readout correction.')
-          phase = { raw: phaseResult, rollingCorrectionDeg: rolling.correctionDeg }
-        } else {
-          limitations.add('A/B phase withheld because the projected motion axes differ.')
-          metrics.push(makeMetric(null, 'relative-phase', 'deg', null, 'INCOMPATIBLE_PROBE_AXES', 'observed'))
-        }
-      } else if (regions.some(region => region.id === 'A') && regions.some(region => region.id === 'B')) {
-        metrics.push(makeMetric(null, 'relative-phase', 'deg', null, 'INCOMPATIBLE_PROBE_FREQUENCIES', 'observed'))
-      }
+    }
+  }
+  if (requestedId && !field) limitations.add('REQUESTED_CANDIDATE_NOT_IDENTIFIED')
+  const pairResult = pair ? measured('paired phase bootstrap', 0.90, () => measurePhasePair(
+    pair, settings, regions, batch, rollingOptions(settings, batch), stabilization, field, signal)) : null
+  if (pairResult) {
+    metrics.push(pairResult.metric)
+    if (pairResult.summary.aperture) limitations.add('Pair phase is measured along the shared aperture-normal component.')
+    if (pairResult.summary.readout?.applied) limitations.add('Sparse probe phase uses patch centers for readout correction.')
+    if (pairResult.raw && pairResult.summary.readout) {
+      phase = { raw: pairResult.raw, rollingCorrectionDeg: pairResult.summary.readout.correctionDeg }
     }
   }
   progress('complete', 1)
-  return { summary: { ...base, status: 'ANALYZED', metrics, limitations: [...limitations], stageMs: stages },
+  return { summary: { ...base, status: 'ANALYZED', metrics, limitations: [...limitations], stageMs: stages, phase: pairResult?.summary ?? null },
     regions, field, audioSpectrum: acoustic, stabilization, phase }
 }

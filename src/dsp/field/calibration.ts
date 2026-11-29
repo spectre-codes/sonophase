@@ -125,7 +125,7 @@ function fitStrip(
 }
 
 export function resolveRollingShutter(
-  field: Projection, frequencyHz: number, options?: RollingShutterOptions,
+  field: Projection | null, frequencyHz: number, options?: RollingShutterOptions,
 ): RollingShutterResult {
   const mode = options?.rollingShutterMode ?? 'RS_NONE_BOUND_ONLY';
   const axis = options?.readoutAxis?.endsWith('x') ? 'x' : 'y';
@@ -155,7 +155,7 @@ export function resolveRollingShutter(
     };
   }
   const strip = options?.stripPatchBounds;
-  if (!strip || !validBounds(strip, field.width, field.height) || (axis === 'x' ? strip.width : strip.height) < 20) {
+  if (!strip || !field || !validBounds(strip, field.width, field.height) || (axis === 'x' ? strip.width : strip.height) < 20) {
     return { ...defaults, reason: 'INSUFFICIENT_SPAN_FOR_RS_FIT' };
   }
   const fit = fitStrip(field, strip, axis, frequencyHz, crop);
@@ -168,7 +168,7 @@ export function resolveRollingShutter(
   };
 }
 
-/** Correction is the signed B-minus-A readout phase to subtract from the reported observed phase. */
+/** Correction is the signed target-minus-reference readout phase to subtract from the reported observed phase. */
 export function rollingShutterForPoints(
   result: RollingShutterResult, a: { x: number; y: number }, b: { x: number; y: number },
   frequencyHz: number, width: number, height: number,
