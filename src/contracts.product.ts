@@ -1,9 +1,11 @@
+import type { SecondaryReason } from './dsp/spectral/secondary'
 import type { ReadoutAxis } from './contracts.v3'
 import type { Region, Size, TimingOrigin, WindowSelection } from './types'
 
 export const PRODUCT_CONTRACT = 'sonophase.product.v1' as const
-export const ENGINE_VERSION = '0.2.0' as const
-export type EngineVersion = '0.1.0' | typeof ENGINE_VERSION
+export const ENGINE_VERSION = '0.3.0' as const
+export type EngineVersion = '0.1.0' | '0.2.0' | typeof ENGINE_VERSION
+export type UncertaintyMethod = 'CIRCULAR_BLOCK' | 'EXACT_TIME_OU' | 'NESTED_JOINT'
 
 export type Slot = 'before' | 'after'
 export type MetricUnit = 'Hz' | 'deg' | 'analysis-px' | 'ratio'
@@ -16,6 +18,7 @@ export interface Metric {
   readonly unit: MetricUnit
   readonly interpretation: MetricInterpretation
   readonly interval95: readonly [number, number] | null
+  readonly uncertaintyMethod?: UncertaintyMethod
   readonly systematicDeg: number | null
   readonly reason: string | null
 }
@@ -61,11 +64,26 @@ export interface PhaseMeasurement {
   } | null
 }
 
+export interface SecondaryOpticalSummary {
+  readonly regionId: string
+  readonly status: 'SUPPORTED' | 'DISCOVERY_ONLY'
+  readonly reason: SecondaryReason | 'REPEATED_FRAMES_DETECTED' | null
+  readonly originPtsUs: number | null
+  readonly observedCount: number
+  readonly discoveredHz: readonly [number, number] | null
+  readonly noToneP: number | null
+  readonly primaryOnlyP: number | null
+  readonly jointBootstrapRetained: number
+  readonly metricIds: readonly [string, string] | null
+}
+
 export interface AnalysisSettings {
   readonly window: WindowSelection
   readonly regions: readonly Region[]
   readonly spatialRegionId?: string
   readonly spatialCandidateId?: string
+  /** Explicitly runs the slower, joint two-tone optical check for this probe. */
+  readonly secondaryOpticalRegionId?: string
   /** null disables pair estimation. Omission retains legacy A/B compatibility. */
   readonly phasePair?: PhasePair | null
   readonly candidateFrequencyHz?: number
@@ -92,6 +110,7 @@ export interface AnalysisSummary {
   readonly limitations: readonly string[]
   readonly stageMs: Readonly<Record<string, number>>
   readonly phase?: PhaseMeasurement | null
+  readonly secondaryOptical?: SecondaryOpticalSummary
 }
 
 export interface ComparisonOptions {

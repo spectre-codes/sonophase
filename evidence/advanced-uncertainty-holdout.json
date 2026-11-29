@@ -1,0 +1,1535 @@
+{
+  "mode": "holdout",
+  "seed": "0x7302a16b",
+  "trialsPerCell": 160,
+  "runtime": "v22.23.4",
+  "baselineCommit": "02f3e418a6535a4ca5d37b834fb5f07b74a84684",
+  "baselineHash": "01eba0d7384aa243836a12fe0ce73d9fd4a9e623710a50c2b5d1f9224477a53a",
+  "sourceHashes": {
+    "src/dsp/spectral/index.ts": "15fa5f32397430ddd2a12b58dbd84029a79a2f66b043c0b4c5d7d51c26a83216",
+    "src/dsp/spectral/tone.ts": "dfd39df60b72ca1dbb78d71110e8a6ccf2ccfd4e37f17936a2ac9e7e3e76c320",
+    "src/dsp/statistics/index.ts": "c01bf460c067c955e5da99e4b4d8398cd30a4fcf7da66278e26d2c761c930e39",
+    "src/dsp/statistics/irregular.ts": "f481f97c51b5caf9d3a6986864c2eb89346b2e12865003ef49231180ad861a76",
+    "src/dsp/statistics/random.ts": "730a0301c0f439ddf3e98b208e9f5785f23b333ed82c023967486c14426791b8",
+    "scripts/calibrate-advanced-uncertainty.mjs": "3b8eefe601285d10204b7792a3b4f86a770b78e00aae5046c828127281c37859",
+    "evidence/advanced-uncertainty-plan.json": "bf45a261093f832d3c0548123cae4ac20bcd83367a0a1fe815b3163906a1611d"
+  },
+  "results": [
+    {
+      "id": "irregular-white-17.41",
+      "hz": 17.41,
+      "phaseDeg": 72,
+      "sigmaA": 0.06,
+      "sigmaB": 0.06,
+      "rho": 0,
+      "correlation": 0,
+      "jitter": 0.24,
+      "missing": 0.12,
+      "detected": {
+        "count": 160,
+        "total": 160,
+        "rate": 1,
+        "wilson95": [
+          0.9765538048284961,
+          1
+        ]
+      },
+      "accuratelyDetected": {
+        "count": 160,
+        "total": 160,
+        "rate": 1,
+        "wilson95": [
+          0.9765538048284961,
+          1
+        ]
+      },
+      "discoveryReasons": {},
+      "baseline": {
+        "statuses": {
+          "AVAILABLE": 49,
+          "INSUFFICIENT_SAMPLES": 111
+        },
+        "phaseStatuses": {
+          "AVAILABLE": 49,
+          "UNAVAILABLE": 111
+        },
+        "methods": {
+          "legacy_or_unavailable": 160
+        },
+        "frequencyAvailability": {
+          "count": 49,
+          "total": 160,
+          "rate": 0.30625,
+          "wilson95": [
+            0.24006762178435032,
+            0.38151777884460764
+          ]
+        },
+        "phaseAvailability": {
+          "count": 49,
+          "total": 160,
+          "rate": 0.30625,
+          "wilson95": [
+            0.24006762178435032,
+            0.38151777884460764
+          ]
+        },
+        "frequencyAvailabilityGivenDetection": {
+          "count": 49,
+          "total": 160,
+          "rate": 0.30625,
+          "wilson95": [
+            0.24006762178435032,
+            0.38151777884460764
+          ]
+        },
+        "phaseAvailabilityGivenDetection": {
+          "count": 49,
+          "total": 160,
+          "rate": 0.30625,
+          "wilson95": [
+            0.24006762178435032,
+            0.38151777884460764
+          ]
+        },
+        "frequencyCoverageGivenInterval": {
+          "count": 47,
+          "total": 49,
+          "rate": 0.9591836734693877,
+          "wilson95": [
+            0.862869676939203,
+            0.9887343666338138
+          ]
+        },
+        "phaseCoverageGivenInterval": {
+          "count": 47,
+          "total": 49,
+          "rate": 0.9591836734693877,
+          "wilson95": [
+            0.862869676939203,
+            0.9887343666338138
+          ]
+        },
+        "unconditionalFrequencyCoverage": {
+          "count": 47,
+          "total": 160,
+          "rate": 0.29375,
+          "wilson95": [
+            0.22867473157703105,
+            0.36849682393121447
+          ]
+        },
+        "unconditionalPhaseCoverage": {
+          "count": 47,
+          "total": 160,
+          "rate": 0.29375,
+          "wilson95": [
+            0.22867473157703105,
+            0.36849682393121447
+          ]
+        },
+        "frequencyWidthHz": {
+          "median": 0.004457403828986628,
+          "p95": 0.005293061986005654
+        },
+        "phaseWidthDeg": {
+          "median": 3.7648711271052426,
+          "p95": 4.249147800098515
+        }
+      },
+      "current": {
+        "statuses": {
+          "AVAILABLE": 160
+        },
+        "phaseStatuses": {
+          "AVAILABLE": 160
+        },
+        "methods": {
+          "EXACT_TIME_OU": 160
+        },
+        "frequencyAvailability": {
+          "count": 160,
+          "total": 160,
+          "rate": 1,
+          "wilson95": [
+            0.9765538048284961,
+            1
+          ]
+        },
+        "phaseAvailability": {
+          "count": 160,
+          "total": 160,
+          "rate": 1,
+          "wilson95": [
+            0.9765538048284961,
+            1
+          ]
+        },
+        "frequencyAvailabilityGivenDetection": {
+          "count": 160,
+          "total": 160,
+          "rate": 1,
+          "wilson95": [
+            0.9765538048284961,
+            1
+          ]
+        },
+        "phaseAvailabilityGivenDetection": {
+          "count": 160,
+          "total": 160,
+          "rate": 1,
+          "wilson95": [
+            0.9765538048284961,
+            1
+          ]
+        },
+        "frequencyCoverageGivenInterval": {
+          "count": 155,
+          "total": 160,
+          "rate": 0.96875,
+          "wilson95": [
+            0.9289397087143598,
+            0.9865794833123553
+          ]
+        },
+        "phaseCoverageGivenInterval": {
+          "count": 149,
+          "total": 160,
+          "rate": 0.93125,
+          "wilson95": [
+            0.8810970775754914,
+            0.9611805790890866
+          ]
+        },
+        "unconditionalFrequencyCoverage": {
+          "count": 155,
+          "total": 160,
+          "rate": 0.96875,
+          "wilson95": [
+            0.9289397087143598,
+            0.9865794833123553
+          ]
+        },
+        "unconditionalPhaseCoverage": {
+          "count": 149,
+          "total": 160,
+          "rate": 0.93125,
+          "wilson95": [
+            0.8810970775754914,
+            0.9611805790890866
+          ]
+        },
+        "frequencyWidthHz": {
+          "median": 0.004475831234405092,
+          "p95": 0.00508844000330555
+        },
+        "phaseWidthDeg": {
+          "median": 3.7511917475844343,
+          "p95": 4.267159625551875
+        }
+      },
+      "pairMatchedWidthRatios": {
+        "frequency": 0.9971293596774289,
+        "phase": 0.9956320231788998,
+        "frequencyPairs": 49,
+        "phasePairs": 49
+      },
+      "checks": {
+        "frequencyAvailability": true,
+        "phaseAvailability": true,
+        "frequencyCoverage": true,
+        "phaseCoverage": true,
+        "unconditionalFrequencyCoverage": true,
+        "unconditionalPhaseCoverage": true,
+        "frequencyWidth": true,
+        "phaseWidth": true
+      }
+    },
+    {
+      "id": "irregular-ou-wrap",
+      "hz": 13.83,
+      "phaseDeg": -174.4,
+      "sigmaA": 0.089,
+      "sigmaB": 0.089,
+      "rho": 0.61,
+      "correlation": 0,
+      "jitter": 0.26,
+      "missing": 0.09,
+      "detected": {
+        "count": 160,
+        "total": 160,
+        "rate": 1,
+        "wilson95": [
+          0.9765538048284961,
+          1
+        ]
+      },
+      "accuratelyDetected": {
+        "count": 160,
+        "total": 160,
+        "rate": 1,
+        "wilson95": [
+          0.9765538048284961,
+          1
+        ]
+      },
+      "discoveryReasons": {},
+      "baseline": {
+        "statuses": {
+          "AVAILABLE": 72,
+          "INSUFFICIENT_SAMPLES": 88
+        },
+        "phaseStatuses": {
+          "AVAILABLE": 72,
+          "UNAVAILABLE": 88
+        },
+        "methods": {
+          "legacy_or_unavailable": 160
+        },
+        "frequencyAvailability": {
+          "count": 72,
+          "total": 160,
+          "rate": 0.45,
+          "wilson95": [
+            0.3749863030702255,
+            0.527358316446925
+          ]
+        },
+        "phaseAvailability": {
+          "count": 72,
+          "total": 160,
+          "rate": 0.45,
+          "wilson95": [
+            0.3749863030702255,
+            0.527358316446925
+          ]
+        },
+        "frequencyAvailabilityGivenDetection": {
+          "count": 72,
+          "total": 160,
+          "rate": 0.45,
+          "wilson95": [
+            0.3749863030702255,
+            0.527358316446925
+          ]
+        },
+        "phaseAvailabilityGivenDetection": {
+          "count": 72,
+          "total": 160,
+          "rate": 0.45,
+          "wilson95": [
+            0.3749863030702255,
+            0.527358316446925
+          ]
+        },
+        "frequencyCoverageGivenInterval": {
+          "count": 66,
+          "total": 72,
+          "rate": 0.9166666666666666,
+          "wilson95": [
+            0.8298764477932378,
+            0.9612475750430495
+          ]
+        },
+        "phaseCoverageGivenInterval": {
+          "count": 69,
+          "total": 72,
+          "rate": 0.9583333333333334,
+          "wilson95": [
+            0.8845072325868417,
+            0.9857291925330744
+          ]
+        },
+        "unconditionalFrequencyCoverage": {
+          "count": 66,
+          "total": 160,
+          "rate": 0.4125,
+          "wilson95": [
+            0.33914432965064434,
+            0.4899587545043689
+          ]
+        },
+        "unconditionalPhaseCoverage": {
+          "count": 69,
+          "total": 160,
+          "rate": 0.43125,
+          "wilson95": [
+            0.3570112358013655,
+            0.5087126160347164
+          ]
+        },
+        "frequencyWidthHz": {
+          "median": 0.0052097234707275675,
+          "p95": 0.006206678045446168
+        },
+        "phaseWidthDeg": {
+          "median": 4.333866987797554,
+          "p95": 5.152142377915518
+        }
+      },
+      "current": {
+        "statuses": {
+          "AVAILABLE": 160
+        },
+        "phaseStatuses": {
+          "AVAILABLE": 160
+        },
+        "methods": {
+          "EXACT_TIME_OU": 160
+        },
+        "frequencyAvailability": {
+          "count": 160,
+          "total": 160,
+          "rate": 1,
+          "wilson95": [
+            0.9765538048284961,
+            1
+          ]
+        },
+        "phaseAvailability": {
+          "count": 160,
+          "total": 160,
+          "rate": 1,
+          "wilson95": [
+            0.9765538048284961,
+            1
+          ]
+        },
+        "frequencyAvailabilityGivenDetection": {
+          "count": 160,
+          "total": 160,
+          "rate": 1,
+          "wilson95": [
+            0.9765538048284961,
+            1
+          ]
+        },
+        "phaseAvailabilityGivenDetection": {
+          "count": 160,
+          "total": 160,
+          "rate": 1,
+          "wilson95": [
+            0.9765538048284961,
+            1
+          ]
+        },
+        "frequencyCoverageGivenInterval": {
+          "count": 151,
+          "total": 160,
+          "rate": 0.94375,
+          "wilson95": [
+            0.8965638035410549,
+            0.9701276982442354
+          ]
+        },
+        "phaseCoverageGivenInterval": {
+          "count": 147,
+          "total": 160,
+          "rate": 0.91875,
+          "wilson95": [
+            0.8659596262286734,
+            0.951904185315192
+          ]
+        },
+        "unconditionalFrequencyCoverage": {
+          "count": 151,
+          "total": 160,
+          "rate": 0.94375,
+          "wilson95": [
+            0.8965638035410549,
+            0.9701276982442354
+          ]
+        },
+        "unconditionalPhaseCoverage": {
+          "count": 147,
+          "total": 160,
+          "rate": 0.91875,
+          "wilson95": [
+            0.8659596262286734,
+            0.951904185315192
+          ]
+        },
+        "frequencyWidthHz": {
+          "median": 0.005071387433504881,
+          "p95": 0.005745646082944589
+        },
+        "phaseWidthDeg": {
+          "median": 4.186957937164759,
+          "p95": 4.851828177083596
+        }
+      },
+      "pairMatchedWidthRatios": {
+        "frequency": 0.9566753844138279,
+        "phase": 0.9570540655233825,
+        "frequencyPairs": 72,
+        "phasePairs": 72
+      },
+      "checks": {
+        "frequencyAvailability": true,
+        "phaseAvailability": true,
+        "frequencyCoverage": true,
+        "phaseCoverage": true,
+        "unconditionalFrequencyCoverage": true,
+        "unconditionalPhaseCoverage": true,
+        "frequencyWidth": true,
+        "phaseWidth": true
+      }
+    },
+    {
+      "id": "irregular-ou-correlated",
+      "hz": 7.33,
+      "phaseDeg": 118,
+      "ampB": 0.34,
+      "sigmaA": 0.085,
+      "sigmaB": 0.13,
+      "rho": 0.83,
+      "correlation": 0.68,
+      "jitter": 0.27,
+      "missing": 0.1,
+      "detected": {
+        "count": 159,
+        "total": 160,
+        "rate": 0.99375,
+        "wilson95": [
+          0.9654510140375223,
+          0.9988958682306179
+        ]
+      },
+      "accuratelyDetected": {
+        "count": 159,
+        "total": 160,
+        "rate": 0.99375,
+        "wilson95": [
+          0.9654510140375223,
+          0.9988958682306179
+        ]
+      },
+      "discoveryReasons": {
+        "TIMESTAMP_GAPS": 1
+      },
+      "baseline": {
+        "statuses": {
+          "AVAILABLE": 58,
+          "INSUFFICIENT_SAMPLES": 101
+        },
+        "phaseStatuses": {
+          "AVAILABLE": 58,
+          "UNAVAILABLE": 101
+        },
+        "methods": {
+          "legacy_or_unavailable": 159
+        },
+        "frequencyAvailability": {
+          "count": 58,
+          "total": 160,
+          "rate": 0.3625,
+          "wilson95": [
+            0.292044394820739,
+            0.4394033088514246
+          ]
+        },
+        "phaseAvailability": {
+          "count": 58,
+          "total": 160,
+          "rate": 0.3625,
+          "wilson95": [
+            0.292044394820739,
+            0.4394033088514246
+          ]
+        },
+        "frequencyAvailabilityGivenDetection": {
+          "count": 58,
+          "total": 159,
+          "rate": 0.36477987421383645,
+          "wilson95": [
+            0.29396713756676507,
+            0.44197234423714304
+          ]
+        },
+        "phaseAvailabilityGivenDetection": {
+          "count": 58,
+          "total": 159,
+          "rate": 0.36477987421383645,
+          "wilson95": [
+            0.29396713756676507,
+            0.44197234423714304
+          ]
+        },
+        "frequencyCoverageGivenInterval": {
+          "count": 53,
+          "total": 58,
+          "rate": 0.9137931034482759,
+          "wilson95": [
+            0.8135637093712681,
+            0.962614616873808
+          ]
+        },
+        "phaseCoverageGivenInterval": {
+          "count": 57,
+          "total": 58,
+          "rate": 0.9827586206896551,
+          "wilson95": [
+            0.9085914190653229,
+            0.9969499615539322
+          ]
+        },
+        "unconditionalFrequencyCoverage": {
+          "count": 53,
+          "total": 160,
+          "rate": 0.33125,
+          "wilson95": [
+            0.2630294299312576,
+            0.407383660939125
+          ]
+        },
+        "unconditionalPhaseCoverage": {
+          "count": 57,
+          "total": 160,
+          "rate": 0.35625,
+          "wilson95": [
+            0.28621456869575324,
+            0.4330262124160542
+          ]
+        },
+        "frequencyWidthHz": {
+          "median": 0.00773978711116019,
+          "p95": 0.009206332592061273
+        },
+        "phaseWidthDeg": {
+          "median": 9.029367483802424,
+          "p95": 11.621253950945817
+        }
+      },
+      "current": {
+        "statuses": {
+          "AVAILABLE": 159
+        },
+        "phaseStatuses": {
+          "AVAILABLE": 159
+        },
+        "methods": {
+          "EXACT_TIME_OU": 159
+        },
+        "frequencyAvailability": {
+          "count": 159,
+          "total": 160,
+          "rate": 0.99375,
+          "wilson95": [
+            0.9654510140375223,
+            0.9988958682306179
+          ]
+        },
+        "phaseAvailability": {
+          "count": 159,
+          "total": 160,
+          "rate": 0.99375,
+          "wilson95": [
+            0.9654510140375223,
+            0.9988958682306179
+          ]
+        },
+        "frequencyAvailabilityGivenDetection": {
+          "count": 159,
+          "total": 159,
+          "rate": 1,
+          "wilson95": [
+            0.9764098230971772,
+            1
+          ]
+        },
+        "phaseAvailabilityGivenDetection": {
+          "count": 159,
+          "total": 159,
+          "rate": 1,
+          "wilson95": [
+            0.9764098230971772,
+            1
+          ]
+        },
+        "frequencyCoverageGivenInterval": {
+          "count": 145,
+          "total": 159,
+          "rate": 0.9119496855345912,
+          "wilson95": [
+            0.8576372124261638,
+            0.9468262267293723
+          ]
+        },
+        "phaseCoverageGivenInterval": {
+          "count": 153,
+          "total": 159,
+          "rate": 0.9622641509433962,
+          "wilson95": [
+            0.920125945971008,
+            0.9825925697226086
+          ]
+        },
+        "unconditionalFrequencyCoverage": {
+          "count": 145,
+          "total": 160,
+          "rate": 0.90625,
+          "wilson95": [
+            0.8510879733687012,
+            0.9423619930544519
+          ]
+        },
+        "unconditionalPhaseCoverage": {
+          "count": 153,
+          "total": 160,
+          "rate": 0.95625,
+          "wilson95": [
+            0.9124569584575377,
+            0.9786483884484651
+          ]
+        },
+        "frequencyWidthHz": {
+          "median": 0.007413436460240064,
+          "p95": 0.008556625617757163
+        },
+        "phaseWidthDeg": {
+          "median": 8.538456785482504,
+          "p95": 9.79637705293615
+        }
+      },
+      "pairMatchedWidthRatios": {
+        "frequency": 0.9614416645556654,
+        "phase": 0.9384495386314328,
+        "frequencyPairs": 58,
+        "phasePairs": 58
+      },
+      "checks": {
+        "frequencyAvailability": true,
+        "phaseAvailability": true,
+        "frequencyCoverage": true,
+        "phaseCoverage": true,
+        "unconditionalFrequencyCoverage": true,
+        "unconditionalPhaseCoverage": true,
+        "frequencyWidth": true,
+        "phaseWidth": true
+      }
+    },
+    {
+      "id": "irregular-ou-near-nyquist",
+      "hz": 25.63,
+      "phaseDeg": -108,
+      "sigmaA": 0.08,
+      "sigmaB": 0.09,
+      "rho": 0.45,
+      "correlation": -0.56,
+      "jitter": 0.23,
+      "missing": 0.07,
+      "detected": {
+        "count": 160,
+        "total": 160,
+        "rate": 1,
+        "wilson95": [
+          0.9765538048284961,
+          1
+        ]
+      },
+      "accuratelyDetected": {
+        "count": 160,
+        "total": 160,
+        "rate": 1,
+        "wilson95": [
+          0.9765538048284961,
+          1
+        ]
+      },
+      "discoveryReasons": {},
+      "baseline": {
+        "statuses": {
+          "AVAILABLE": 97,
+          "INSUFFICIENT_SAMPLES": 63
+        },
+        "phaseStatuses": {
+          "AVAILABLE": 97,
+          "UNAVAILABLE": 63
+        },
+        "methods": {
+          "legacy_or_unavailable": 160
+        },
+        "frequencyAvailability": {
+          "count": 97,
+          "total": 160,
+          "rate": 0.60625,
+          "wilson95": [
+            0.5289051905524199,
+            0.6786124929736354
+          ]
+        },
+        "phaseAvailability": {
+          "count": 97,
+          "total": 160,
+          "rate": 0.60625,
+          "wilson95": [
+            0.5289051905524199,
+            0.6786124929736354
+          ]
+        },
+        "frequencyAvailabilityGivenDetection": {
+          "count": 97,
+          "total": 160,
+          "rate": 0.60625,
+          "wilson95": [
+            0.5289051905524199,
+            0.6786124929736354
+          ]
+        },
+        "phaseAvailabilityGivenDetection": {
+          "count": 97,
+          "total": 160,
+          "rate": 0.60625,
+          "wilson95": [
+            0.5289051905524199,
+            0.6786124929736354
+          ]
+        },
+        "frequencyCoverageGivenInterval": {
+          "count": 95,
+          "total": 97,
+          "rate": 0.979381443298969,
+          "wilson95": [
+            0.9279124175258443,
+            0.9943273148977335
+          ]
+        },
+        "phaseCoverageGivenInterval": {
+          "count": 95,
+          "total": 97,
+          "rate": 0.979381443298969,
+          "wilson95": [
+            0.9279124175258443,
+            0.9943273148977335
+          ]
+        },
+        "unconditionalFrequencyCoverage": {
+          "count": 95,
+          "total": 160,
+          "rate": 0.59375,
+          "wilson95": [
+            0.5163168856257665,
+            0.6667869527795764
+          ]
+        },
+        "unconditionalPhaseCoverage": {
+          "count": 95,
+          "total": 160,
+          "rate": 0.59375,
+          "wilson95": [
+            0.5163168856257665,
+            0.6667869527795764
+          ]
+        },
+        "frequencyWidthHz": {
+          "median": 0.0051095413740078754,
+          "p95": 0.005935827048990205
+        },
+        "phaseWidthDeg": {
+          "median": 3.576526619289121,
+          "p95": 4.144259641152372
+        }
+      },
+      "current": {
+        "statuses": {
+          "AVAILABLE": 160
+        },
+        "phaseStatuses": {
+          "AVAILABLE": 160
+        },
+        "methods": {
+          "EXACT_TIME_OU": 160
+        },
+        "frequencyAvailability": {
+          "count": 160,
+          "total": 160,
+          "rate": 1,
+          "wilson95": [
+            0.9765538048284961,
+            1
+          ]
+        },
+        "phaseAvailability": {
+          "count": 160,
+          "total": 160,
+          "rate": 1,
+          "wilson95": [
+            0.9765538048284961,
+            1
+          ]
+        },
+        "frequencyAvailabilityGivenDetection": {
+          "count": 160,
+          "total": 160,
+          "rate": 1,
+          "wilson95": [
+            0.9765538048284961,
+            1
+          ]
+        },
+        "phaseAvailabilityGivenDetection": {
+          "count": 160,
+          "total": 160,
+          "rate": 1,
+          "wilson95": [
+            0.9765538048284961,
+            1
+          ]
+        },
+        "frequencyCoverageGivenInterval": {
+          "count": 150,
+          "total": 160,
+          "rate": 0.9375,
+          "wilson95": [
+            0.8887842459710542,
+            0.9657003332538798
+          ]
+        },
+        "phaseCoverageGivenInterval": {
+          "count": 151,
+          "total": 160,
+          "rate": 0.94375,
+          "wilson95": [
+            0.8965638035410549,
+            0.9701276982442354
+          ]
+        },
+        "unconditionalFrequencyCoverage": {
+          "count": 150,
+          "total": 160,
+          "rate": 0.9375,
+          "wilson95": [
+            0.8887842459710542,
+            0.9657003332538798
+          ]
+        },
+        "unconditionalPhaseCoverage": {
+          "count": 151,
+          "total": 160,
+          "rate": 0.94375,
+          "wilson95": [
+            0.8965638035410549,
+            0.9701276982442354
+          ]
+        },
+        "frequencyWidthHz": {
+          "median": 0.004819184589365477,
+          "p95": 0.005505577178588794
+        },
+        "phaseWidthDeg": {
+          "median": 3.4256501803804245,
+          "p95": 3.86085309766263
+        }
+      },
+      "pairMatchedWidthRatios": {
+        "frequency": 0.9423328326059193,
+        "phase": 0.9615600799256382,
+        "frequencyPairs": 97,
+        "phasePairs": 97
+      },
+      "checks": {
+        "frequencyAvailability": true,
+        "phaseAvailability": true,
+        "frequencyCoverage": true,
+        "phaseCoverage": true,
+        "unconditionalFrequencyCoverage": true,
+        "unconditionalPhaseCoverage": true,
+        "frequencyWidth": true,
+        "phaseWidth": true
+      }
+    },
+    {
+      "id": "outage-9-frames",
+      "hz": 17.41,
+      "phaseDeg": 72,
+      "sigmaA": 0.06,
+      "sigmaB": 0.06,
+      "rho": 0,
+      "correlation": 0,
+      "jitter": 0.24,
+      "missing": 0.12,
+      "negative": "outage",
+      "detected": {
+        "count": 0,
+        "total": 160,
+        "rate": 0,
+        "wilson95": [
+          1.734723475976807e-18,
+          0.023446195171503932
+        ]
+      },
+      "accuratelyDetected": {
+        "count": 0,
+        "total": 160,
+        "rate": 0,
+        "wilson95": [
+          1.734723475976807e-18,
+          0.023446195171503932
+        ]
+      },
+      "discoveryReasons": {
+        "TIMESTAMP_GAPS": 160
+      },
+      "baseline": {
+        "statuses": {},
+        "phaseStatuses": {},
+        "methods": {},
+        "frequencyAvailability": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "phaseAvailability": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "frequencyAvailabilityGivenDetection": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "phaseAvailabilityGivenDetection": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "frequencyCoverageGivenInterval": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "phaseCoverageGivenInterval": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "unconditionalFrequencyCoverage": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "unconditionalPhaseCoverage": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "frequencyWidthHz": {
+          "median": null,
+          "p95": null
+        },
+        "phaseWidthDeg": {
+          "median": null,
+          "p95": null
+        }
+      },
+      "current": {
+        "statuses": {},
+        "phaseStatuses": {},
+        "methods": {},
+        "frequencyAvailability": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "phaseAvailability": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "frequencyAvailabilityGivenDetection": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "phaseAvailabilityGivenDetection": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "frequencyCoverageGivenInterval": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "phaseCoverageGivenInterval": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "unconditionalFrequencyCoverage": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "unconditionalPhaseCoverage": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "frequencyWidthHz": {
+          "median": null,
+          "p95": null
+        },
+        "phaseWidthDeg": {
+          "median": null,
+          "p95": null
+        }
+      },
+      "pairMatchedWidthRatios": {
+        "frequency": null,
+        "phase": null,
+        "frequencyPairs": 0,
+        "phasePairs": 0
+      },
+      "directAbstention": {
+        "count": 160,
+        "total": 160,
+        "rate": 1,
+        "wilson95": [
+          0.9765538048284961,
+          1
+        ]
+      },
+      "checks": {
+        "directAbstention": true
+      }
+    },
+    {
+      "id": "negative-discrete-covariance",
+      "hz": 13.83,
+      "phaseDeg": -174.4,
+      "sigmaA": 0.1,
+      "sigmaB": 0.1,
+      "rho": -0.7,
+      "correlation": 0.4,
+      "jitter": 0.26,
+      "missing": 0.09,
+      "negative": "alternating",
+      "detected": {
+        "count": 0,
+        "total": 160,
+        "rate": 0,
+        "wilson95": [
+          1.734723475976807e-18,
+          0.023446195171503932
+        ]
+      },
+      "accuratelyDetected": {
+        "count": 0,
+        "total": 160,
+        "rate": 0,
+        "wilson95": [
+          1.734723475976807e-18,
+          0.023446195171503932
+        ]
+      },
+      "discoveryReasons": {
+        "NULL_MODEL_UNSUPPORTED": 160
+      },
+      "baseline": {
+        "statuses": {},
+        "phaseStatuses": {},
+        "methods": {},
+        "frequencyAvailability": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "phaseAvailability": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "frequencyAvailabilityGivenDetection": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "phaseAvailabilityGivenDetection": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "frequencyCoverageGivenInterval": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "phaseCoverageGivenInterval": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "unconditionalFrequencyCoverage": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "unconditionalPhaseCoverage": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "frequencyWidthHz": {
+          "median": null,
+          "p95": null
+        },
+        "phaseWidthDeg": {
+          "median": null,
+          "p95": null
+        }
+      },
+      "current": {
+        "statuses": {},
+        "phaseStatuses": {},
+        "methods": {},
+        "frequencyAvailability": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "phaseAvailability": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "frequencyAvailabilityGivenDetection": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "phaseAvailabilityGivenDetection": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "frequencyCoverageGivenInterval": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "phaseCoverageGivenInterval": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "unconditionalFrequencyCoverage": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "unconditionalPhaseCoverage": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "frequencyWidthHz": {
+          "median": null,
+          "p95": null
+        },
+        "phaseWidthDeg": {
+          "median": null,
+          "p95": null
+        }
+      },
+      "pairMatchedWidthRatios": {
+        "frequency": null,
+        "phase": null,
+        "frequencyPairs": 0,
+        "phasePairs": 0
+      },
+      "directAbstention": {
+        "count": 160,
+        "total": 160,
+        "rate": 1,
+        "wilson95": [
+          0.9765538048284961,
+          1
+        ]
+      },
+      "checks": {
+        "directAbstention": true
+      }
+    },
+    {
+      "id": "nonstationary-residual-variance",
+      "hz": 13.83,
+      "phaseDeg": -174.4,
+      "sigmaA": 0.025,
+      "sigmaB": 0.03,
+      "rho": 0.43,
+      "correlation": 0.4,
+      "jitter": 0.26,
+      "missing": 0.09,
+      "negative": "nonstationary",
+      "detected": {
+        "count": 0,
+        "total": 160,
+        "rate": 0,
+        "wilson95": [
+          1.734723475976807e-18,
+          0.023446195171503932
+        ]
+      },
+      "accuratelyDetected": {
+        "count": 0,
+        "total": 160,
+        "rate": 0,
+        "wilson95": [
+          1.734723475976807e-18,
+          0.023446195171503932
+        ]
+      },
+      "discoveryReasons": {
+        "NULL_MODEL_UNSUPPORTED": 158,
+        "TIMESTAMP_GAPS": 2
+      },
+      "baseline": {
+        "statuses": {},
+        "phaseStatuses": {},
+        "methods": {},
+        "frequencyAvailability": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "phaseAvailability": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "frequencyAvailabilityGivenDetection": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "phaseAvailabilityGivenDetection": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "frequencyCoverageGivenInterval": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "phaseCoverageGivenInterval": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "unconditionalFrequencyCoverage": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "unconditionalPhaseCoverage": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "frequencyWidthHz": {
+          "median": null,
+          "p95": null
+        },
+        "phaseWidthDeg": {
+          "median": null,
+          "p95": null
+        }
+      },
+      "current": {
+        "statuses": {},
+        "phaseStatuses": {},
+        "methods": {},
+        "frequencyAvailability": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "phaseAvailability": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "frequencyAvailabilityGivenDetection": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "phaseAvailabilityGivenDetection": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "frequencyCoverageGivenInterval": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "phaseCoverageGivenInterval": {
+          "count": 0,
+          "total": 0,
+          "rate": null,
+          "wilson95": null
+        },
+        "unconditionalFrequencyCoverage": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "unconditionalPhaseCoverage": {
+          "count": 0,
+          "total": 160,
+          "rate": 0,
+          "wilson95": [
+            1.734723475976807e-18,
+            0.023446195171503932
+          ]
+        },
+        "frequencyWidthHz": {
+          "median": null,
+          "p95": null
+        },
+        "phaseWidthDeg": {
+          "median": null,
+          "p95": null
+        }
+      },
+      "pairMatchedWidthRatios": {
+        "frequency": null,
+        "phase": null,
+        "frequencyPairs": 0,
+        "phasePairs": 0
+      },
+      "directAbstention": {
+        "count": 160,
+        "total": 160,
+        "rate": 1,
+        "wilson95": [
+          0.9765538048284961,
+          1
+        ]
+      },
+      "checks": {
+        "directAbstention": true
+      }
+    }
+  ],
+  "acceptancePassed": true
+}

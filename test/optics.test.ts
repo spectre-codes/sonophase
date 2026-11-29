@@ -3,7 +3,7 @@ import { prepareWelchAudio } from '../src/dsp/acoustic/index.js';
 import { estimateField, rollingShutterForPoints } from '../src/dsp/field/index.js';
 import { correctTrace, stabilizeAnchor } from '../src/dsp/stabilization/index.js';
 import { trackRegion, type OpticalBatch } from '../src/dsp/tracking/index.js';
-import { warpFrame } from '../src/render/warp.js';
+import { ExportWarpWorkspace, warpFrame } from '../src/render/warp.js';
 
 const TAU = 2 * Math.PI;
 const tracked = { x: 12, y: 12, width: 52, height: 46 };
@@ -240,6 +240,20 @@ describe('temporal-first field and source-resolution inverse warp', () => {
     expect(warpFrame({ ...source, timestampUs: source.timestampUs + 1 }, field, 4)).toMatchObject({
       rgba: source.rgba, effectiveGain: 1, reason: 'OUTSIDE_MEASURED_WINDOW',
     });
+
+    const workspace = new ExportWarpWorkspace(source.width, source.height);
+    const borrowed = warpFrame(source, field, 500, undefined, undefined, undefined, workspace);
+    expect(borrowed).toEqual(result);
+    expect(borrowed.rgba).not.toBe(source.rgba);
+    expect(borrowed.supportedMask).toBe(workspace.supportedMask);
+    const second = { ...source, timestampUs: batch.timestampsUs[2] };
+    expect(warpFrame(second, field, 500, undefined, undefined, undefined, workspace)).toEqual(warpFrame(second, field, 500));
+    const one = warpFrame(source, field, 1, undefined, undefined, undefined, workspace);
+    expect(one.rgba).toBe(source.rgba);
+    expect(one).toEqual(warpFrame(source, field, 1));
+    const outOfWindow = { ...source, timestampUs: source.timestampUs + 1 };
+    expect(warpFrame(outOfWindow, field, 4, undefined, undefined, undefined, workspace)).toEqual(warpFrame(outOfWindow, field, 4));
+
   });
 
   it('maps shared modulation while withholding stationary and unsupported audio association', () => {

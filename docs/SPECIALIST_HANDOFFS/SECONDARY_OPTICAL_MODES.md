@@ -1,23 +1,27 @@
 # Conditional secondary optical modes
 
-**Open scientific acceptance gate.** Current production code reports exploratory secondary peaks. Secondary peaks do not create measured frequencies, uncertainty, acoustic association or field/reveal results. The proven primary significance path remains the production path.
+## Checkpoint and method
 
-## Reproducible development result
+Sonophase 0.2 exposed exploratory secondary peaks and correctly withheld measurements. The preserved development reproducer failed before the primary-only significance test. A real second tone left structured residuals where the one-line solver required stationary Gaussian noise. See the [original development result](../../evidence/hardening-statistics-secondary-development.json) and [reproducer](../../scripts/calibrate-secondary-experiment.mjs).
+
+The advanced assessment in `src/dsp/spectral/secondary.ts` has a separate entry point and preserves the existing primary analyzer. It uses the actual retained presentation timestamps for a global detrended carrier search and an unrestricted residual-peak search. It fits both sinusoids simultaneously by Schur complement and refines both selected frequency coordinates. It fits signed AR(1) noise on a regular grid or stationary exact-time OU noise on irregular timestamps. Diagnostics run on the joint-fit innovations, where a genuine second line has been modeled.
+
+Both significance screens must pass at 0.05. The no-tone null repeats the global maximum search. The carrier-only null regenerates the fitted carrier, refits its frequency and repeats the full residual search. This latter simulation estimates noise scale from the carrier-only residual, including unexplained energy, to avoid treating the exploratory second fit as known under the null. The correlation-envelope p-value and 0.01 allowance are conservative design choices validated on the declared controls. They do not establish size across arbitrary physical scenes or all noise processes.
+
+The two fitted frequencies share a nominal 95% simultaneous radius from the maximum bootstrap error across both coordinates. Each simulation reselects and refines both tones. Instability, an interval reaching the frequency search boundary, overlapping support or a wide interval yields discovery-only status. The mode phasors retain signed real and imaginary components referenced to the original presentation-time origin.
+
+## Limits and interpretation
+
+The estimator requires 120 to 300 observed samples spanning at least two seconds, at least 70% retained observations, gaps within five inferred sample periods, and resolvable values in the sampled baseband. It withholds separations below the larger of 2 Hz and four inverse record spans, direct and regularly folded harmonics, and candidates with strong mirrored carrier sidebands or an unobserved mirror. The joint model describes stationary optical recurrence. A second line alone cannot identify an independent physical cause or distinguish an exactly observationally equivalent single-sideband process.
+
+The frozen [validation plan](../../evidence/advanced-secondary-plan.json) records new independent seeds and finite-trial acceptance requirements. None of these controls establishes real-camera accuracy. Integrate secondary measurements and rendering only within the evidence supported by the held-out controls. The earlier primary-only solver remains unchanged.
+
+## Reproduction and module boundaries
 
 ```sh
-node --experimental-strip-types scripts/calibrate-secondary-experiment.mjs development /tmp/sonophase-secondary-development.json
+npm test -- test/secondary.test.ts
+node --experimental-strip-types scripts/calibrate-secondary-advanced.mjs development /tmp/advanced-secondary-development.json
+node --experimental-strip-types scripts/calibrate-secondary-advanced.mjs holdout /tmp/advanced-secondary-holdout.json
 ```
 
-The development-only procedure is in `scripts/calibrate-secondary-prototype.ts`. It calibrates the residual maximum under a primary-only model, regenerating a retained primary line with AR(1) or OU residuals and repeating the full primary search/refit and residual search in 199 simulations per nuisance point. It applies separation, harmonic, mirror-support and symmetric-sideband guards. This tests one residual maximum and never reuses the global primary p-value. The development implementation is excluded from the product dependency graph.
-
-The measured blocking failure occurs earlier than conditional significance. All 24 trials in each of the strong, moderate and irregular colored separated two-tone positive cells hit `NULL_MODEL_UNSUPPORTED` in ordinary primary-only residual diagnostics. Genuine second lines leave structured residuals where those diagnostics demand supported Gaussian AR(1) or OU noise. All ten development negative cells had zero promoted second lines. These outcomes do not establish power or complete acceptance. The fresh secondary holdout remains unused. Its predeclared seed and required controls are in `evidence/hardening-statistics-secondary-plan.json`. The result and file hashes are in `evidence/hardening-statistics-secondary-development.json`.
-
-## Specialist scope
-
-Own `src/dsp/spectral/`, `src/dsp/statistics/` and disjoint statistical tests or calibration scripts. Coordinate public candidate shape, selected candidate, acoustic estimation, pair comparison, field and evidence changes with the integrator. The integration checkpoint derives from `422b578` and retains the verified exact-time primary repair.
-
-- Reproduce the concrete moderate failure with the script. Use the encoded and primary calibration suites as acceptance regressions.
-- Evaluate a nested two-line model with joint nuisance estimation and full selection-aware calibration for both the no-tone and primary-only nulls. As an alternative, justify independent discovery and validation under correlated noise. Merely removing a secondary line before the original noise diagnostic risks absorbing a chance maximum into the alternative and changing primary significance.
-- Freeze separation, diagnostic and null-model rules on independent development inputs before holdout. Keep 90% accurate applicable strong detections and at most 5% observed false detections per applicable null cell. Include closely spaced tones, true two-tone input, pure-tone leakage, drift, flicker, quantization, colored noise, irregular timestamps, weak signals, harmonics and carrier modulation. Report empirical outcomes and uncertainty for every cell.
-- Treat independent physical cause as unidentified from a single optical time series. Distinguish eligible secondary recurrence from a supported carrier-only explanation, including unresolved or out-of-band mirror components.
-- Require separate joint-frequency uncertainty, repeated fitting of both lines and calibrated actual-time input support before activating a secondary measurement. Preserve all primary-only behavior and its original/fresh calibration results.
+Statistical ownership is limited to `src/dsp/spectral/secondary*.ts`, calibration scripts, unit tests and evidence. Production routing, public candidate IDs, evidence/history and selected-mode field processing belong to the integrator. Preserve the primary significance path, existing sampling limits and usual scientific abstention. If a holdout cell fails, retain discovery-only behavior and investigate the exact reported cell and reason on a new development seed. A further independent holdout is required for any changed thresholds.

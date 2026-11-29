@@ -1,6 +1,7 @@
 import type { FrameTiming, Timeline } from '../types'
 
 export type SeekPolicy = 'nearest' | 'before' | 'after'
+export type FrameQueryPolicy = SeekPolicy | 'exact'
 export interface PlaybackState {
   readonly index: number
   readonly ptsUs: number
@@ -10,7 +11,7 @@ export interface PlaybackState {
 
 export function findFrame(timeline: Timeline, ptsUs: number, policy: SeekPolicy = 'nearest'): FrameTiming {
   const { frames } = timeline
-  if (!frames.length || !Number.isFinite(ptsUs)) throw new RangeError('INVALID_TIME')
+  if (!frames.length || !Number.isFinite(ptsUs) || !['nearest', 'before', 'after'].includes(policy)) throw new RangeError('INVALID_TIME')
   let low = 0
   let high = frames.length
   while (low < high) {
@@ -23,6 +24,11 @@ export function findFrame(timeline: Timeline, ptsUs: number, policy: SeekPolicy 
   const previous = frames[low - 1]
   if (policy === 'before' || ptsUs - previous.ptsUs <= next.ptsUs - ptsUs) return previous
   return next
+}
+
+export function queryFrame(timeline: Timeline, ptsUs: number, policy: FrameQueryPolicy = 'exact'): FrameTiming | null {
+  const frame = findFrame(timeline, ptsUs, policy === 'exact' ? 'nearest' : policy)
+  return policy === 'exact' && frame.ptsUs !== ptsUs ? null : frame
 }
 
 export interface LinkedTime {

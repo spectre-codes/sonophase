@@ -40,16 +40,23 @@ test('reports production-path timing and browser memory at baseline and detail r
   }, 70)
   try {
     await page.goto('/harness/')
-    const result = await page.evaluate(async () => {
+    const result = await page.evaluate(async (originMs) => {
       const url = '/src/index.ts'
       const core: typeof Engine = await import(/* @vite-ignore */ url)
       const warm = new core.SonophaseEngine()
       const after = await (await fetch('/test/fixtures/engine/after.webm')).blob()
+      const stageSpans: { stage: string; detail: boolean; trial: number; fromMs: number; toMs: number }[] = []
+      const relativeNow = () => performance.timeOrigin + performance.now() - originMs
+      let trial = 0
       const measuring = async (engine: Engine.SonophaseEngine, source: Blob, detail: boolean, label: string) => {
         const timing: Record<string, number> = {}
         const observe = async <T>(stage: string, work: () => Promise<T> | T): Promise<T> => {
           const t0 = performance.now()
-          try { return await work() } finally { timing[stage] = performance.now() - t0 }
+          const fromMs = relativeNow()
+          try { return await work() } finally {
+            timing[stage] = performance.now() - t0
+            stageSpans.push({ stage, detail, trial, fromMs, toMs: relativeNow() })
+          }
         }
         const start = performance.now()
         try {
@@ -85,7 +92,10 @@ test('reports production-path timing and browser memory at baseline and detail r
             checksum: revealed.rgba.reduce((hash, v, i) => (Math.imul(hash, 31) + v + (i & 255)) >>> 0, 0),
             evidenceBytes: new Blob([evidence]).size, analysisWorkersPerJob: 1
           }
-        } finally { engine.unload('before'); engine.unload('after') }
+        } finally {
+          await observe('both takes unload', async () => { engine.unload('before'); engine.unload('after') })
+          trial++
+        }
       }
       const trials = []
       try {
@@ -97,8 +107,8 @@ test('reports production-path timing and browser memory at baseline and detail r
           for (let i = 0; i < 3; i++) trials.push(await measuring(warm, source, detail, 'repeat'))
         }
       } finally { warm.dispose() }
-      return { runtime: navigator.userAgent, trials }
-    })
+      return { runtime: navigator.userAgent, trials, stageSpans }
+    }, benchmarkStarted)
     clearInterval(timer)
     await sampling
     const atDisposalSampleCount = samples.length
@@ -117,6 +127,13 @@ test('reports production-path timing and browser memory at baseline and detail r
         processPeakKiB[role] = Math.max(processPeakKiB[role] ?? 0, kib)
       }
     }
+    // A sample coincident with a stage includes memory retained by earlier stages.
+    const stagePeaks = result.stageSpans.map(span => {
+      const within = samples.filter(sample => sample.elapsedMs >= span.fromMs && sample.elapsedMs <= span.toMs && sample.pssKiB !== null)
+      const peakPssKiB = within.length ? Math.max(...within.map(sample => sample.pssKiB!)) : null
+      const peakRendererKiB = within.length ? Math.max(...within.map(sample => sample.pssByTypeKiB.renderer ?? 0)) : null
+      return { ...span, sampleCount: within.length, peakPssKiB, peakRendererKiB }
+    })
     const memory = samples.length ? {
       scope: 'Sampled browser-process PSS apportions shared pages. RSS can double-count them. Page heap and backing are separate CDP estimates.',
       samples: samples.length, peakRssKiB, baselineRssKiB: samples[0].rssKiB,
@@ -126,7 +143,7 @@ test('reports production-path timing and browser memory at baseline and detail r
       peakPageBackingBytes: Math.max(...samples.map(item => item.backingBytes)),
       maxBrowserProcesses: Math.max(...samples.map(item => item.processes))
     } : null
-    await info.attach('production-benchmark', { body: JSON.stringify({ ...result, durations, memory }, null, 2), contentType: 'application/json' })
+    await info.attach('production-benchmark', { body: JSON.stringify({ ...result, durations, memory, stagePeaks }, null, 2), contentType: 'application/json' })
     for (const trial of result.trials) {
       expect(trial.frameCount).toBe(240)
       expect(trial.size).toEqual(trial.detail ? { width: 480, height: 270 } : { width: 320, height: 180 })

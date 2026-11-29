@@ -65,19 +65,21 @@ export function canvas(width: number, height: number): OffscreenCanvas {
 }
 
 /** Each decoded frame is a compatibility view into one bounded transferable buffer. */
-export function createLumaWindow(width: number, height: number, frameCount: number) {
+export function createLumaWindow(
+  width: number, height: number, frameCount: number,
+  lumaPixels = new Uint8Array(width * height * frameCount),
+) {
   const target = canvas(width, height);
   const context = target.getContext('2d', { willReadFrequently: true });
   if (!context) throw new MediaError('UNSUPPORTED_MEDIA', 'Canvas 2D is unavailable.');
   const frameSize = width * height;
-  const lumaPixels = new Uint8Array(frameSize * frameCount);
   let offset = 0;
   return {
     context, lumaPixels,
-    read(timing: FrameTiming): LumaFrame {
+    read(timing: FrameTiming, atOffset = offset): LumaFrame {
       const pixels = context.getImageData(0, 0, width, height).data;
-      const luma = lumaPixels.subarray(offset, offset + frameSize);
-      offset += frameSize;
+      const luma = lumaPixels.subarray(atOffset, atOffset + frameSize);
+      offset = atOffset + frameSize;
       for (let p = 0; p < luma.length; p++) luma[p] = Math.round(0.2126 * pixels[p * 4] + 0.7152 * pixels[p * 4 + 1] + 0.0722 * pixels[p * 4 + 2]);
       return { ...timing, width, height, luma };
     },

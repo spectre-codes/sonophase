@@ -1,0 +1,6 @@
+{
+  "contract": "sonophase.product.v1",
+  "kind": "image",
+  "rgbaBytes": 256,
+  "status": "STATIC_ONLY"
+}

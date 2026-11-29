@@ -55,3 +55,32 @@ Use `getCandidateCatalog(slot, revision)` to obtain each candidate's support sta
 A comparison without an acquisition declaration is descriptive. Declare independent acquisition only when the recording provenance supports it. To compare relative phase, also declare a common oriented reference and use a matching ordered pair. Inspect `phaseStatus` separately. A readout bound can suppress the numerical phase difference while a frequency shift remains available.
 
 `tick` expects a finite, nondecreasing millisecond clock within a playback run. Seeking or starting a new rate establishes a new clock. `exportCapabilities` returns separate support states for silent and audio-preserving exports across VP8, VP9 and AVC. Source observation and codec timing stay in the video sidecar.
+
+## Bounded inspection and operation state
+
+```ts
+import { SonophaseEngine, type FrameQueryPolicy, type RegionPlots, type WaveformResult } from './src/index'
+
+const engine = new SonophaseEngine()
+const metadata = await engine.load('before', sourceFile)
+const media = engine.mediaInfo('before')
+const frames = engine.getTimelinePage('before', 0, 50)
+const ptsUs = frames[0].ptsUs
+const original = await engine.frameAt('before', ptsUs)
+const revealed = await engine.processedFrameAt('before', ptsUs, 2, { policy: 'exact' })
+const capability = engine.getAssistantAvailability()
+```
+
+- `mediaInfo` omits the bulk timeline. `getTimelinePage` copies at most 512 records. `frameAt` and `processedFrameAt` default to an exact presentation timestamp. A missing exact frame returns `null`. Optional nearest, before and after policies use source presentation order. These queries leave the playback cursor unchanged.
+- Read `getSnapshot().activeOperation` when attaching to a running import, analysis or video export. Match `operationId` on progress, completion, cancellation and error events. The existing `cancelActiveJob()` cancels that work. `seekIndex` still supersedes an older seek on its slot.
+- `getRegionPlots(slot, revision, regionId, candidateId?)` copies observed displacement, validity, fitted projected displacement and spectrum. Fit elements have the same ordering as `timestampsUs` and use NaN where the observation was invalid. A discovery-only candidate has no fitted curve in this endpoint. The amplitude fit is in analysis pixels. Frequency bins are in Hz and use fraction of detrended variance.
+- `getFieldTile` also exposes `directionX`, `directionY` and `coherenceThresholds`. The direction components form a signed unit vector when valid. `getFieldContours(slot, revision)` returns supported nodal contours in normalized field coordinates, an empty array when a field has no contours, and `null` when there is no field.
+- `await engine.waveform(slot, { startUs, endUs, channel, bins }, signal)` returns up to 4,096 half-open native-time bins. Use counts, minimum, maximum and RMS. Empty bins have `count: 0` and null amplitude. A sampled silent interval contains zeros. Absent tracks, unsupported audio and an interval with no samples have distinct statuses. The audio decode limit remains 30 seconds and 32 MiB.
+- `getAssistantAvailability()` reports configuration and whether runtime checks or authorization and consent are required. Read actual inference status and provenance from `assist()`. The availability query performs no provider call.
+- Ordinary frame and plot results belong to their caller. Call `unload` to free a slot and `dispose` to cancel engine work and release the analysis worker. Avoid holding old revision data after a new state arrives.
+
+## Secondary optical modes and uncertainty metadata
+
+- Pass `secondaryOpticalRegionId` in `AnalysisSettings` to run the guarded two-line optical check (`src/engine/secondary.ts`) on a probe. Inspect `summary.secondaryOptical` (`SecondaryOpticalSummary`) for `status` (`SUPPORTED` | `DISCOVERY_ONLY`), `reason`, `discoveredHz`, `noToneP`, `primaryOnlyP`, `jointBootstrapRetained`, and `metricIds`.
+- When `SUPPORTED`, `summary.metrics` includes `<regionId>.nested-primary` and `<regionId>.nested-secondary` with `uncertaintyMethod: 'NESTED_JOINT'`. `getCandidateCatalog` marks those candidates `status: 'MEASURED'` and `fieldEligible: false` because single-mode spatial lock-in fields remain separate (`spatialCandidateId` only activates single-mode fields).
+- Single-probe and pair `Metric` intervals expose `uncertaintyMethod` as `'CIRCULAR_BLOCK'`, `'EXACT_TIME_OU'`, or `'NESTED_JOINT'` when an interval is available.

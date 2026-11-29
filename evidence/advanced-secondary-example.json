@@ -1,0 +1,80 @@
+{
+  "seed": 1234343,
+  "input": {
+    "originPtsUs": 12000000,
+    "sampleRateHz": 60,
+    "observedCount": 240,
+    "expectedHz": [
+      12.09,
+      18.38
+    ],
+    "amplitude": [
+      0.5,
+      0.1
+    ],
+    "phaseRadians": [
+      1.18,
+      -1.55
+    ],
+    "standardDeviation": 0.075
+  },
+  "primaryOnlyPath": {
+    "status": "ABSTAINED",
+    "reason": "NULL_MODEL_UNSUPPORTED",
+    "frequencyHz": null
+  },
+  "jointPath": {
+    "status": "SUPPORTED",
+    "reason": null,
+    "originPtsUs": 12000000,
+    "observedCount": 240,
+    "noise": {
+      "method": "STATIONARY_AR1",
+      "correlation": -0.029752210346069563,
+      "sensitivity": [
+        -0.029752210346069563,
+        -0.1995582593404241,
+        0.1400716048783649
+      ],
+      "standardDeviation": 0.07199351419162575
+    },
+    "discoveredHz": [
+      12.092882217659447,
+      18.37416111980434
+    ],
+    "modes": [
+      {
+        "id": "nested-primary",
+        "frequencyHz": 12.092882217659447,
+        "real": 0.2098844412712734,
+        "imag": 0.44907388590361275,
+        "amplitude": 0.49570034666956364,
+        "phaseRadians": 1.1335903438336645,
+        "nominalJoint95Hz": [
+          12.073462802986505,
+          12.11230163233239
+        ]
+      },
+      {
+        "id": "nested-secondary",
+        "frequencyHz": 18.375139858550387,
+        "real": -0.0025110543136831085,
+        "imag": -0.0965098687721013,
+        "amplitude": 0.096542530338574,
+        "phaseRadians": -1.5968090852866972,
+        "nominalJoint95Hz": [
+          18.355720443877445,
+          18.39455927322333
+        ]
+      }
+    ],
+    "noToneP": 0.015,
+    "primaryOnlyP": 0.015,
+    "jointBootstrapRetained": 199
+  },
+  "hashes": {
+    "src/dsp/spectral/index.ts": "15fa5f32397430ddd2a12b58dbd84029a79a2f66b043c0b4c5d7d51c26a83216",
+    "src/dsp/spectral/secondary.ts": "56f997527a452ab5242a4d549b7cf3b91b3933c18406759a2bee79ce34047625",
+    "scripts/calibrate-secondary-example.mjs": "b2c01cc6fcf2686cf0907d8d76c96d1ff4c3bdb0a70b49e8a899d10680df2f66"
+  }
+}

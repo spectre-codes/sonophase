@@ -26,6 +26,25 @@ export interface WarpedFrame extends SourceFrame {
   reason: 'NO_MEASURED_FIELD' | 'OUTSIDE_MEASURED_WINDOW' | 'NO_SUPPORTED_AMPLIFICATION' | null;
 }
 
+/** Borrowed export buffers. Consume the frame before calling the warp again. */
+export class ExportWarpWorkspace {
+  readonly supportedMask: Uint8Array
+  #rgba: Uint8ClampedArray | undefined
+
+  constructor(readonly width: number, readonly height: number) {
+    if (![width, height].every(size => Number.isSafeInteger(size) && size > 0)) {
+      throw new RangeError('Invalid export workspace geometry')
+    }
+    this.supportedMask = new Uint8Array(width * height)
+  }
+
+  copyRGBA(source: Uint8ClampedArray): Uint8ClampedArray {
+    const rgba = this.#rgba ??= new Uint8ClampedArray(this.width * this.height * 4)
+    rgba.set(source)
+    return rgba
+  }
+}
+
 function findFrame(timestampsUs: Float64Array, targetUs: number): number {
   let lower = 0;
   let upper = timestampsUs.length;
@@ -95,7 +114,7 @@ function bilinearPixel(
 /** First-order inverse warp sampled only at actual analyzed presentation timestamps. */
 export function warpFrame(
   frame: SourceFrame, field: SpatialField | null, requestedGain: number, transform?: SourceToAnalysis,
-  support?: PixelBounds, signal?: AbortSignal,
+  support?: PixelBounds, signal?: AbortSignal, workspace?: ExportWarpWorkspace,
 ): WarpedFrame {
   if (!Number.isFinite(requestedGain) || requestedGain < 1) throw new RangeError('Gain must be finite and at least one');
   const { width, height, timestampUs } = frame;
@@ -104,10 +123,13 @@ export function warpFrame(
     throw new RangeError('Invalid RGBA frame or presentation timestamp');
   }
   signal?.throwIfAborted();
-  const rgba = frame.rgba.slice();
-  const supportedMask = new Uint8Array(width * height);
+  if (workspace && (workspace.width !== width || workspace.height !== height)) {
+    throw new RangeError('Export workspace geometry differs from frame');
+  }
+  const supportedMask = workspace?.supportedMask ?? new Uint8Array(width * height);
+  if (workspace) supportedMask.fill(0);
   const base = {
-    ...frame, requestedGain, rgba, supportedMask, effectiveGain: 1, supportedCoverage: 0, maxAddedDisplacementPx: 0,
+    ...frame, requestedGain, rgba: workspace ? frame.rgba : frame.rgba.slice(), supportedMask, effectiveGain: 1, supportedCoverage: 0, maxAddedDisplacementPx: 0,
     frequencyInterpretation: field?.frequencyInterpretation ?? null,
   };
   if (!field) return { ...base, reason: 'NO_MEASURED_FIELD' };
@@ -130,6 +152,8 @@ export function warpFrame(
   }
 
   const gainMinusOne = Math.min(requestedGain - 1, field.maxSafeMagnificationGain - 1);
+  if (workspace && gainMinusOne !== 0) base.rgba = workspace.copyRGBA(frame.rgba);
+  const rgba = base.rgba;
   const radians = 2 * Math.PI * 1e-6 * field.frequencyHz * (timestampUs - field.referenceTimeUs);
   const cos = Math.cos(radians);
   const sin = Math.sin(radians);

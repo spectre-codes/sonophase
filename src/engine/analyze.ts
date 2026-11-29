@@ -8,6 +8,7 @@ import { correctTrace, stabilizeAnchor, type StabilizationResult } from '../dsp/
 import { trackRegion, type OpticalBatch, type PixelBounds, type TrackTrace } from '../dsp/tracking'
 import { normalizedRegionToPixels } from './geometry'
 import { emptyPhase, measurePhasePair, projectTrace, selectedPhase } from './phase'
+import { estimateSecondaryOptical, secondaryUnavailable } from './secondary'
 
 export interface SolveInput {
   readonly media: Pick<MediaMetadata, 'id' | 'kind' | 'audio' | 'sourceSize'>
@@ -74,8 +75,9 @@ function rollingOptions(settings: AnalysisSettings, batch: OpticalBatch): Rollin
 
 function makeMetric(region: string | null, kind: Metric['kind'], unit: Metric['unit'], value: number | null,
   reason: string | null, interpretation: Metric['interpretation'], interval95: Metric['interval95'] = null,
-  systematicDeg: number | null = null): Metric {
-  return { id: region ? region + '.' + kind : kind, region, kind, unit, value, reason, interpretation, interval95, systematicDeg }
+  systematicDeg: number | null = null, method?: Metric['uncertaintyMethod']): Metric {
+  return { id: region ? region + '.' + kind : kind, region, kind, unit, value, reason, interpretation,
+    interval95, systematicDeg, ...(interval95 && method ? { uncertaintyMethod: method } : {}) }
 }
 
 export function solveAnalysis(input: SolveInput, progress: Progress = () => {}, signal?: AbortSignal): SolvedAnalysis {
@@ -91,7 +93,9 @@ export function solveAnalysis(input: SolveInput, progress: Progress = () => {}, 
   if (media.kind === 'image' || stamps.length < 24) {
     const status = media.kind === 'image' ? 'STATIC_ONLY' : 'INSUFFICIENT_FRAMES'
     return { summary: { ...base, status, metrics: [], limitations: [status], stageMs: {},
-      phase: pair ? emptyPhase(pair, settings, 'INSUFFICIENT_PHASE_FRAMES') : null },
+      phase: pair ? emptyPhase(pair, settings, 'INSUFFICIENT_PHASE_FRAMES') : null,
+      ...(settings.secondaryOpticalRegionId ? { secondaryOptical: secondaryUnavailable(
+        settings.secondaryOpticalRegionId, 'INVALID_TIMING_OR_SUPPORT', stamps[0] ?? null) } : {}) },
       regions: [], field: null, stabilization: null, audioSpectrum: null, phase: null }
   }
 
@@ -147,9 +151,9 @@ export function solveAnalysis(input: SolveInput, progress: Progress = () => {}, 
       () => jointBootstrap(trace, null, frequency, { signal }))
     metrics.push(makeMetric(probe.id, 'frequency', 'Hz', frequency,
       frequency === null ? blocked ?? (corrected.trackingMode === 'INVALID' ? corrected.reasons[0] : spectrum.reason) : null,
-      'optical-baseband', uncertainty?.frequencyCi95Hz ?? null))
+      'optical-baseband', uncertainty?.frequencyCi95Hz ?? null, null, uncertainty?.method))
     metrics.push(makeMetric(probe.id, 'peak-component', 'analysis-px', frequency == null ? null : spectrum.selected?.amplitude ?? null,
-      frequency === null ? 'OPTICAL_TONE_UNAVAILABLE' : null, 'observed', uncertainty?.amplitudeCi95 ?? null))
+      frequency === null ? 'OPTICAL_TONE_UNAVAILABLE' : null, 'observed', uncertainty?.amplitudeCi95 ?? null, null, uncertainty?.method))
     if (alias.conditionalFrequencyHz !== null && !blocked) {
       const conditional = makeMetric(probe.id, 'frequency', 'Hz', alias.conditionalFrequencyHz, null, 'conditional-audio')
       metrics.push({ ...conditional, id: probe.id + '.conditional-frequency' })
@@ -170,6 +174,16 @@ export function solveAnalysis(input: SolveInput, progress: Progress = () => {}, 
     }
     return { ...probe, raw, corrected, projection, spectrum, alias, uncertainty }
   })
+
+  const secondaryRegion = regions.find(region => region.id === settings.secondaryOpticalRegionId)
+  const secondary = secondaryRegion ? blocked
+    ? { summary: secondaryUnavailable(secondaryRegion.id, 'REPEATED_FRAMES_DETECTED',
+      stamps[0] ?? null, secondaryRegion.corrected.usableFrames), metrics: [] }
+    : measured('joint optical frequency significance', 0.65, () => estimateSecondaryOptical(secondaryRegion, signal)) : null
+  if (secondary?.summary.status === 'SUPPORTED') {
+    metrics.push(...secondary.metrics)
+    limitations.add('Joint optical frequencies describe spectral recurrence and cannot identify independent physical causes.')
+  }
 
   const requestedId = settings.spatialCandidateId
   const sourceRegion = requestedId?.slice(0, requestedId.indexOf('.'))
@@ -219,6 +233,7 @@ export function solveAnalysis(input: SolveInput, progress: Progress = () => {}, 
     }
   }
   progress('complete', 1)
-  return { summary: { ...base, status: 'ANALYZED', metrics, limitations: [...limitations], stageMs: stages, phase: pairResult?.summary ?? null },
+  return { summary: { ...base, status: 'ANALYZED', metrics, limitations: [...limitations], stageMs: stages, phase: pairResult?.summary ?? null,
+      ...(secondary ? { secondaryOptical: secondary.summary } : {}) },
     regions, field, audioSpectrum: acoustic, stabilization, phase }
 }

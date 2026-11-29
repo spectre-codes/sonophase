@@ -1,6 +1,7 @@
 import { ALL_FORMATS, AudioSampleSink, BlobSource, Input, VideoSampleSink, type VideoSample } from 'mediabunny';
 import type { FrameTiming, LumaFrame, MediaMetadata, MediaSource, NativeAudio, Rect } from '../types';
 import { abort, analysisSize, canvas, contentId, createLumaWindow, MediaError, releaseCanvas, sanitizedLabel, validateGeometry, validateTimestamps, type MediaOptions } from './index';
+import { codedRgbaToLuma, copyVideoSampleRgba, orientRgba, type CodedFrameLayout, type DihedralRotation } from './pixels';
 
 /** Opens a local container, indexing actual decoded frames in presentation order. */
 export async function openVideo(blob: Blob, options: MediaOptions = {}, signal?: AbortSignal): Promise<MediaSource> {
@@ -78,7 +79,7 @@ export async function openVideo(blob: Blob, options: MediaOptions = {}, signal?:
       if (endIndex - startIndex + 1 > 300) throw new MediaError('WINDOW_TOO_LARGE', 'Frame windows are limited to 300 frames.');
     }
     async function *samples<T>(startIndex: number, endIndex: number, signal: AbortSignal | undefined,
-        map: (sample: VideoSample, timing: FrameTiming) => T) {
+        map: (sample: VideoSample, timing: FrameTiming) => Promise<T> | T) {
       ensure();
       validateIndices(startIndex, endIndex);
       abort(signal);
@@ -96,7 +97,7 @@ export async function openVideo(blob: Blob, options: MediaOptions = {}, signal?:
           if (timing.ptsUs !== sample.microsecondTimestamp) {
             throw new MediaError('DECODE_FAILED', 'Decoded window does not match the presentation index.');
           }
-          result = map(sample, timing);
+          result = await map(sample, timing);
         } finally { sample.close(); }
         yield result;
       }
@@ -122,6 +123,17 @@ export async function openVideo(blob: Blob, options: MediaOptions = {}, signal?:
       try {
         ensure(); abort(requestSignal);
         if (sample.microsecondTimestamp !== timing.ptsUs) throw new MediaError('DECODE_FAILED', 'Decoded frame timestamp differs from the indexed presentation timestamp.');
+        const copied = await copyVideoSampleRgba(sample);
+        ensure(); abort(requestSignal);
+        if (copied) {
+          const layout: CodedFrameLayout = {
+            width: copied.width, height: copied.height, rotation: rotation as DihedralRotation, flipped,
+          };
+          const rgba = layout.rotation === 0 && !layout.flipped && layout.width === width && layout.height === height
+            ? copied.coded
+            : orientRgba(copied.coded, layout, width, height);
+          return { ...timing, width, height, rgba, colorSpace: 'srgb' as const };
+        }
         const source = canvas(width, height);
         try {
           const context = source.getContext('2d', { willReadFrequently: true });
@@ -134,30 +146,73 @@ export async function openVideo(blob: Blob, options: MediaOptions = {}, signal?:
       metadata,
       frame: readFrame,
       async *colorFrames(startIndex, endIndex, requestSignal) {
-        const target = canvas(width, height);
+        let codedScratch: Uint8ClampedArray | undefined;
+        let outputRgba: Uint8ClampedArray | undefined;
+        let fallbackCanvas: OffscreenCanvas | undefined;
+        let fallbackContext: OffscreenCanvasRenderingContext2D | null = null;
         try {
-          const context = target.getContext('2d', { willReadFrequently: true });
-          if (!context) throw new MediaError('UNSUPPORTED_MEDIA', 'Canvas 2D is unavailable.');
-          yield* samples(startIndex, endIndex, requestSignal, (sample, timing) => renderColor(context, sample, timing));
-        } finally { releaseCanvas(target); }
+          yield* samples(startIndex, endIndex, requestSignal, async (sample, timing) => {
+            const copied = await copyVideoSampleRgba(sample, codedScratch);
+            ensure(); abort(requestSignal);
+            if (copied) {
+              codedScratch ??= copied.coded;
+              const layout: CodedFrameLayout = {
+                width: copied.width, height: copied.height, rotation: rotation as DihedralRotation, flipped,
+              };
+              if (layout.rotation === 0 && !layout.flipped && layout.width === width && layout.height === height) {
+                return { ...timing, width, height, rgba: copied.coded, colorSpace: 'srgb' as const };
+              }
+              outputRgba ??= new Uint8ClampedArray(width * height * 4);
+              return { ...timing, width, height, rgba: orientRgba(copied.coded, layout, width, height, outputRgba), colorSpace: 'srgb' as const };
+            }
+            if (!fallbackCanvas) {
+              fallbackCanvas = canvas(width, height);
+              fallbackContext = fallbackCanvas.getContext('2d', { willReadFrequently: true });
+              if (!fallbackContext) throw new MediaError('UNSUPPORTED_MEDIA', 'Canvas 2D is unavailable.');
+            }
+            return renderColor(fallbackContext!, sample, timing);
+          });
+        } finally {
+          if (fallbackCanvas) releaseCanvas(fallbackCanvas);
+        }
       },
       async analysisWindow(selection, requestSignal) {
         ensure(); abort(requestSignal);
         const { startIndex, endIndex } = selection;
         validateIndices(startIndex, endIndex);
         const [analysisWidth, analysisHeight] = analysisSize(width, height, selection.detail ? { analysisMaxWidth: 480, analysisMaxHeight: 270 } : options);
+        const frameCount = endIndex - startIndex + 1;
+        const frameSize = analysisWidth * analysisHeight;
+        const lumaPixels = new Uint8Array(frameSize * frameCount);
         const frames: LumaFrame[] = [];
-        const window = createLumaWindow(analysisWidth, analysisHeight, endIndex - startIndex + 1);
+        let offset = 0;
+        let codedScratch: Uint8ClampedArray | undefined;
+        let fallbackWindow: ReturnType<typeof createLumaWindow> | undefined;
         try {
-          const lumaFrames = samples(startIndex, endIndex, requestSignal, (sample, timing) => {
-            window.context.clearRect(0, 0, analysisWidth, analysisHeight);
-            sample.draw(window.context, 0, 0, analysisWidth, analysisHeight);
-            return window.read(timing);
+          const lumaFrames = samples(startIndex, endIndex, requestSignal, async (sample, timing) => {
+            const copied = await copyVideoSampleRgba(sample, codedScratch);
+            ensure(); abort(requestSignal);
+            if (copied) {
+              codedScratch ??= copied.coded;
+              const luma = lumaPixels.subarray(offset, offset + frameSize);
+              offset += frameSize;
+              const layout: CodedFrameLayout = {
+                width: copied.width, height: copied.height, rotation: rotation as DihedralRotation, flipped,
+              };
+              codedRgbaToLuma(copied.coded, layout, analysisWidth, analysisHeight, luma);
+              return { ...timing, width: analysisWidth, height: analysisHeight, luma };
+            }
+            fallbackWindow ??= createLumaWindow(analysisWidth, analysisHeight, frameCount, lumaPixels);
+            fallbackWindow.context.clearRect(0, 0, analysisWidth, analysisHeight);
+            sample.draw(fallbackWindow.context, 0, 0, analysisWidth, analysisHeight);
+            const frame = fallbackWindow.read(timing, offset);
+            offset += frameSize;
+            return frame;
           });
           for await (const frame of lumaFrames) frames.push(frame);
-          return { frames, lumaPixels: window.lumaPixels, sourceSize: { width, height },
+          return { frames, lumaPixels, sourceSize: { width, height },
             analysisSize: { width: analysisWidth, height: analysisHeight }, timing: 'decoded-pts', selection };
-        } finally { window.close(); }
+        } finally { fallbackWindow?.close(); }
       },
       async audio(requestSignal, interval): Promise<NativeAudio | null> {
         ensure(); abort(requestSignal);

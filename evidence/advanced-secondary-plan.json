@@ -1,0 +1,61 @@
+{
+  "baselineRevision": "02f3e418a6535a4ca5d37b834fb5f07b74a84684",
+  "developmentSeed": "0x6281eaf9",
+  "frozenHoldoutSeed": "0xe914612d",
+  "historicalCandidateHoldoutSeedLeftUnused": "0x9e1f103b",
+  "algorithm": "Exact-time detrended global one-tone search and residual maximum with joint linear Schur projection. Jointly refine both frequency coordinates for the candidate estimates. Fit stationary regular AR(1) or irregular OU noise to the joint residual; simulate a nuisance envelope; calibrate both the no-tone global primary maximum and the primary-only refit plus entire secondary search. Require both calibrated p-values, guard harmonics and mirror sidebands, and repeat both frequency fits for joint uncertainty under the fitted two-line model.",
+  "support": "120 to 300 observed samples, at least 70 percent retained, at least two seconds, maximum gap five nominal periods, and resolvable frequency bands away from DC and Nyquist. Candidate recurrence is independent frequency evidence under the declared model and does not identify physical causes.",
+  "freezeRule": "Tune only on development or existing published artifacts. Run the final unused holdout once after freezing all decision rules and report every cell, regardless of outcome.",
+  "strongDetectionTarget": 0.9,
+  "nullFalseDetectionTarget": 0.05,
+  "conditionalJointFrequencyCoverageTarget": 0.9,
+  "conditionalCoverageIsNotUniversal": true,
+  "holdoutTrialsPerNullCell": 200,
+  "holdoutTrialsPerPositiveCell": 80,
+  "accuracyToleranceHz": "1.5 divided by scheduled record span in seconds",
+  "controlFamilies": [
+    "white/no-tone",
+    "regular positive and negative AR",
+    "irregular OU/no-tone and primary-only",
+    "linear and curved drift",
+    "flicker-like square carrier",
+    "quantization",
+    "periodic amplitude modulation and separated mirror sidebands",
+    "harmonics and folded regular-grid harmonics",
+    "closely spaced and below-effect secondary",
+    "regular strong and moderate separated tones",
+    "irregular colored separated tones",
+    "true timing outage"
+  ],
+  "frozenSourceHashes": {
+    "src/dsp/spectral/secondary.ts": "56f997527a452ab5242a4d549b7cf3b91b3933c18406759a2bee79ce34047625",
+    "src/dsp/spectral/secondary-noise.ts": "426302959ba1125aba37a8973485bff8f60dd21e736051a4412db2c09dd51594",
+    "src/dsp/spectral/tone.ts": "dfd39df60b72ca1dbb78d71110e8a6ccf2ccfd4e37f17936a2ac9e7e3e76c320",
+    "src/dsp/statistics/random.ts": "730a0301c0f439ddf3e98b208e9f5785f23b333ed82c023967486c14426791b8",
+    "scripts/calibrate-secondary-advanced.mjs": "2bf8942fbe51ef7f8985b1a514492d51a24dba1d9abfaa42d223229ba15ef445"
+  },
+  "developmentResult": {
+    "cells": 23,
+    "positiveAccurate": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "worstPositiveJointCoverage": 0.9166666666666666,
+    "nullPromotions": 0
+  },
+  "frozenThresholds": {
+    "primaryDetrendedFraction": 0.45,
+    "residualFraction": 0.13,
+    "minimumSecondAmplitude": 0.035,
+    "alpha": 0.05,
+    "monteCarloNuisanceAllowance": 0.01,
+    "nullReplicatesPerCorrelation": 199,
+    "intervalReplicates": 199,
+    "residualCorrelationProfileCutoff": 6.635,
+    "maximumHarmonicFoldOrder": 8,
+    "mirrorMaximumRelativePower": 0.25,
+    "minimumSeparation": "max(2 Hz, 4 / observed span seconds)"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "baselineCheckpoint": "02f3e41",
+  "workload": "baseline",
+  "host": {
+    "osRelease": "7.3.3-300.fc45.x86_64",
+    "cores": 16,
+    "cpu": "Intel(R) Core(TM) Ultra 7 255H",
+    "memoryBytes": 7767658496
+  },
+  "sourceHashes": {
+    "test/benchmark.browser.ts": "9f246cea311ec59a3c085666d584557cedabdef8d2ceb3c41f659ef3c0daf38a",
+    "test/lifecycle.browser.ts": "f9ef35fb34028e583c2c811342c0a24c70e783753da10e846596b51da1a9dfca",
+    "src/engine/index.ts": "38ccde0dc3bf3c1ee7ed86c37b50c845cf437866e67b449619005901a6901323",
+    "src/engine/analyze.ts": "74077b5ab9f64f7b370c4fc08ea4b0cc91221d6b2de51c0b98f5cae953d17505",
+    "src/media/index.ts": "d0fe3c9bee32389e23f4a08addea7cf080abe008e33f1e1ab37f1a28c87818b3",
+    "src/media/video.ts": "ebfb3e188f88a4d657fc9269e5cfe59bb6f91fa3ada97695312e6687a1be4d78",
+    "src/export/video/index.ts": "632f173337e115a052fe09f3e5997ab277768ac1c5df0ed871665d03fd8a9991",
+    "src/dsp/spectral/index.ts": "15fa5f32397430ddd2a12b58dbd84029a79a2f66b043c0b4c5d7d51c26a83216",
+    "src/dsp/statistics/index.ts": "01eba0d7384aa243836a12fe0ce73d9fd4a9e623710a50c2b5d1f9224477a53a",
+    "src/dsp/tracking/index.ts": "89f91ce0f4a5c9a31eedc23c466d1686b9fd9cf735b33183f88639be7f968e15",
+    "src/dsp/field/index.ts": "7edb7d6ca8d13605c492924bc9a4c44333ec45291f061596e276e66d07923d30",
+    "src/render/warp.ts": "069fee170ed45e8b59ef66462528cd9031ae0a91780d6d3c4e89bfd60e11821d",
+    "src/workers/transport.ts": "7c819bd3fa0590f9bbf939bb293014398f1d79f108a13cccb4ec519102bee843",
+    "src/workers/analysis.worker.ts": "8c064b281328a08b8d384b7c80449b791e3ebd35d6f1b0e9c44c9a0224282001",
+    "package-lock.json": "46cf24bd77b325027d253cccc8002dd1964211272aa7ff919e4fdeac2250c8f9"
+  },
+  "fixtureHashes": {
+    "test/fixtures/engine/baseline.webm": "900920b48b6c6e36e250d296fc92703e03ae266514fec51df202bfa5b11486a7",
+    "test/fixtures/engine/detail.webm": "ebcc156f30eef215bee95829d226f1ae4eb331404a01bd40316fb5da2393f86f",
+    "test/fixtures/engine/after.webm": "57cab5fa93f7f7bcbea5f3abb13aba22a9d7d828c192e5911eb0f4416ab9c319",
+    "test/fixtures/media/long-vfr-1080p.webm": "6c11a66df5abc9ca70b53ed733cd82a0a86d556e3172ef6fde46a4c4bca88be3"
+  },
+  "codecState": "UNSUPPORTED_MEDIA",
+  "detail": "The runtime cannot encode audio with the requested container.",
+  "mp4": {
+    "supported": false,
+    "reason": "AUDIO_ENCODER_UNAVAILABLE"
+  },
+  "webm": {
+    "supported": true
+  }
+}

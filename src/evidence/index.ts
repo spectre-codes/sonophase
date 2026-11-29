@@ -70,7 +70,7 @@ export function makeEvidence(analyses: ExportEvidence['analyses'], comparison: C
 function archivedReport(value: unknown): value is ExportEvidence {
   if (!keys(value, ['schema', 'engine', 'createdAt', 'analyses', 'comparison', 'ai']) || !isoDate(value.createdAt)) return false
   const legacy = value.schema === 'sonophase.evidence.product.v1' && value.engine === '0.1.0'
-  if (!legacy && (value.schema !== 'sonophase.evidence.product.v2' || value.engine !== ENGINE_VERSION)) return false
+  if (!legacy && (value.schema !== 'sonophase.evidence.product.v2' || (value.engine !== '0.2.0' && value.engine !== ENGINE_VERSION))) return false
   if (!items(value.analyses, 2, (entry): entry is ExportEvidence['analyses'][number] => {
     if (!keys(entry, ['summary', 'traces', 'field']) || !isAnalysisSummary(entry.summary) ||
         entry.summary.version !== value.engine) return false
@@ -151,6 +151,16 @@ export function evidenceMarkdown(evidence: ExportEvidence): string {
       const interval = metric.interval95 ? ` with nominal 95% interval [${metric.interval95.join(', ')}] ${metric.unit}` : ''
       const systematic = metric.systematicDeg === null ? '' : ` with additional rolling-shutter bound ±${metric.systematicDeg} deg`
       lines.push(`- \`${metric.id}\` ${metric.kind}, ${metric.interpretation}, ${measured}${interval}${systematic}.`)
+    }
+    if (summary.secondaryOptical) {
+      const secondary = summary.secondaryOptical
+      const freqs = secondary.discoveredHz
+        ? ` (discovered ${secondary.discoveredHz.map(hz => hz.toFixed(3)).join(', ')} Hz)`
+        : ''
+      const detail = secondary.status === 'SUPPORTED'
+        ? `SUPPORTED (noToneP=${secondary.noToneP}, primaryOnlyP=${secondary.primaryOnlyP}; spectral recurrence only, independent physical cause unidentified)`
+        : `DISCOVERY_ONLY (${secondary.reason ?? 'unverified'})`
+      lines.push(`- Secondary optical check on \`${secondary.regionId}\`${freqs}: ${detail}.`)
     }
     if (summary.limitations.length) lines.push('', ...summary.limitations.map(reason => `- ${reason}`))
   }

@@ -1,0 +1,28 @@
+{
+  "baselineCommit": "02f3e418a6535a4ca5d37b834fb5f07b74a84684",
+  "declaredBeforeMethodTuning": true,
+  "seeds": { "development": "0x37bd4153", "holdout": "0x7302a16b" },
+  "trialsPerCell": { "development": 48, "holdout": 160 },
+  "proposedMethod": "Fit a paired Gaussian continuous-time OU model to common-frequency residuals, including exact transition elapsed times and innovation covariance. Conditional parametric resampling keeps both probe errors correlated, re-estimates frequency and circular phase for every draw, and creates no observations at missing times. The regular circular-block branch stays unchanged.",
+  "positiveCells": [
+    "white irregular 17.41 Hz with 24% jitter and 12% random missing",
+    "OU colored irregular 13.83 Hz crossing phase wrap",
+    "strongly colored correlated irregular 7.33 Hz with unequal amplitudes and marginal variances",
+    "near-Nyquist irregular 25.63 Hz with negatively correlated innovations"
+  ],
+  "negativeCells": [
+    "9 consecutive missing observations in an otherwise well observed signal",
+    "residual oscillatory covariance from a strong negative scheduled-index AR(1)",
+    "nonstationary residual variance with a sevenfold scale change across the recording"
+  ],
+  "acceptance": {
+    "minimumPositiveAvailabilityAmongDetected": 0.85,
+    "positiveConditionalCoverageFrequencyAndPhase": [0.9, 0.99],
+    "minimumPositiveUnconditionalCoverageFrequencyAndPhase": 0.8,
+    "maximumMedianWidthRatioForPairMatchedSupportAgainstBaseline": 1.35,
+    "minimumOutageAbstention": 1,
+    "minimumNegativeModelAbstention": 0.9,
+    "coverageReporting": "Both denominators, Wilson 95% intervals, and median and p95 widths. Publish all results.",
+    "freezeRule": "Tune only with development and checkpoint evidence. Freeze source hashes before running holdout. If the holdout fails, keep guarded production behavior and report the failure without tuning on this seed."
+  }
+}

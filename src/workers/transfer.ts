@@ -1,9 +1,19 @@
-import type { SolvedAnalysis } from '../engine/analyze'
+import type { SolveInput, SolvedAnalysis } from '../engine/analyze'
 
 export type WorkerEvent =
   | { type: 'progress'; stage: string; fraction: number }
   | { type: 'result'; result: SolvedAnalysis }
   | { type: 'error'; message: string }
+
+export interface WorkerRequest {
+  readonly id: number
+  readonly input: SolveInput
+}
+
+export interface WorkerResponse {
+  readonly id: number
+  readonly event: WorkerEvent
+}
 
 export function buffers(value: object): ArrayBuffer[] {
   const visited = new Set<object>()

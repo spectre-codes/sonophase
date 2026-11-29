@@ -6,7 +6,7 @@ import type { AiResult } from '../ai/assistant'
 import {
   analysisStatuses, finite, integer, interpretations, isoDate, items, keys, member, metricKinds, metricReasons,
   metricSemantics, metricUnits, metricValue, outcomes, pair, plainRecord, readoutModes, regionId,
-  safeCheck, text, timingOrigins, trackingFailures
+  safeCheck, secondaryReasons, text, timingOrigins, trackingFailures
 } from './shape'
 
 const readoutAxes = ['+x', '-x', '+y', '-y'] as const
@@ -66,9 +66,9 @@ function isRegion(value: unknown): value is AnalysisSettings['regions'][number] 
   return keys(value, ['id', 'rect', 'role']) && regionId(value.id) && isRect(value.rect) && member(value.role, ['probe', 'anchor'])
 }
 
-function isSettings(value: unknown, count: number, legacy: boolean): value is AnalysisSettings {
+function isSettings(value: unknown, count: number, legacy: boolean, advanced: boolean): value is AnalysisSettings {
   if (!keys(value, ['window', 'regions'], ['spatialRegionId', 'candidateFrequencyHz', 'exposureMs', 'audioChannel', 'calibration',
-    ...(legacy ? [] : ['spatialCandidateId', 'phasePair'])]) ||
+    ...(legacy ? [] : ['spatialCandidateId', 'phasePair']), ...(advanced ? ['secondaryOpticalRegionId'] : [])]) ||
       !keys(value.window, ['startIndex', 'endIndex'], ['detail']) ||
       !integer(value.window.startIndex) || !integer(value.window.endIndex, value.window.startIndex) ||
       value.window.endIndex - value.window.startIndex + 1 !== count ||
@@ -80,6 +80,7 @@ function isSettings(value: unknown, count: number, legacy: boolean): value is An
   const hasProbe = (id: unknown) => probes.some(probe => probe.id === id)
   return (value.spatialRegionId === undefined || hasProbe(value.spatialRegionId)) &&
     (value.spatialCandidateId === undefined || metricId(value.spatialCandidateId)) &&
+    (value.secondaryOpticalRegionId === undefined || hasProbe(value.secondaryOpticalRegionId)) &&
     (value.phasePair === undefined || value.phasePair === null || isPair(value.phasePair)) &&
     (value.candidateFrequencyHz === undefined || positiveFrequency(value.candidateFrequencyHz)) &&
     (value.audioChannel === undefined || integer(value.audioChannel)) &&
@@ -89,12 +90,24 @@ function isSettings(value: unknown, count: number, legacy: boolean): value is An
         value.regions.some(region => region.id === (value.calibration as Record<string, unknown>).regionId))))
 }
 
-function isMetric(value: unknown): value is Metric {
-  if (!keys(value, ['id', 'kind', 'region', 'value', 'unit', 'interpretation', 'interval95', 'systematicDeg', 'reason']) ||
+function isNestedSecondaryMetric(metric: Pick<Metric, 'id' | 'region'>): boolean {
+  return typeof metric.region === 'string' &&
+    (metric.id === metric.region + '.nested-primary' || metric.id === metric.region + '.nested-secondary')
+}
+
+function isMetric(value: unknown, advanced: boolean): value is Metric {
+  if (!keys(value, ['id', 'kind', 'region', 'value', 'unit', 'interpretation', 'interval95', 'systematicDeg', 'reason'], advanced ? ['uncertaintyMethod'] : []) ||
       !metricId(value.id) || !member(value.kind, metricKinds) || !member(value.unit, metricUnits) ||
       !member(value.interpretation, interpretations) || !metricSemantics(value.kind, value.unit, value.interpretation) ||
       !(value.kind === 'relative-phase' || value.kind === 'frequency-shift' ? value.region === null : regionId(value.region)) ||
       !(value.systematicDeg === null || value.unit === 'deg' && finite(value.systematicDeg, 0))) return false
+  if (Object.hasOwn(value, 'uncertaintyMethod') &&
+      (!member(value.uncertaintyMethod, ['CIRCULAR_BLOCK', 'EXACT_TIME_OU', 'NESTED_JOINT']) || value.interval95 === null)) return false
+  const nested = isNestedSecondaryMetric({ id: value.id, region: value.region as string | null })
+  if (Object.hasOwn(value, 'uncertaintyMethod') && value.uncertaintyMethod === 'NESTED_JOINT' &&
+      (!nested || value.kind !== 'frequency' || value.interpretation !== 'optical-baseband')) return false
+  if (nested && (!advanced || value.kind !== 'frequency' || value.interpretation !== 'optical-baseband' ||
+      value.value === null || value.interval95 === null || value.uncertaintyMethod !== 'NESTED_JOINT')) return false
   if (value.value === null) return value.interval95 === null && member(value.reason, [...metricReasons, ...phaseReasons])
   if (value.reason !== null || !metricValue(value.kind, value.value)) return false
   if (value.interval95 === null) return true
@@ -104,6 +117,41 @@ function isMetric(value: unknown): value is Metric {
   if (value.kind === 'frequency') return pair(value.interval95, 0, 1e6)
   // Bootstrap of a nonnegative amplitude can extend slightly below zero.
   return pair(value.interval95)
+}
+
+function isSecondaryOptical(
+  value: unknown,
+  analysis: Pick<AnalysisSummary, 'status' | 'frameCount' | 'intervalUs' | 'settings' | 'metrics'>,
+  advanced: boolean
+): boolean {
+  const nestedMetrics = analysis.metrics.filter(isNestedSecondaryMetric)
+  if (value === undefined) return analysis.settings.secondaryOpticalRegionId === undefined && nestedMetrics.length === 0
+  if (!advanced || analysis.settings.secondaryOpticalRegionId === undefined) return false
+  if (!keys(value, ['regionId', 'status', 'reason', 'originPtsUs', 'observedCount', 'discoveredHz',
+    'noToneP', 'primaryOnlyP', 'jointBootstrapRetained', 'metricIds']) ||
+      value.regionId !== analysis.settings.secondaryOpticalRegionId ||
+      !member(value.status, ['SUPPORTED', 'DISCOVERY_ONLY']) ||
+      !(value.originPtsUs === null || integer(value.originPtsUs) && value.originPtsUs === analysis.intervalUs[0]) ||
+      !integer(value.observedCount, 0, analysis.frameCount) ||
+      !(value.discoveredHz === null || items(value.discoveredHz, 2, positiveFrequency) && value.discoveredHz.length === 2) ||
+      !(value.noToneP === null || fraction(value.noToneP)) ||
+      !(value.primaryOnlyP === null || fraction(value.primaryOnlyP)) ||
+      !integer(value.jointBootstrapRetained, 0, 199)) return false
+  if (value.status === 'DISCOVERY_ONLY') {
+    return member(value.reason, secondaryReasons) && value.metricIds === null && nestedMetrics.length === 0
+  }
+  const primaryId = value.regionId + '.nested-primary'
+  const secondaryId = value.regionId + '.nested-secondary'
+  return analysis.status === 'ANALYZED' && value.reason === null && value.observedCount >= 120 &&
+    value.discoveredHz !== null && value.noToneP !== null && value.noToneP <= 0.05 &&
+    value.primaryOnlyP !== null && value.primaryOnlyP <= 0.05 && value.jointBootstrapRetained >= 190 &&
+    items(value.metricIds, 2, (id): id is string => typeof id === 'string') &&
+    value.metricIds.length === 2 && value.metricIds[0] === primaryId && value.metricIds[1] === secondaryId &&
+    nestedMetrics.length === 2 &&
+    [primaryId, secondaryId].every(id => nestedMetrics.some(metric =>
+      metric.id === id && metric.region === value.regionId && metric.kind === 'frequency' &&
+      metric.interpretation === 'optical-baseband' && metric.value !== null && metric.interval95 !== null &&
+      metric.uncertaintyMethod === 'NESTED_JOINT'))
 }
 
 function phase(value: unknown, summary: Pick<AnalysisSummary, 'settings' | 'metrics'>, required: boolean): boolean {
@@ -147,15 +195,16 @@ function phase(value: unknown, summary: Pick<AnalysisSummary, 'settings' | 'metr
 }
 
 function summary(value: unknown): value is AnalysisSummary {
+  const advanced = plainRecord(value) && value.version === ENGINE_VERSION
   if (!keys(value, ['contract', 'version', 'mediaId', 'revision', 'status', 'settings', 'size', 'timing', 'frameCount',
-    'intervalUs', 'metrics', 'limitations', 'stageMs'], ['sourceSize', 'timestampsUs', 'phase']) ||
-      value.contract !== PRODUCT_CONTRACT || !member(value.version, ['0.1.0', ENGINE_VERSION]) ||
+    'intervalUs', 'metrics', 'limitations', 'stageMs'], ['sourceSize', 'timestampsUs', 'phase', ...(advanced ? ['secondaryOptical'] : [])]) ||
+      value.contract !== PRODUCT_CONTRACT || !member(value.version, ['0.1.0', '0.2.0', ENGINE_VERSION]) ||
       typeof value.mediaId !== 'string' || !/^sha256:[a-f0-9]{64}$/.test(value.mediaId) ||
       !integer(value.revision, 1) || !integer(value.frameCount, 1, 300) ||
       !member(value.status, analysisStatuses) || !member(value.timing, timingOrigins) ||
       !pair(value.intervalUs, 0) || !value.intervalUs.every(value => integer(value)) ||
       (value.frameCount === 1 ? value.intervalUs[0] !== value.intervalUs[1] : value.intervalUs[0] >= value.intervalUs[1]) ||
-      !isSettings(value.settings, value.frameCount, value.version === '0.1.0') ||
+      !isSettings(value.settings, value.frameCount, value.version === '0.1.0', advanced) ||
       !keys(value.size, ['width', 'height']) ||
       !integer(value.size.width, 1, value.settings.window.detail ? 480 : 320) ||
       !integer(value.size.height, 1, value.settings.window.detail ? 270 : 180)) return false
@@ -166,7 +215,7 @@ function summary(value: unknown): value is AnalysisSummary {
       value.timestampsUs[0] !== value.intervalUs[0] || value.timestampsUs.at(-1) !== value.intervalUs[1])) return false
   if (value.status === 'STATIC_ONLY' ? value.timing !== 'static' || value.frameCount !== 1 :
       value.timing === 'static' || (value.status === 'ANALYZED' ? value.frameCount < 24 : value.frameCount >= 24)) return false
-  if (!items(value.metrics, 64, isMetric) || !items(value.limitations, 32, note) || !plainRecord(value.stageMs)) return false
+  if (!items(value.metrics, 64, (metric): metric is Metric => isMetric(metric, advanced)) || !items(value.limitations, 32, note) || !plainRecord(value.stageMs)) return false
   if (value.status !== 'ANALYZED' && value.metrics.some(metric => metric.value !== null)) return false
   const probeIDs = new Set(value.settings.regions.filter(region => region.role === 'probe').map(region => region.id))
   if (new Set(value.metrics.map(metric => metric.id)).size !== value.metrics.length ||
@@ -178,8 +227,13 @@ function summary(value: unknown): value is AnalysisSummary {
     const descriptor = Object.getOwnPropertyDescriptor(value.stageMs, key)!
     return 'value' in descriptor && finite(descriptor.value, 0)
   })) return false
-  if (value.version === '0.1.0') return !Object.hasOwn(value, 'phase')
-  return value.sourceSize !== undefined && value.timestampsUs !== undefined && phase(value.phase, { settings: value.settings, metrics: value.metrics }, true)
+  if (value.version === '0.1.0') return !Object.hasOwn(value, 'phase') && !Object.hasOwn(value, 'secondaryOptical')
+  return value.sourceSize !== undefined && value.timestampsUs !== undefined &&
+    phase(value.phase, { settings: value.settings, metrics: value.metrics }, true) &&
+    isSecondaryOptical(value.secondaryOptical, {
+      status: value.status, frameCount: value.frameCount, intervalUs: value.intervalUs,
+      settings: value.settings, metrics: value.metrics
+    }, advanced)
 }
 
 export function isAnalysisSummary(value: unknown): value is AnalysisSummary {

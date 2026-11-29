@@ -5,14 +5,15 @@ import { encodeMask, evidenceCsv, evidenceJson, evidenceMarkdown, makeEvidence, 
 import { IndexedDbHistory, MemoryHistory, type HistoryStore } from '../history'
 import { openImageSequence, openMedia, MediaError, type MediaOptions, type SequenceTiming } from '../media'
 import { exportProcessedVideo, probeVideoExportCapabilities, type VideoExportOptions } from '../export/video'
-import { warpFrame, type WarpedFrame } from '../render/warp'
-import { computeInWorker } from '../workers/transport'
+import { ExportWarpWorkspace, warpFrame, type WarpedFrame } from '../render/warp'
+import { AnalysisWorker } from '../workers/transport'
 import type { ColorFrame, FrameTiming, MediaMetadata, MediaSource, NativeAudio, Rect } from '../types'
 import { solveAnalysis, type SolvedAnalysis } from './analyze'
 import { compareAnalyses } from './compare'
 import { normalizedRegionToPixels } from './geometry'
-import { buildCandidateCatalog, copyFieldTile, type FieldLayer } from './inspection'
-import { findFrame, linkedTime, type PlaybackState, type SeekPolicy } from './timeline'
+import { buildCandidateCatalog, copyFieldTile, copyRegionPlots, type FieldLayer } from './inspection'
+import { findFrame, linkedTime, queryFrame, type FrameQueryPolicy, type PlaybackState, type SeekPolicy } from './timeline'
+import { summarizeWaveform, validateWaveformRequest, type WaveformRequest, type WaveformResult } from './waveform'
 
 export interface ProcessedFrame extends Omit<WarpedFrame, 'timestampUs'> {
   readonly index: number
@@ -30,7 +31,22 @@ export interface EngineSnapshot {
   readonly after: TakeSnapshot | null
   readonly comparison: Comparison | null
   readonly ai: AiResult | null
+  readonly activeOperation: EngineOperation | null
 }
+export type EngineOperationKind = 'IMPORT' | 'ANALYZE' | 'EXPORT_VIDEO'
+export interface EngineOperation {
+  readonly id: number
+  readonly slot: Slot
+  readonly kind: EngineOperationKind
+  readonly stage: string | null
+  readonly fraction: number
+}
+
+export interface MediaInfo extends Omit<MediaMetadata, 'timeline'> {
+  readonly frameCount: number
+  readonly timingOrigin: MediaMetadata['timeline']['origin']
+}
+
 interface TakeSnapshot {
   readonly mediaId: string
   readonly kind: MediaMetadata['kind']
@@ -40,11 +56,12 @@ interface TakeSnapshot {
 }
 export type EngineEvent =
   | { readonly type: 'state'; readonly snapshot: EngineSnapshot }
-  | { readonly type: 'progress'; readonly slot: Slot; readonly stage: string; readonly fraction: number }
+  | { readonly type: 'progress'; readonly slot: Slot; readonly stage: string; readonly fraction: number; readonly operationId: number }
+  | { readonly type: 'operation'; readonly operation: EngineOperation | null; readonly operationId: number }
   | { readonly type: 'seeking'; readonly slot: Slot; readonly index: number }
   | { readonly type: 'frame'; readonly slot: Slot; readonly timing: FrameTiming }
-  | { readonly type: 'cancelled'; readonly slot: Slot }
-  | { readonly type: 'error'; readonly slot: Slot; readonly code: string }
+  | { readonly type: 'cancelled'; readonly slot: Slot; readonly operationId: number }
+  | { readonly type: 'error'; readonly slot: Slot; readonly code: string; readonly operationId: number }
 
 interface Take {
   source: MediaSource
@@ -52,7 +69,7 @@ interface Take {
   result: SolvedAnalysis | null
   playbackClock: { startMs: number; startPtsUs: number; lastMs: number } | null
 }
-type Job = { slot: Slot; controller: AbortController }
+type Job = { operation: EngineOperation; controller: AbortController }
 const slots = ['before', 'after'] as const
 const cancelled = () => new DOMException('Operation cancelled', 'AbortError')
 
@@ -75,6 +92,10 @@ function validateSettings(source: MediaSource, settings: AnalysisSettings): void
     }
     normalizedRegionToPixels(region.rect, source.metadata.sourceSize)
   }
+  if (settings.secondaryOpticalRegionId !== undefined &&
+      !regions.some(region => region.id === settings.secondaryOpticalRegionId && region.role === 'probe')) {
+    throw new RangeError('UNKNOWN_SECONDARY_OPTICAL_REGION')
+  }
   if (settings.spatialRegionId && !regions.some(region => region.id === settings.spatialRegionId && region.role === 'probe')) {
     throw new RangeError('UNKNOWN_SPATIAL_REGION')
   }
@@ -86,7 +107,7 @@ function validateSettings(source: MediaSource, settings: AnalysisSettings): void
 }
 
 function canonicalSettings(settings: AnalysisSettings): AnalysisSettings {
-  const { window, regions, spatialRegionId, spatialCandidateId, candidateFrequencyHz, exposureMs, audioChannel, calibration, phasePair } = settings
+  const { window, regions, spatialRegionId, spatialCandidateId, secondaryOpticalRegionId, candidateFrequencyHz, exposureMs, audioChannel, calibration, phasePair } = settings
   if (phasePair != null && (!/^[A-Za-z][A-Za-z0-9_-]{0,31}$/.test(phasePair.referenceRegionId) ||
       !/^[A-Za-z][A-Za-z0-9_-]{0,31}$/.test(phasePair.targetRegionId) ||
       phasePair.referenceRegionId === phasePair.targetRegionId ||
@@ -99,12 +120,15 @@ function canonicalSettings(settings: AnalysisSettings): AnalysisSettings {
     window: { startIndex: window.startIndex, endIndex: window.endIndex, ...(window.detail ? { detail: true } : {}) },
     regions: regions.map(({ id, role, rect: { x, y, width, height } }) => ({ id, role, rect: { x, y, width, height } })),
     spatialRegionId, spatialCandidateId, candidateFrequencyHz, exposureMs, audioChannel,
+    ...(secondaryOpticalRegionId === undefined ? {} : { secondaryOpticalRegionId }),
     phasePair: phasePair == null ? phasePair : { referenceRegionId: phasePair.referenceRegionId,
       targetRegionId: phasePair.targetRegionId, mode: phasePair.mode }
   }
   if (!calibration) return result
   const { mode, axis } = calibration
-  if (axis !== undefined && !['+x', '-x', '+y', '-y'].includes(axis)) throw new RangeError('INVALID_READOUT_AXIS')
+  if (axis === undefined ? mode !== 'RS_NONE_BOUND_ONLY' : !['+x', '-x', '+y', '-y'].includes(axis)) {
+    throw new RangeError('INVALID_READOUT_AXIS')
+  }
   if (mode === 'RS_NONE_BOUND_ONLY') {
     const { maxReadoutMs } = calibration
     if (maxReadoutMs !== undefined && !(Number.isFinite(maxReadoutMs) && maxReadoutMs >= 0 && maxReadoutMs <= 100)) {
@@ -144,6 +168,8 @@ export interface SonophaseOptions {
 export class SonophaseEngine {
   #takes: Record<Slot, Take | null> = { before: null, after: null }
   #job: Job | null = null
+  #operationId = 0
+  #analysisWorker = new AnalysisWorker()
   #revision = 0
   #disposed = false
   #decodeTail: Promise<void> = Promise.resolve()
@@ -198,25 +224,34 @@ export class SonophaseEngine {
         playback: take.playback, analysis: take.result?.summary ?? null }
     }
     return structuredClone({ contract: PRODUCT_CONTRACT, uiStatus: UI_UX_STATUS,
-      before: takeSnapshot('before'), after: takeSnapshot('after'), comparison: this.#comparison, ai: this.#ai })
+      before: takeSnapshot('before'), after: takeSnapshot('after'), comparison: this.#comparison, ai: this.#ai,
+      activeOperation: this.#job?.operation ?? null })
   }
 
-  async #run<T>(slot: Slot, fn: (signal: AbortSignal) => Promise<T>): Promise<T> {
+  async #run<T>(slot: Slot, kind: EngineOperationKind, fn: (signal: AbortSignal) => Promise<T>): Promise<T> {
     this.#assertActive()
-    this.cancelActiveJob()
-    const job = { slot, controller: new AbortController() }
+    const previous = this.#job
+    const operation: EngineOperation = { id: ++this.#operationId, slot, kind, stage: null, fraction: 0 }
+    const job: Job = { operation, controller: new AbortController() }
     this.#job = job
+    if (previous) this.#cancel(previous)
     const signal = job.controller.signal
     try {
+      signal.throwIfAborted()
+      this.#emit({ type: 'operation', operation: { ...operation }, operationId: operation.id })
+      signal.throwIfAborted()
       const result = await fn(signal)
       signal.throwIfAborted()
       return result
     } catch (error) {
-      if (!signal.aborted) this.#emit({ type: 'error', slot,
+      if (!signal.aborted) this.#emit({ type: 'error', slot, operationId: operation.id,
         code: error instanceof MediaError ? error.code : error instanceof Error ? error.message : 'OPERATION_FAILED' })
       throw error
     } finally {
-      if (this.#job === job) this.#job = null
+      if (this.#job === job) {
+        this.#job = null
+        this.#emit({ type: 'operation', operation: null, operationId: operation.id })
+      }
     }
   }
 
@@ -232,19 +267,25 @@ export class SonophaseEngine {
   }
 
   #progress(slot: Slot, signal: AbortSignal, stage: string, fraction: number): void {
-    if (!signal.aborted) this.#emit({ type: 'progress', slot, stage, fraction })
+    const job = this.#job
+    if (!signal.aborted && job?.operation.slot === slot) {
+      job.operation = { ...job.operation, stage, fraction }
+      this.#emit({ type: 'progress', slot, stage, fraction, operationId: job.operation.id })
+    }
+  }
+
+  #cancel(job: Job): void {
+    if (this.#job === job) this.#job = null
+    job.controller.abort(cancelled())
+    this.#emit({ type: 'cancelled', slot: job.operation.slot, operationId: job.operation.id })
   }
 
   cancelActiveJob(): void {
-    if (!this.#job) return
-    const { slot, controller } = this.#job
-    this.#job = null
-    controller.abort(cancelled())
-    this.#emit({ type: 'cancelled', slot })
+    if (this.#job) this.#cancel(this.#job)
   }
 
   async #load(slot: Slot, load: (signal: AbortSignal) => Promise<MediaSource>, expected?: AnalysisSummary): Promise<MediaMetadata> {
-    return this.#run(slot, async signal => {
+    return this.#run(slot, 'IMPORT', async signal => {
       this.#progress(slot, signal, 'media admission and presentation index', 0)
       const source = await this.#decode(signal, () => load(signal))
       try {
@@ -275,12 +316,25 @@ export class SonophaseEngine {
 
   metadata(slot: Slot): MediaMetadata { return structuredClone(this.#require(slot).source.metadata) }
 
+  mediaInfo(slot: Slot): MediaInfo {
+    const { timeline, ...details } = this.#require(slot).source.metadata
+    return structuredClone({ ...details, frameCount: timeline.frames.length, timingOrigin: timeline.origin })
+  }
+
+  getTimelinePage(slot: Slot, startIndex: number, count: number): readonly FrameTiming[] {
+    const frames = this.#require(slot).source.metadata.timeline.frames
+    if (!Number.isSafeInteger(startIndex) || startIndex < 0 || startIndex > frames.length ||
+        !Number.isSafeInteger(count) || count < 1 || count > 512) throw new RangeError('INVALID_TIMELINE_PAGE')
+    return frames.slice(startIndex, startIndex + count).map(frame => ({ ...frame }))
+  }
+
   unload(slot: Slot): void {
     this.#assertActive()
-    if (this.#job?.slot === slot) this.cancelActiveJob()
-    this.#frameRequests[slot]?.abort(cancelled())
-    this.#takes[slot]?.source.dispose()
+    const take = this.#takes[slot]
     this.#takes[slot] = null
+    this.#frameRequests[slot]?.abort(cancelled())
+    if (this.#job?.operation.slot === slot) this.cancelActiveJob()
+    take?.source.dispose()
     this.#invalidate()
     this.#publish()
   }
@@ -289,7 +343,7 @@ export class SonophaseEngine {
     const take = this.#require(slot)
     const settings = canonicalSettings(requestedSettings)
     validateSettings(take.source, settings)
-    return this.#run(slot, async signal => {
+    return this.#run(slot, 'ANALYZE', async signal => {
       const revision = ++this.#revision
       take.result = null
       this.#invalidate()
@@ -319,7 +373,7 @@ export class SonophaseEngine {
         batch: { ...size, lumaPixels, timestampsUs } }
       const progress = (stage: string, fraction: number) => this.#progress(slot, signal, stage, fraction)
       const computeStart = performance.now()
-      const computed = typeof Worker === 'undefined' ? solveAnalysis(input, progress, signal) : await computeInWorker(input, progress, signal)
+      const computed = typeof Worker === 'undefined' ? solveAnalysis(input, progress, signal) : await this.#analysisWorker.compute(input, progress, signal)
       signal.throwIfAborted()
       take.result = { ...computed, summary: { ...computed.summary, stageMs: {
         'decode and luma conversion': decodeMs, 'native audio decode': audioMs,
@@ -343,6 +397,10 @@ export class SonophaseEngine {
 
   getRegionAnalysis(slot: Slot, revision: number, regionId: string) {
     return structuredClone(this.#analysisRevision(slot, revision).regions.find(region => region.id === regionId) ?? null)
+  }
+
+  getRegionPlots(slot: Slot, revision: number, regionId: string, candidateId?: string) {
+    return copyRegionPlots(this.#analysisRevision(slot, revision), regionId, candidateId)
   }
 
   getCandidateCatalog(slot: Slot, revision: number, regionId?: string) {
@@ -371,6 +429,11 @@ export class SonophaseEngine {
     return field ? copyFieldTile(field, revision, layer, bounds) : null
   }
 
+  getFieldContours(slot: Slot, revision: number) {
+    const { field } = this.#analysisRevision(slot, revision)
+    return field ? structuredClone(field.nodalContours) : null
+  }
+
   getFrameTiming(slot: Slot, index: number): FrameTiming {
     const timing = this.#require(slot).source.metadata.timeline.frames[index]
     if (!Number.isSafeInteger(index) || !timing) throw new RangeError('FRAME_INDEX_OUT_OF_RANGE')
@@ -382,19 +445,33 @@ export class SonophaseEngine {
     return this.#decode(signal, () => source.audio(signal, interval))
   }
 
+  async waveform(slot: Slot, request: WaveformRequest, signal?: AbortSignal): Promise<WaveformResult> {
+    validateWaveformRequest(request)
+    const take = this.#require(slot)
+    const { audio } = take.source.metadata
+    if (audio.state === 'absent') return { status: 'SOURCE_AUDIO_ABSENT' }
+    if (audio.state === 'unsupported') return { status: 'SOURCE_AUDIO_UNSUPPORTED' }
+    if (audio.channels !== undefined && request.channel >= audio.channels) throw new RangeError('INVALID_AUDIO_CHANNEL')
+    const pcm = await this.#decode(signal, () => take.source.audio(signal, request))
+    signal?.throwIfAborted()
+    if (this.#takes[slot] !== take) throw cancelled()
+    return pcm ? summarizeWaveform(pcm, request, signal) : { status: 'NO_AUDIO_IN_WINDOW' }
+  }
+
   async frame(slot: Slot, index: number, signal?: AbortSignal): Promise<ColorFrame> {
     const source = this.#require(slot).source
     return this.#decode(signal, () => source.frame(index, signal))
   }
 
-  #render(take: Take, original: ColorFrame, gain: number, regionId?: string, signal?: AbortSignal): ProcessedFrame {
+  #render(take: Take, original: ColorFrame, gain: number, regionId?: string, signal?: AbortSignal,
+    workspace?: ExportWarpWorkspace): ProcessedFrame {
     const field = take.result?.field ?? null
     const region = regionId ? take.result?.regions.find(item => item.id === regionId) : undefined
     if (regionId && !region) throw new RangeError('UNKNOWN_RENDER_REGION')
     const sx = field ? field.width / original.width : 1
     const sy = field ? field.height / original.height : 1
     const { timestampUs, ...warped } = warpFrame({ ...original, timestampUs: original.ptsUs }, field,
-      gain, { scaleX: sx, scaleY: sy, offsetX: (sx - 1) / 2, offsetY: (sy - 1) / 2 }, region?.bounds, signal)
+      gain, { scaleX: sx, scaleY: sy, offsetX: (sx - 1) / 2, offsetY: (sy - 1) / 2 }, region?.bounds, signal, workspace)
     return { ...warped, ptsUs: timestampUs, index: original.index, durationUs: original.durationUs,
       colorSpace: original.colorSpace, revision: take.result?.summary.revision ?? null, candidateId: field?.candidateId ?? null }
   }
@@ -406,6 +483,18 @@ export class SonophaseEngine {
     signal?.throwIfAborted()
     if (this.#takes[slot] !== take || take.result !== revision) throw cancelled()
     return this.#render(take, original, gain, regionId, signal)
+  }
+
+  async frameAt(slot: Slot, ptsUs: number, policy: FrameQueryPolicy = 'exact', signal?: AbortSignal): Promise<ColorFrame | null> {
+    const timing = queryFrame(this.#require(slot).source.metadata.timeline, ptsUs, policy)
+    return timing ? this.frame(slot, timing.index, signal) : null
+  }
+
+  async processedFrameAt(slot: Slot, ptsUs: number, gain: number,
+    options: { readonly policy?: FrameQueryPolicy; readonly regionId?: string; readonly signal?: AbortSignal } = {}
+  ): Promise<ProcessedFrame | null> {
+    const timing = queryFrame(this.#require(slot).source.metadata.timeline, ptsUs, options.policy)
+    return timing ? this.processedFrame(slot, timing.index, gain, options.regionId, options.signal) : null
   }
 
   async seekIndex(slot: Slot, index: number): Promise<ColorFrame> {
@@ -489,6 +578,8 @@ export class SonophaseEngine {
     })
   }
 
+  getAssistantAvailability() { this.#assertActive(); return this.#assistant.availability() }
+
   previewCloud() { return this.#assistant.preview(this.#summaries(), this.#comparison) }
 
   async assist(route: 'deterministic' | 'local' | 'cloud', options?: { consent?: AiConsent; frame?: Blob }): Promise<AiResult> {
@@ -565,14 +656,16 @@ export class SonophaseEngine {
 
   exportVideo(slot: Slot, gain: number, options: VideoExportOptions & { readonly regionId?: string }) {
     const take = this.#require(slot)
-    return this.#run(slot, async jobSignal => {
+    return this.#run(slot, 'EXPORT_VIDEO', async jobSignal => {
       const signal = options.signal ? AbortSignal.any([jobSignal, options.signal]) : jobSignal
       const result = take.result
       const gains: number[] = []
       const coverage: number[] = []
+      const { width, height } = take.source.metadata.sourceSize
+      const workspace = new ExportWarpWorkspace(width, height)
       const output = await this.#decode(signal, () => exportProcessedVideo(take.source, original => {
         signal.throwIfAborted()
-        const processed = this.#render(take, original, gain, options.regionId, signal)
+        const processed = this.#render(take, original, gain, options.regionId, signal, workspace)
         gains.push(processed.effectiveGain)
         coverage.push(processed.supportedCoverage)
         return processed
@@ -592,8 +685,9 @@ export class SonophaseEngine {
 
   dispose(): void {
     if (this.#disposed) return
-    this.cancelActiveJob()
     this.#disposed = true
+    this.cancelActiveJob()
+    this.#analysisWorker.dispose()
     for (const slot of slots) {
       this.#frameRequests[slot]?.abort(cancelled())
       this.#takes[slot]?.source.dispose()

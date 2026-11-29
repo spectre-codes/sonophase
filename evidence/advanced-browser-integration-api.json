@@ -1,0 +1,239 @@
+{
+  "metadata": {
+    "count": 120,
+    "origin": "decoded-pts",
+    "noFullTimeline": true
+  },
+  "timeline": [
+    {
+      "index": 7,
+      "ptsUs": 117000,
+      "durationUs": 16000
+    },
+    {
+      "index": 8,
+      "ptsUs": 133000,
+      "durationUs": 17000
+    },
+    {
+      "index": 9,
+      "ptsUs": 150000,
+      "durationUs": 17000
+    }
+  ],
+  "operations": [
+    {
+      "id": 1,
+      "kind": "IMPORT"
+    },
+    {
+      "id": 1,
+      "kind": null
+    },
+    {
+      "id": 2,
+      "kind": "IMPORT"
+    },
+    {
+      "id": 2,
+      "kind": null
+    },
+    {
+      "id": 3,
+      "kind": "ANALYZE"
+    },
+    {
+      "id": 3,
+      "kind": null
+    }
+  ],
+  "progress": [
+    {
+      "id": 1,
+      "hasActiveSnapshot": true
+    },
+    {
+      "id": 1,
+      "hasActiveSnapshot": true
+    },
+    {
+      "id": 2,
+      "hasActiveSnapshot": true
+    },
+    {
+      "id": 2,
+      "hasActiveSnapshot": true
+    },
+    {
+      "id": 3,
+      "hasActiveSnapshot": true
+    },
+    {
+      "id": 3,
+      "hasActiveSnapshot": true
+    },
+    {
+      "id": 3,
+      "hasActiveSnapshot": true
+    },
+    {
+      "id": 3,
+      "hasActiveSnapshot": true
+    },
+    {
+      "id": 3,
+      "hasActiveSnapshot": true
+    },
+    {
+      "id": 3,
+      "hasActiveSnapshot": true
+    },
+    {
+      "id": 3,
+      "hasActiveSnapshot": true
+    },
+    {
+      "id": 3,
+      "hasActiveSnapshot": true
+    },
+    {
+      "id": 3,
+      "hasActiveSnapshot": true
+    }
+  ],
+  "finalOperation": null,
+  "playbackIndex": 0,
+  "when": 133000,
+  "originalPts": 133000,
+  "nearestPts": 133000,
+  "missing": null,
+  "processedPts": 133000,
+  "identity": true,
+  "waveform": {
+    "status": "AVAILABLE",
+    "sampleRate": 48000,
+    "channel": 0,
+    "amplitudeUnit": "normalized-pcm",
+    "bins": [
+      {
+        "startUs": 0,
+        "endUs": 25000,
+        "count": 1200,
+        "min": -0.12938442826271057,
+        "max": 0.12728042900562286,
+        "rms": 0.08828923249655062
+      },
+      {
+        "startUs": 25000,
+        "endUs": 50000,
+        "count": 1200,
+        "min": -0.125569149851799,
+        "max": 0.12476873397827148,
+        "rms": 0.08832987023726475
+      },
+      {
+        "startUs": 50000,
+        "endUs": 75000,
+        "count": 1200,
+        "min": -0.12510257959365845,
+        "max": 0.12453518807888031,
+        "rms": 0.08816394012839628
+      },
+      {
+        "startUs": 75000,
+        "endUs": 100000,
+        "count": 1200,
+        "min": -0.12519371509552002,
+        "max": 0.12494713068008423,
+        "rms": 0.08825621206974041
+      },
+      {
+        "startUs": 100000,
+        "endUs": 125000,
+        "count": 1200,
+        "min": -0.12554612755775452,
+        "max": 0.125315323472023,
+        "rms": 0.0884491904637288
+      },
+      {
+        "startUs": 125000,
+        "endUs": 150000,
+        "count": 1200,
+        "min": -0.1248268112540245,
+        "max": 0.1246943473815918,
+        "rms": 0.08807287985254104
+      },
+      {
+        "startUs": 150000,
+        "endUs": 175000,
+        "count": 1200,
+        "min": -0.12496301531791687,
+        "max": 0.12485887110233307,
+        "rms": 0.08817714293687265
+      },
+      {
+        "startUs": 175000,
+        "endUs": 200000,
+        "count": 1200,
+        "min": -0.12504322826862335,
+        "max": 0.12501657009124756,
+        "rms": 0.0882493620955198
+      },
+      {
+        "startUs": 200000,
+        "endUs": 225000,
+        "count": 1200,
+        "min": -0.1255330890417099,
+        "max": 0.12544122338294983,
+        "rms": 0.08838131725610102
+      },
+      {
+        "startUs": 225000,
+        "endUs": 250000,
+        "count": 1200,
+        "min": -0.12520135939121246,
+        "max": 0.1251465231180191,
+        "rms": 0.08831726225249305
+      },
+      {
+        "startUs": 250000,
+        "endUs": 275000,
+        "count": 1200,
+        "min": -0.12509429454803467,
+        "max": 0.12509392201900482,
+        "rms": 0.08832570981769282
+      },
+      {
+        "startUs": 275000,
+        "endUs": 300000,
+        "count": 1200,
+        "min": -0.12509234249591827,
+        "max": 0.12510302662849426,
+        "rms": 0.08830211051741745
+      }
+    ]
+  },
+  "absent": {
+    "status": "SOURCE_AUDIO_ABSENT"
+  },
+  "assistant": {
+    "deterministic": "AVAILABLE",
+    "local": "UNCONFIGURED",
+    "cloud": "UNCONFIGURED"
+  },
+  "contourCount": 0,
+  "badCalibration": true,
+  "direction": {
+    "unit": "unit-vector",
+    "count": 3072
+  },
+  "plot": {
+    "revision": 1,
+    "count": 120,
+    "valid": 120,
+    "pairedFit": 120,
+    "hz": 8.270950507573284,
+    "scale": "FRACTION_OF_DETRENDED_VARIANCE",
+    "unsupportedModel": null
+  }
+}

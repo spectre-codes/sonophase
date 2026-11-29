@@ -1,0 +1,14 @@
+{
+  "holdoutSeed": "0x7302a16b",
+  "sourceHashes": {
+    "src/dsp/spectral/index.ts": "15fa5f32397430ddd2a12b58dbd84029a79a2f66b043c0b4c5d7d51c26a83216",
+    "src/dsp/spectral/tone.ts": "dfd39df60b72ca1dbb78d71110e8a6ccf2ccfd4e37f17936a2ac9e7e3e76c320",
+    "src/dsp/statistics/index.ts": "c01bf460c067c955e5da99e4b4d8398cd30a4fcf7da66278e26d2c761c930e39",
+    "src/dsp/statistics/irregular.ts": "f481f97c51b5caf9d3a6986864c2eb89346b2e12865003ef49231180ad861a76",
+    "src/dsp/statistics/random.ts": "730a0301c0f439ddf3e98b208e9f5785f23b333ed82c023967486c14426791b8",
+    "scripts/calibrate-advanced-uncertainty.mjs": "3b8eefe601285d10204b7792a3b4f86a770b78e00aae5046c828127281c37859",
+    "evidence/advanced-uncertainty-plan.json": "bf45a261093f832d3c0548123cae4ac20bcd83367a0a1fe815b3163906a1611d"
+  },
+  "decision": "The 48-trial white development cell had 42 phase covers among 47 intervals, just below the 90% empirical threshold. Its Wilson interval includes 95%. Retain the specified method, interval widths and support gates without tuning to this small development run. Production activation requires passing the predeclared fresh holdout.",
+  "holdoutPreviouslyUnused": true
+}

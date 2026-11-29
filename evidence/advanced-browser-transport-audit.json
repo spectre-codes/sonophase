@@ -1,0 +1,20 @@
+{
+  "receiverPaths": [
+    {
+      "method": "GET",
+      "path": "/control"
+    }
+  ],
+  "attemptedTransports": [
+    "fetch",
+    "empty-fetch",
+    "xhr",
+    "beacon",
+    "websocket",
+    "worker",
+    "service-worker",
+    "image",
+    "form"
+  ],
+  "mockOnly": true
+}

@@ -44,6 +44,6 @@ test('IndexedDB listing and saves isolate malformed persisted evidence', async (
         analyticalVersion: summary.version }
     } finally { engine.dispose() }
   })
-  expect(result).toEqual({ invalidSkipped: true, validWriteSucceeded: true, analyticalVersion: '0.2.0' })
+  expect(result).toEqual({ invalidSkipped: true, validWriteSucceeded: true, analyticalVersion: '0.3.0' })
   await info.attach('history-integrity', { body: JSON.stringify(result), contentType: 'application/json' })
 })

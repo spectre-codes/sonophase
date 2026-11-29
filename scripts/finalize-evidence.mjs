@@ -3,8 +3,9 @@ import { createHash } from 'node:crypto'
 import { cpus, homedir, release, totalmem } from 'node:os'
 import { resolve } from 'node:path'
 
+const advanced = process.argv.includes('--advanced')
 const hardening = process.argv.includes('--hardening')
-const prefix = hardening ? 'hardening-' : ''
+const prefix = advanced ? 'advanced-' : hardening ? 'hardening-' : ''
 const output = name => 'evidence/' + prefix + name
 for (const file of [output('unit.json'), output('browser.json')]) {
   if (!existsSync(file)) continue
@@ -29,6 +30,7 @@ for (const file of [output('unit.json'), output('browser.json')]) {
               'transport-audit': 'browser-transport-audit',
               'hardening-media-long-vfr': 'browser-lifecycle',
               'history-integrity': 'browser-history-integrity',
+              'integration-api': 'browser-integration-api',
               'evidence-export': 'sample-evidence',
               'mp4-export-capability': 'browser-export-avc',
               'decoded-metadata': 'browser-decoded-' + spec.title.split(' ').at(-1).replaceAll('.', '-')
@@ -49,7 +51,7 @@ for (const file of [output('unit.json'), output('browser.json')]) {
   }
 }
 const paths = ['package-lock.json', 'src/contracts.v3.ts', 'src/contracts.product.ts']
-if (hardening) {
+if (advanced || hardening) {
   const walk = directory => readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
     const path = directory + '/' + entry.name
     return entry.isDirectory() ? walk(path) : [path]
@@ -60,4 +62,4 @@ if (hardening) {
 const hashes = paths.map(path => ({
   path, sha256: createHash('sha256').update(readFileSync(path)).digest('hex')
 }))
-writeFileSync(output(hardening ? 'source-hashes.json' : 'contract-hashes.json'), JSON.stringify(hashes, null, 2) + '\n')
+writeFileSync(output(advanced || hardening ? 'source-hashes.json' : 'contract-hashes.json'), JSON.stringify(hashes, null, 2) + '\n')

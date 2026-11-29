@@ -1,0 +1,106 @@
+{
+  "reference_test": "ref04_uq_bootstrap_and_surrogate_gate",
+  "wall_ms": 18497.75,
+  "joint_bootstrap_snr_sweep": [
+    {
+      "snr_db": 6,
+      "trials": 400,
+      "abstained": 0,
+      "empirical_95_coverage_pct": 94.25,
+      "wilson_95_ci_pct": [
+        91.52,
+        96.14
+      ],
+      "mean_ci95_halfwidth_deg": 5.147,
+      "mean_abs_phase_err_deg": 2.028
+    },
+    {
+      "snr_db": 9,
+      "trials": 400,
+      "abstained": 0,
+      "empirical_95_coverage_pct": 93.5,
+      "wilson_95_ci_pct": [
+        90.65,
+        95.53
+      ],
+      "mean_ci95_halfwidth_deg": 3.643,
+      "mean_abs_phase_err_deg": 1.511
+    },
+    {
+      "snr_db": 12,
+      "trials": 400,
+      "abstained": 0,
+      "empirical_95_coverage_pct": 95.5,
+      "wilson_95_ci_pct": [
+        93.0,
+        97.13
+      ],
+      "mean_ci95_halfwidth_deg": 2.589,
+      "mean_abs_phase_err_deg": 1.1
+    },
+    {
+      "snr_db": 18,
+      "trials": 400,
+      "abstained": 0,
+      "empirical_95_coverage_pct": 92.75,
+      "wilson_95_ci_pct": [
+        89.78,
+        94.9
+      ],
+      "mean_ci95_halfwidth_deg": 1.283,
+      "mean_abs_phase_err_deg": 0.537
+    },
+    {
+      "snr_db": 24,
+      "trials": 400,
+      "abstained": 0,
+      "empirical_95_coverage_pct": 93.75,
+      "wilson_95_ci_pct": [
+        90.94,
+        95.73
+      ],
+      "mean_ci95_halfwidth_deg": 0.644,
+      "mean_abs_phase_err_deg": 0.276
+    }
+  ],
+  "phase_wrap_boundary_179_2deg": {
+    "trials": 200,
+    "empirical_95_coverage_pct": 93.5,
+    "wilson_95_ci_pct": [
+      89.2,
+      96.16
+    ]
+  },
+  "near_zero_amplitude_0_003px_subnoise_abstention": {
+    "trials": 100,
+    "abstained_pct": 100.0
+  },
+  "distribution_shift_negative_controls": {
+    "in_dist_ar1_rho035": {
+      "trials": 400,
+      "carbon_fixed_13_544db_fa_pct": 4.5,
+      "carbon_fa_wilson_95_ci": [
+        2.87,
+        7.0
+      ],
+      "adaptive_surrogate_fa_pct": 5.0,
+      "adaptive_fa_wilson_95_ci": [
+        3.26,
+        7.6
+      ]
+    },
+    "shifted_colored_ar1_rho082_plus_drift": {
+      "trials": 400,
+      "carbon_fixed_13_544db_fa_pct": 100.0,
+      "carbon_fa_wilson_95_ci": [
+        99.05,
+        100.0
+      ],
+      "adaptive_surrogate_fa_pct": 3.25,
+      "adaptive_fa_wilson_95_ci": [
+        1.91,
+        5.48
+      ]
+    }
+  }
+}

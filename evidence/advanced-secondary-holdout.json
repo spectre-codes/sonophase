@@ -1,0 +1,3767 @@
+{
+  "mode": "holdout",
+  "seed": "0xe914612d",
+  "runtime": "v22.23.4",
+  "hashes": {
+    "src/dsp/spectral/secondary.ts": "56f997527a452ab5242a4d549b7cf3b91b3933c18406759a2bee79ce34047625",
+    "src/dsp/spectral/secondary-noise.ts": "426302959ba1125aba37a8973485bff8f60dd21e736051a4412db2c09dd51594",
+    "src/dsp/spectral/tone.ts": "dfd39df60b72ca1dbb78d71110e8a6ccf2ccfd4e37f17936a2ac9e7e3e76c320",
+    "src/dsp/statistics/random.ts": "730a0301c0f439ddf3e98b208e9f5785f23b333ed82c023967486c14426791b8",
+    "scripts/calibrate-secondary-advanced.mjs": "2bf8942fbe51ef7f8985b1a514492d51a24dba1d9abfaa42d223229ba15ef445"
+  },
+  "wallMs": 194125,
+  "rows": [
+    {
+      "id": "white-no-tone",
+      "primaryAmplitude": 0,
+      "trials": 200,
+      "accepted": 0,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "NO_RESOLVABLE_PAIR": 200
+      },
+      "estimates": []
+    },
+    {
+      "id": "strong-ar-no-tone",
+      "primaryAmplitude": 0,
+      "rho": 0.85,
+      "trials": 200,
+      "accepted": 0,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "NO_RESOLVABLE_PAIR": 200
+      },
+      "estimates": []
+    },
+    {
+      "id": "negative-ar-no-tone",
+      "primaryAmplitude": 0,
+      "rho": -0.68,
+      "trials": 200,
+      "accepted": 0,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "NO_RESOLVABLE_PAIR": 200
+      },
+      "estimates": []
+    },
+    {
+      "id": "irregular-ou-no-tone",
+      "primaryAmplitude": 0,
+      "rho": 0.82,
+      "jitter": 0.23,
+      "missing": 0.07,
+      "trials": 200,
+      "accepted": 0,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "NO_RESOLVABLE_PAIR": 200
+      },
+      "estimates": []
+    },
+    {
+      "id": "stationary-carrier",
+      "trials": 200,
+      "accepted": 0,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "NO_RESOLVABLE_PAIR": 200
+      },
+      "estimates": []
+    },
+    {
+      "id": "colored-carrier",
+      "rho": 0.8,
+      "trials": 200,
+      "accepted": 1,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0.005,
+      "wilson95": [
+        0.0008831687156009814,
+        0.02777370439789293
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "NO_RESOLVABLE_PAIR": 156,
+        "PRIMARY_ONLY_NULL_NOT_REJECTED": 31,
+        "CARRIER_OR_SIDEBAND_AMBIGUITY": 12
+      },
+      "estimates": [
+        {
+          "trial": 97,
+          "primaryError": -0.0010427381014377346,
+          "secondaryError": null,
+          "width": 0.16094890118430527,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.03,
+          "jointlyCovered": false,
+          "bootstrapRetained": 196
+        }
+      ]
+    },
+    {
+      "id": "irregular-colored-carrier",
+      "rho": 0.76,
+      "jitter": 0.23,
+      "missing": 0.07,
+      "trials": 200,
+      "accepted": 5,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0.025,
+      "wilson95": [
+        0.01072471965176126,
+        0.05717834040664198
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "NO_RESOLVABLE_PAIR": 160,
+        "PRIMARY_ONLY_NULL_NOT_REJECTED": 23,
+        "CARRIER_OR_SIDEBAND_AMBIGUITY": 12
+      },
+      "estimates": [
+        {
+          "trial": 10,
+          "primaryError": -0.0001142877752577931,
+          "secondaryError": null,
+          "width": 0.15722520351467573,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 198
+        },
+        {
+          "trial": 15,
+          "primaryError": -0.0014624526915394398,
+          "secondaryError": null,
+          "width": 0.37645610017748865,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.045000000000000005,
+          "jointlyCovered": false,
+          "bootstrapRetained": 190
+        },
+        {
+          "trial": 37,
+          "primaryError": -0.0006001148357697161,
+          "secondaryError": null,
+          "width": 0.15839532830654424,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.035,
+          "jointlyCovered": false,
+          "bootstrapRetained": 198
+        },
+        {
+          "trial": 184,
+          "primaryError": -0.002081668918814117,
+          "secondaryError": null,
+          "width": 0.2058370225043138,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.035,
+          "jointlyCovered": false,
+          "bootstrapRetained": 195
+        },
+        {
+          "trial": 190,
+          "primaryError": -0.0008299043039130538,
+          "secondaryError": null,
+          "width": 0.12481309077864378,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 196
+        }
+      ]
+    },
+    {
+      "id": "linear-drift",
+      "trend": 0.18,
+      "trials": 200,
+      "accepted": 0,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "NO_RESOLVABLE_PAIR": 200
+      },
+      "estimates": []
+    },
+    {
+      "id": "curved-drift",
+      "trend": 0.16,
+      "curvature": 0.1,
+      "rho": 0.45,
+      "trials": 200,
+      "accepted": 0,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "NO_RESOLVABLE_PAIR": 200
+      },
+      "estimates": []
+    },
+    {
+      "id": "quantized-observation",
+      "quantize": true,
+      "trials": 200,
+      "accepted": 0,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "NO_RESOLVABLE_PAIR": 200
+      },
+      "estimates": []
+    },
+    {
+      "id": "flicker-like-square-carrier",
+      "square": true,
+      "trials": 200,
+      "accepted": 0,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "CARRIER_OR_SIDEBAND_AMBIGUITY": 200
+      },
+      "estimates": []
+    },
+    {
+      "id": "amplitude-modulation",
+      "envelopeHz": 0.91,
+      "trials": 200,
+      "accepted": 0,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "CARRIER_OR_SIDEBAND_AMBIGUITY": 200
+      },
+      "estimates": []
+    },
+    {
+      "id": "far-symmetric-sidebands",
+      "envelopeHz": 4.17,
+      "trials": 200,
+      "accepted": 0,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "CARRIER_OR_SIDEBAND_AMBIGUITY": 200
+      },
+      "estimates": []
+    },
+    {
+      "id": "harmonic",
+      "amplitude": 0.15,
+      "secondaryHz": 24.18,
+      "trials": 200,
+      "accepted": 0,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "CARRIER_OR_SIDEBAND_AMBIGUITY": 200
+      },
+      "estimates": []
+    },
+    {
+      "id": "close-unresolved-two-tone",
+      "amplitude": 0.14,
+      "secondaryHz": 12.3,
+      "trials": 200,
+      "accepted": 0,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "CARRIER_OR_SIDEBAND_AMBIGUITY": 200
+      },
+      "estimates": []
+    },
+    {
+      "id": "below-effect-secondary",
+      "amplitude": 0.014,
+      "secondaryHz": 18.38,
+      "trials": 200,
+      "accepted": 0,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "NO_RESOLVABLE_PAIR": 200
+      },
+      "estimates": []
+    },
+    {
+      "id": "unobserved-sideband-mirror",
+      "amplitude": 0.15,
+      "primaryHz": 6.2,
+      "secondaryHz": 16.4,
+      "trials": 200,
+      "accepted": 0,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "CARRIER_OR_SIDEBAND_AMBIGUITY": 200
+      },
+      "estimates": []
+    },
+    {
+      "id": "timing-outage",
+      "amplitude": 0.3,
+      "secondaryHz": 18.38,
+      "outage": true,
+      "trials": 200,
+      "accepted": 0,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "INVALID_TIMING_OR_SUPPORT": 200
+      },
+      "estimates": []
+    },
+    {
+      "id": "strong-two-tone",
+      "amplitude": 0.22,
+      "secondaryHz": 18.38,
+      "positive": true,
+      "trials": 80,
+      "accepted": 80,
+      "accurate": 80,
+      "jointlyCovered": 76,
+      "observedRate": 1,
+      "wilson95": [
+        0.9541818704644728,
+        0.9999999999999999
+      ],
+      "conditionalJointCoverage": 0.95,
+      "unconditionalJointCoverage": 0.95,
+      "targetMet": true,
+      "reasons": {},
+      "estimates": [
+        {
+          "trial": 0,
+          "primaryError": 0.00038695466563076764,
+          "secondaryError": 0.006042711669842049,
+          "width": 0.01748034002629595,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 1,
+          "primaryError": -0.000981901932181728,
+          "secondaryError": 0.0008678084058431068,
+          "width": 0.01563940900626193,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 2,
+          "primaryError": -0.002032595490643274,
+          "secondaryError": -0.004502775985688601,
+          "width": 0.017661373676567393,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 3,
+          "primaryError": -0.001836592856209407,
+          "secondaryError": 0.004131364430559614,
+          "width": 0.017174999633361665,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 4,
+          "primaryError": 0.0014318425032620041,
+          "secondaryError": -0.006572303512797362,
+          "width": 0.017926799335761245,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 5,
+          "primaryError": -0.003620337683566177,
+          "secondaryError": -0.0055049302395531186,
+          "width": 0.017478384440657635,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 6,
+          "primaryError": 0.002971249442710544,
+          "secondaryError": -0.00003793074645486172,
+          "width": 0.019587310684656245,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 7,
+          "primaryError": -0.0031808080359212454,
+          "secondaryError": 0.0012737573653431866,
+          "width": 0.017754039118003107,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 8,
+          "primaryError": -0.0013952858204806518,
+          "secondaryError": 0.0013257361274305879,
+          "width": 0.019317694994633428,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 9,
+          "primaryError": 0.0022242371303402564,
+          "secondaryError": 0.002808395981588774,
+          "width": 0.01499717801189604,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 10,
+          "primaryError": 0.0015524754182223433,
+          "secondaryError": 0.0025138151542201115,
+          "width": 0.01601916636676748,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 11,
+          "primaryError": 0.00029593101385394505,
+          "secondaryError": -0.0005646717476253116,
+          "width": 0.016404660282880457,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 12,
+          "primaryError": -0.006616850331539581,
+          "secondaryError": 0.0020077558671474094,
+          "width": 0.0186906397277653,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 13,
+          "primaryError": 0.0046083348762486764,
+          "secondaryError": -0.0024354203814347386,
+          "width": 0.01770172983115259,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 14,
+          "primaryError": 0.000873692646250035,
+          "secondaryError": -0.0008010130787603487,
+          "width": 0.015207380764792333,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 15,
+          "primaryError": -0.003028244164413607,
+          "secondaryError": -0.002981923660701824,
+          "width": 0.019209999533451594,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 16,
+          "primaryError": -0.00008286326650441822,
+          "secondaryError": -0.0002836079433272687,
+          "width": 0.017381373680144918,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 17,
+          "primaryError": -0.0025329244085625646,
+          "secondaryError": -0.002665238813953863,
+          "width": 0.018202048727616216,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 18,
+          "primaryError": -0.0004079430677403906,
+          "secondaryError": 0.00044159451722691756,
+          "width": 0.017926406292680497,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 19,
+          "primaryError": -0.0009409508091078322,
+          "secondaryError": -0.0004229491888061432,
+          "width": 0.017872122089059417,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 20,
+          "primaryError": 0.0007491468621800834,
+          "secondaryError": 0.0006876972144098659,
+          "width": 0.014665705556268449,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 21,
+          "primaryError": -0.0014364655014169614,
+          "secondaryError": -0.00017101364178984113,
+          "width": 0.017187353918174608,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 22,
+          "primaryError": 0.004062419898527736,
+          "secondaryError": 0.007066591527486565,
+          "width": 0.015166271253569619,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 23,
+          "primaryError": -0.002968708876098347,
+          "secondaryError": -0.0008243308512412284,
+          "width": 0.018065228810733913,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 24,
+          "primaryError": 0.00197448166334091,
+          "secondaryError": 0.009022122634092966,
+          "width": 0.019124418770367413,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 25,
+          "primaryError": -0.00020180413976866873,
+          "secondaryError": -0.005090222691901403,
+          "width": 0.01564979660128074,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 26,
+          "primaryError": 0.0021039302721295172,
+          "secondaryError": 0.0007058031956432842,
+          "width": 0.017773658274713,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 27,
+          "primaryError": 0.0003085583714668161,
+          "secondaryError": 0.004217698054691965,
+          "width": 0.015204552446235198,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 28,
+          "primaryError": -0.0009455160948803609,
+          "secondaryError": 0.00307175407146687,
+          "width": 0.017920518628869786,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 29,
+          "primaryError": -0.0009269627284691495,
+          "secondaryError": -0.004334358702916319,
+          "width": 0.018155426042881118,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 30,
+          "primaryError": 0.0006064081295509283,
+          "secondaryError": -0.00023466156924101256,
+          "width": 0.015607146153776341,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 31,
+          "primaryError": 0.003436126579567045,
+          "secondaryError": -0.005428265951803013,
+          "width": 0.017700711968352323,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 32,
+          "primaryError": 0.00014759563378419216,
+          "secondaryError": 0.0011085802694132951,
+          "width": 0.016087346417940296,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 33,
+          "primaryError": 0.0020995855884393677,
+          "secondaryError": 0.0008991556288115987,
+          "width": 0.01564506850844083,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 34,
+          "primaryError": -0.0010789281169252263,
+          "secondaryError": 0.00970832852735981,
+          "width": 0.020036778474974426,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 35,
+          "primaryError": -0.0008261286458104422,
+          "secondaryError": -0.004773809603467072,
+          "width": 0.015121838662707887,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 36,
+          "primaryError": 0.002892799364998311,
+          "secondaryError": 0.005208142797137327,
+          "width": 0.016382424193693623,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 37,
+          "primaryError": 0.00022498639461510095,
+          "secondaryError": 0.0030737517051555585,
+          "width": 0.017474399079958403,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 38,
+          "primaryError": 0.0014332650822108661,
+          "secondaryError": 0.0033931509836371276,
+          "width": 0.019416753173366885,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 39,
+          "primaryError": 0.00018467559023527258,
+          "secondaryError": -0.0027628173601961237,
+          "width": 0.016388701660204674,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 40,
+          "primaryError": 0.00015790750136801535,
+          "secondaryError": -0.004053620772157984,
+          "width": 0.017194950549821897,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 41,
+          "primaryError": -0.0011390664778083703,
+          "secondaryError": -0.005846620172142991,
+          "width": 0.016366814148774722,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 42,
+          "primaryError": 0.0008436525722554933,
+          "secondaryError": 0.004243644688024517,
+          "width": 0.014405565329077774,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 43,
+          "primaryError": -0.0011582454223706407,
+          "secondaryError": 0.007595174118797843,
+          "width": 0.01694013332680555,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 44,
+          "primaryError": 0.0007418117369084598,
+          "secondaryError": -0.0045824158263734205,
+          "width": 0.01751873609773469,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 45,
+          "primaryError": -0.000013996823414075266,
+          "secondaryError": -0.004104980113623924,
+          "width": 0.015635468776096673,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 46,
+          "primaryError": -0.0014364009168659209,
+          "secondaryError": -0.001292392205002102,
+          "width": 0.018195388201569074,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 47,
+          "primaryError": -0.0039547834383686364,
+          "secondaryError": -0.003190599557196805,
+          "width": 0.015956412312398527,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 48,
+          "primaryError": -0.000005871649872091211,
+          "secondaryError": 0.002255273571538652,
+          "width": 0.016349116002096764,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 49,
+          "primaryError": 0.0017824000315229682,
+          "secondaryError": -0.0027441869214150927,
+          "width": 0.020902014469243113,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 50,
+          "primaryError": -0.0019124520105275877,
+          "secondaryError": -0.0034556245002477226,
+          "width": 0.016079024046049994,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 51,
+          "primaryError": 0.002503139476020877,
+          "secondaryError": 0.0010349623314631629,
+          "width": 0.017051158657679366,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 52,
+          "primaryError": -0.0016285474774182518,
+          "secondaryError": 0.010461261397075816,
+          "width": 0.016151361479472826,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 53,
+          "primaryError": 0.00035808372641099595,
+          "secondaryError": 0.0031021548730052473,
+          "width": 0.017816122814274138,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 54,
+          "primaryError": -0.0008330896334669546,
+          "secondaryError": 0.0019424415824538244,
+          "width": 0.016793658005610723,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 55,
+          "primaryError": -0.0019758367556974576,
+          "secondaryError": 0.0015642486263303113,
+          "width": 0.0156727467773905,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 56,
+          "primaryError": -0.0023260033420520188,
+          "secondaryError": -0.008731800884515195,
+          "width": 0.0181817203048098,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 57,
+          "primaryError": -0.0023878157979115855,
+          "secondaryError": -0.004707647153200156,
+          "width": 0.018819890295858954,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 58,
+          "primaryError": 0.0016255400612390503,
+          "secondaryError": -0.004398280196049598,
+          "width": 0.01997810676528644,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 59,
+          "primaryError": -0.0013651044830993442,
+          "secondaryError": 0.009462419835589486,
+          "width": 0.014810894493606952,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 60,
+          "primaryError": -0.0001919568108430525,
+          "secondaryError": -0.0003104293060260943,
+          "width": 0.01666396978556861,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 61,
+          "primaryError": -0.0028861802734745368,
+          "secondaryError": -0.001920447479601961,
+          "width": 0.01539675736565016,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 62,
+          "primaryError": 0.004436175267255038,
+          "secondaryError": 0.004737065332957258,
+          "width": 0.016001458484453224,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 63,
+          "primaryError": 0.0004703114192299296,
+          "secondaryError": -0.007970087594813435,
+          "width": 0.01830380980283053,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 64,
+          "primaryError": -0.0016779993243911662,
+          "secondaryError": 0.004343494574229112,
+          "width": 0.018101437937950493,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 65,
+          "primaryError": -0.00016253032603685824,
+          "secondaryError": -0.009202645220113936,
+          "width": 0.015652424694060585,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 66,
+          "primaryError": -0.000921537263236516,
+          "secondaryError": -0.0038834079165752655,
+          "width": 0.01680313901506736,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 67,
+          "primaryError": -0.0024065309829364168,
+          "secondaryError": -0.0063391362886235925,
+          "width": 0.017581389250878487,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 68,
+          "primaryError": -0.0007795425069936357,
+          "secondaryError": 0.0034582097167827897,
+          "width": 0.0195195497773355,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 69,
+          "primaryError": -0.0014165776836581045,
+          "secondaryError": 0.010335143262274471,
+          "width": 0.018657319099560254,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 70,
+          "primaryError": 0.0025515800763606933,
+          "secondaryError": 0.004275664321042427,
+          "width": 0.015355621413874587,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 71,
+          "primaryError": 0.0025303461299373,
+          "secondaryError": 0.0001795177974308615,
+          "width": 0.01690790574091494,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 72,
+          "primaryError": -0.004875748302998417,
+          "secondaryError": 0.0018059256898332876,
+          "width": 0.01647467515554979,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 73,
+          "primaryError": 0.000422329202597993,
+          "secondaryError": -0.005470286553197923,
+          "width": 0.017099831326554238,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 74,
+          "primaryError": 0.0006967444044789772,
+          "secondaryError": 0.0049028345491457515,
+          "width": 0.016694433356136074,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 75,
+          "primaryError": -0.0003060128216070268,
+          "secondaryError": 0.0007025934437052683,
+          "width": 0.01797544178423749,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 76,
+          "primaryError": 0.00004178963909673428,
+          "secondaryError": -0.0032244499672344773,
+          "width": 0.01643224603225235,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 77,
+          "primaryError": -0.001355455594952204,
+          "secondaryError": -0.0023050073474415456,
+          "width": 0.01854424079319017,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 78,
+          "primaryError": -0.0005055476376032431,
+          "secondaryError": -0.003683770011811305,
+          "width": 0.017795705557119845,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 79,
+          "primaryError": 0.0014081083780634884,
+          "secondaryError": -0.004708961411648005,
+          "width": 0.017217336656216276,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        }
+      ]
+    },
+    {
+      "id": "moderate-two-tone",
+      "amplitude": 0.1,
+      "secondaryHz": 18.38,
+      "positive": true,
+      "trials": 80,
+      "accepted": 80,
+      "accurate": 80,
+      "jointlyCovered": 74,
+      "observedRate": 1,
+      "wilson95": [
+        0.9541818704644728,
+        0.9999999999999999
+      ],
+      "conditionalJointCoverage": 0.925,
+      "unconditionalJointCoverage": 0.925,
+      "targetMet": true,
+      "reasons": {},
+      "estimates": [
+        {
+          "trial": 0,
+          "primaryError": -0.0008835744617332608,
+          "secondaryError": 0.007709565644169913,
+          "width": 0.041501036355690246,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 1,
+          "primaryError": 0.002099973214209072,
+          "secondaryError": -0.001956680550559753,
+          "width": 0.03604988552557842,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 2,
+          "primaryError": 0.001956369019499249,
+          "secondaryError": -0.006573502168198075,
+          "width": 0.032197066938017826,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 3,
+          "primaryError": 0.0022432431103922568,
+          "secondaryError": 0.009275033704284397,
+          "width": 0.03930615646216751,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 4,
+          "primaryError": -0.0012771990412634437,
+          "secondaryError": 0.0009146866946814214,
+          "width": 0.039562393659196005,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 5,
+          "primaryError": -0.002353482286443054,
+          "secondaryError": 0.007099961529885235,
+          "width": 0.03921939275068098,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 6,
+          "primaryError": 0.0014149280170983047,
+          "secondaryError": -0.001000867394267857,
+          "width": 0.04107757536752388,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 7,
+          "primaryError": -0.001576515868817907,
+          "secondaryError": 0.021335245474951137,
+          "width": 0.03864451733483065,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 8,
+          "primaryError": 0.004675054993988681,
+          "secondaryError": -0.008186996976224492,
+          "width": 0.03482041979977879,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 9,
+          "primaryError": 0.0007357510482197682,
+          "secondaryError": 0.012001605572262264,
+          "width": 0.03669661730187812,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 10,
+          "primaryError": 0.004240744069607061,
+          "secondaryError": -0.019611685207774343,
+          "width": 0.03346226521505713,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 11,
+          "primaryError": -0.0007976614237854562,
+          "secondaryError": 0.004706922140130132,
+          "width": 0.034868909929713254,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 12,
+          "primaryError": 0.00022797810940922147,
+          "secondaryError": 0.008491631943481792,
+          "width": 0.033763173115197276,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 13,
+          "primaryError": 0.0006136350798726653,
+          "secondaryError": 0.005525917708883554,
+          "width": 0.04700773857963725,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 14,
+          "primaryError": 0.0010722195367662835,
+          "secondaryError": -0.008909697983227716,
+          "width": 0.03668254324309572,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 15,
+          "primaryError": 0.0023366895229433027,
+          "secondaryError": 0.01967997259533405,
+          "width": 0.04396934592709556,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 16,
+          "primaryError": 0.0021646874378067338,
+          "secondaryError": -0.0023825694064036895,
+          "width": 0.03894189399466086,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 17,
+          "primaryError": 0.00041658211778461407,
+          "secondaryError": 0.01455382922329207,
+          "width": 0.0385313202137354,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 18,
+          "primaryError": -0.0016435557558907021,
+          "secondaryError": -0.005090766251463208,
+          "width": 0.030197694395830865,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 19,
+          "primaryError": -0.000727112769089544,
+          "secondaryError": 0.0012697556015162093,
+          "width": 0.034491182381636065,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 20,
+          "primaryError": 0.0006475985013238983,
+          "secondaryError": 0.005704521642282856,
+          "width": 0.03400428440875203,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 21,
+          "primaryError": 0.000013415422639440067,
+          "secondaryError": 0.0018289613142208339,
+          "width": 0.042847615120095384,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 22,
+          "primaryError": -0.0013539052810731533,
+          "secondaryError": 0.013189486366940173,
+          "width": 0.04629637947704168,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 23,
+          "primaryError": -0.0027750345548707145,
+          "secondaryError": -0.0022232374904191943,
+          "width": 0.04426849723541437,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 24,
+          "primaryError": 0.0025019424535734913,
+          "secondaryError": 0.004955922423185655,
+          "width": 0.03172549083583931,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 25,
+          "primaryError": 0.00033355987202554616,
+          "secondaryError": 0.002264042551310297,
+          "width": 0.04001971148235128,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 26,
+          "primaryError": -0.0015096317390295155,
+          "secondaryError": -0.017993672833252816,
+          "width": 0.043502898391615474,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 27,
+          "primaryError": -0.0012137949272972293,
+          "secondaryError": 0.013122179019525504,
+          "width": 0.03849662455805003,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 28,
+          "primaryError": 0.0017030485871458723,
+          "secondaryError": 0.017664671356985906,
+          "width": 0.03312541923741463,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 29,
+          "primaryError": 0.0033172959097829136,
+          "secondaryError": -0.005394165567327747,
+          "width": 0.03980084180955146,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 30,
+          "primaryError": -0.001759348449461129,
+          "secondaryError": -0.014673005439824749,
+          "width": 0.0440900637076993,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 31,
+          "primaryError": 0.001265638350805176,
+          "secondaryError": -0.0029919230326740376,
+          "width": 0.03474210999709726,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 32,
+          "primaryError": -0.00023572559531537252,
+          "secondaryError": 0.009897862499904875,
+          "width": 0.03411267433624232,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 33,
+          "primaryError": 0.0012917780955739033,
+          "secondaryError": -0.0011846884045958461,
+          "width": 0.03437374537320892,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 34,
+          "primaryError": -0.0005008396836174711,
+          "secondaryError": -0.0073015282670994,
+          "width": 0.03613296707786162,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 35,
+          "primaryError": 0.0018579959495923504,
+          "secondaryError": -0.019128941307457126,
+          "width": 0.03427662411667143,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 36,
+          "primaryError": 0.002884536771402324,
+          "secondaryError": -0.0022374118502739293,
+          "width": 0.03529669823092263,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 37,
+          "primaryError": 0.0016107699646159546,
+          "secondaryError": -0.0008879914673585176,
+          "width": 0.03195601629436595,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 38,
+          "primaryError": 0.0010802665468929717,
+          "secondaryError": -0.0008400967814630178,
+          "width": 0.04484115322127735,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 39,
+          "primaryError": 0.002560607740500487,
+          "secondaryError": 0.01581487674488713,
+          "width": 0.03668857810966841,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 40,
+          "primaryError": -0.0025436314299760454,
+          "secondaryError": 0.00275296951959092,
+          "width": 0.02966435251514099,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 41,
+          "primaryError": 0.0010321999889182365,
+          "secondaryError": 0.0020874137312212326,
+          "width": 0.039698821448247656,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 42,
+          "primaryError": -0.0031512914503082357,
+          "secondaryError": -0.0029293287616880548,
+          "width": 0.028545502863259742,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 43,
+          "primaryError": -0.0014374375870609413,
+          "secondaryError": 0.01040509260823086,
+          "width": 0.04456828649109923,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 44,
+          "primaryError": 0.002300486164704907,
+          "secondaryError": -0.01666179210637253,
+          "width": 0.03685011995623455,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 45,
+          "primaryError": 0.0004407265091952439,
+          "secondaryError": 0.013950816796540977,
+          "width": 0.040536936517163724,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 46,
+          "primaryError": -0.0017841589441012218,
+          "secondaryError": -0.00018361989598503214,
+          "width": 0.04131027744306692,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 47,
+          "primaryError": -0.0008887521594171943,
+          "secondaryError": -0.004646598666475654,
+          "width": 0.03648515743859093,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 48,
+          "primaryError": 0.002015404544330579,
+          "secondaryError": -0.00812277579906251,
+          "width": 0.036351363483433374,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 49,
+          "primaryError": -0.0010563883710581479,
+          "secondaryError": 0.008296742556822778,
+          "width": 0.03288094995133406,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 50,
+          "primaryError": -0.0013334785103236158,
+          "secondaryError": -0.013142420261129217,
+          "width": 0.03983797578392512,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 51,
+          "primaryError": -0.0022263611450856757,
+          "secondaryError": -0.01803913348803121,
+          "width": 0.03588146854558261,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 52,
+          "primaryError": 0.003012519132637337,
+          "secondaryError": -0.008759300996526775,
+          "width": 0.04153307418340546,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 53,
+          "primaryError": 0.0010009325516655565,
+          "secondaryError": -0.0014446563749892505,
+          "width": 0.04296988327467943,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 54,
+          "primaryError": 0.004310184684053198,
+          "secondaryError": -0.01679276830891041,
+          "width": 0.042036300364515,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 55,
+          "primaryError": -0.00021432668976117952,
+          "secondaryError": -0.00045215139537546634,
+          "width": 0.04053320015067641,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 56,
+          "primaryError": 0.0004426966324153625,
+          "secondaryError": -0.003064992412895151,
+          "width": 0.040426975057386016,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 57,
+          "primaryError": 0.0027548689457521647,
+          "secondaryError": 0.0016510912777114584,
+          "width": 0.037192107725338985,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 58,
+          "primaryError": 0.0017586722731781634,
+          "secondaryError": -0.00037467334171026323,
+          "width": 0.04129916560153646,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 59,
+          "primaryError": -0.001009365651709615,
+          "secondaryError": -0.011741934210117932,
+          "width": 0.04207038281192155,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 60,
+          "primaryError": 0.0004449097047860562,
+          "secondaryError": -0.001388560127068672,
+          "width": 0.03861984127986773,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 61,
+          "primaryError": 0.0012494702499505905,
+          "secondaryError": -0.0031106300917826957,
+          "width": 0.04039963365722343,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 62,
+          "primaryError": -0.0011266315386642134,
+          "secondaryError": 0.004902645763479541,
+          "width": 0.039453988884190494,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 63,
+          "primaryError": -0.002480325436478026,
+          "secondaryError": -0.014549253802641715,
+          "width": 0.03648968851172896,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 64,
+          "primaryError": -0.0002827594390222288,
+          "secondaryError": -0.00075948909939072,
+          "width": 0.0379375703053384,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 65,
+          "primaryError": 0.0006323461490609361,
+          "secondaryError": -0.00283816779762347,
+          "width": 0.04184585711222866,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 66,
+          "primaryError": -0.001167951017560398,
+          "secondaryError": -0.010177590045486795,
+          "width": 0.03645776618677843,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 67,
+          "primaryError": -0.0012456011230970176,
+          "secondaryError": 0.007936176255959992,
+          "width": 0.03215370541516194,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 68,
+          "primaryError": 0.0006570168065707094,
+          "secondaryError": 0.01244450312752221,
+          "width": 0.03859309971812053,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 69,
+          "primaryError": 0.000045128363044710795,
+          "secondaryError": -0.0042778794044053825,
+          "width": 0.04269892500798278,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 70,
+          "primaryError": 0.002317866700655813,
+          "secondaryError": -0.0026776985856606927,
+          "width": 0.035775338656677036,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 71,
+          "primaryError": -0.0010119485554849206,
+          "secondaryError": 0.011445642757553998,
+          "width": 0.04317678217999088,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 72,
+          "primaryError": 0.002961091243394165,
+          "secondaryError": -0.007580019265986948,
+          "width": 0.03479016492916287,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 73,
+          "primaryError": 0.001405568096739529,
+          "secondaryError": 0.00971619203129137,
+          "width": 0.03691889474932708,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 74,
+          "primaryError": -0.001693745244670808,
+          "secondaryError": -0.035480777237722805,
+          "width": 0.03577568405535203,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 75,
+          "primaryError": 0.0027341628970809495,
+          "secondaryError": -0.006997762292275667,
+          "width": 0.0451138586851485,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 76,
+          "primaryError": -0.001603457176098999,
+          "secondaryError": -0.003714462875841207,
+          "width": 0.04083974550422198,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 77,
+          "primaryError": 0.00418538205628316,
+          "secondaryError": 0.016316133035537916,
+          "width": 0.04261175527989991,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 78,
+          "primaryError": -0.00619343673782069,
+          "secondaryError": 0.00030829508344254464,
+          "width": 0.035833785096983206,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 79,
+          "primaryError": -0.00118192630430336,
+          "secondaryError": -0.01521999609616742,
+          "width": 0.03951323256244166,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        }
+      ]
+    },
+    {
+      "id": "irregular-colored-two-tone",
+      "amplitude": 0.12,
+      "secondaryHz": 18.38,
+      "rho": 0.52,
+      "jitter": 0.2,
+      "missing": 0.07,
+      "positive": true,
+      "trials": 80,
+      "accepted": 80,
+      "accurate": 80,
+      "jointlyCovered": 73,
+      "observedRate": 1,
+      "wilson95": [
+        0.9541818704644728,
+        0.9999999999999999
+      ],
+      "conditionalJointCoverage": 0.9125,
+      "unconditionalJointCoverage": 0.9125,
+      "targetMet": true,
+      "reasons": {},
+      "estimates": [
+        {
+          "trial": 0,
+          "primaryError": -0.0014259632790327714,
+          "secondaryError": 0.009853196231325967,
+          "width": 0.022969601199577028,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 1,
+          "primaryError": -0.0021994261810505122,
+          "secondaryError": 0.002122441814378817,
+          "width": 0.02273948478841703,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 2,
+          "primaryError": 0.0016622402800621217,
+          "secondaryError": 0.00018084800421291902,
+          "width": 0.025354394419856874,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 3,
+          "primaryError": -0.00046042252280997786,
+          "secondaryError": 0.01226447473655412,
+          "width": 0.02011164095515028,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 4,
+          "primaryError": 0.002364441625887892,
+          "secondaryError": -0.004681323926551073,
+          "width": 0.024442654184802848,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 5,
+          "primaryError": -0.00035426561279194857,
+          "secondaryError": 0.001295945042183888,
+          "width": 0.025558631513177943,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 6,
+          "primaryError": 0.003325592898564267,
+          "secondaryError": -0.005619651042707119,
+          "width": 0.023193093206671733,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 7,
+          "primaryError": 0.0012955488165644624,
+          "secondaryError": -0.007944630919915596,
+          "width": 0.021845558738732507,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 8,
+          "primaryError": -0.0005918450681079435,
+          "secondaryError": 0.005776766629054464,
+          "width": 0.02452053575859736,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 9,
+          "primaryError": -0.0040284524998828175,
+          "secondaryError": -0.013102972375847344,
+          "width": 0.021887037427070766,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 10,
+          "primaryError": -0.0015558267715043428,
+          "secondaryError": 0.002258954929807544,
+          "width": 0.02393280203400394,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 11,
+          "primaryError": 0.0004389929848667151,
+          "secondaryError": 0.004747691000599019,
+          "width": 0.02404104668380569,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 12,
+          "primaryError": -0.0005896507249953942,
+          "secondaryError": 0.010734714143158186,
+          "width": 0.025986375126059613,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 13,
+          "primaryError": -0.00047111092617591055,
+          "secondaryError": 0.012330461435741569,
+          "width": 0.018760185216919467,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 14,
+          "primaryError": 0.0006569657129933404,
+          "secondaryError": 0.005181985941700162,
+          "width": 0.020334733890564394,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 15,
+          "primaryError": 0.001773574329954286,
+          "secondaryError": 0.007275005751832708,
+          "width": 0.019993633714655346,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 16,
+          "primaryError": -0.00038578167443859,
+          "secondaryError": 0.0034468947750063705,
+          "width": 0.025219519582059036,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 17,
+          "primaryError": -0.0006762078013355932,
+          "secondaryError": -0.010198621051841883,
+          "width": 0.022095211609439502,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 18,
+          "primaryError": 0.001675457123097246,
+          "secondaryError": -0.006218297250828897,
+          "width": 0.020912933656447308,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 19,
+          "primaryError": -0.0027225156757566538,
+          "secondaryError": -0.0014125975343226571,
+          "width": 0.024826206096328463,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 20,
+          "primaryError": 0.0038860922302177414,
+          "secondaryError": 0.007302059325596133,
+          "width": 0.02714155899934667,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 21,
+          "primaryError": 0.00011423272504451631,
+          "secondaryError": 0.005912810827560122,
+          "width": 0.026521401827160673,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 22,
+          "primaryError": -0.00017861206635139126,
+          "secondaryError": 0.005448152374068371,
+          "width": 0.024799828109294708,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 23,
+          "primaryError": -0.001988068714998903,
+          "secondaryError": -0.0007386663013839723,
+          "width": 0.02297606198651181,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 24,
+          "primaryError": -0.0017919732027600332,
+          "secondaryError": 0.006643942809830605,
+          "width": 0.02430722645348027,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 25,
+          "primaryError": -0.002444187663979136,
+          "secondaryError": -0.0009762360918017521,
+          "width": 0.023442640014195604,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 26,
+          "primaryError": -0.0018146439910093903,
+          "secondaryError": -0.0018811264409777095,
+          "width": 0.0251816214380014,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 27,
+          "primaryError": -0.0005920334613680467,
+          "secondaryError": -0.003792897472212786,
+          "width": 0.02284597908905539,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 28,
+          "primaryError": 0.000030502086412198537,
+          "secondaryError": -0.0040145527915314005,
+          "width": 0.024565151868699786,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 29,
+          "primaryError": 0.0014092117472941368,
+          "secondaryError": -0.005475486418077935,
+          "width": 0.021215561946029027,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 30,
+          "primaryError": 0.0017853199139228337,
+          "secondaryError": -0.004390809540968377,
+          "width": 0.02164785451414275,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 31,
+          "primaryError": -0.0010738776766459068,
+          "secondaryError": -0.0009804179434986793,
+          "width": 0.02875332479569437,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 32,
+          "primaryError": 0.0019121785276006165,
+          "secondaryError": 0.0006447105442646262,
+          "width": 0.02484257533173917,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 33,
+          "primaryError": -0.002833506510464545,
+          "secondaryError": 0.0006792719525279267,
+          "width": 0.025714683354522094,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 34,
+          "primaryError": -0.0007271901105330159,
+          "secondaryError": -0.0002221267464790344,
+          "width": 0.02714322953583803,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 35,
+          "primaryError": -0.0016825375288824773,
+          "secondaryError": 0.011788059547495067,
+          "width": 0.020296147121207753,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 36,
+          "primaryError": -0.0008652146309504616,
+          "secondaryError": 0.0038896440548477074,
+          "width": 0.024882846304208783,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 37,
+          "primaryError": 0.0021558518695101725,
+          "secondaryError": -0.0011849426290417853,
+          "width": 0.023575562112775117,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 38,
+          "primaryError": 0.0011135587277895098,
+          "secondaryError": 0.0005453328928339829,
+          "width": 0.0259286179010374,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 39,
+          "primaryError": 0.0013553294744870215,
+          "secondaryError": 0.0018048319714587535,
+          "width": 0.022038653751259574,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 40,
+          "primaryError": 0.0009322555751012374,
+          "secondaryError": -0.012568786287896927,
+          "width": 0.024720425094898246,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 41,
+          "primaryError": -0.0011888705969234081,
+          "secondaryError": 0.0010920109514742649,
+          "width": 0.023049489042108462,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 42,
+          "primaryError": -0.001996481414854756,
+          "secondaryError": 0.0003630091199191554,
+          "width": 0.023117616864439583,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 43,
+          "primaryError": 0.0002661811373236844,
+          "secondaryError": -0.017569168630913623,
+          "width": 0.024235323349678595,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 44,
+          "primaryError": 0.0011440640170103933,
+          "secondaryError": 0.0012343607413392021,
+          "width": 0.022972594750342523,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 45,
+          "primaryError": 0.0005566629224098563,
+          "secondaryError": -0.004924856306040226,
+          "width": 0.022901521721927054,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 46,
+          "primaryError": -0.001960841992318052,
+          "secondaryError": 0.004704427392969279,
+          "width": 0.020685687949629994,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 47,
+          "primaryError": 0.0019504646294148387,
+          "secondaryError": 0.0008195751984878541,
+          "width": 0.026800233228165382,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 48,
+          "primaryError": 0.00028857254055125736,
+          "secondaryError": -0.007427438360537053,
+          "width": 0.024209533395492144,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 49,
+          "primaryError": -0.0024412704701326504,
+          "secondaryError": -0.005036892410974048,
+          "width": 0.030564932274323553,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 50,
+          "primaryError": -0.0016394284953680227,
+          "secondaryError": 0.009167677129632068,
+          "width": 0.02117567722863356,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 51,
+          "primaryError": 0.0008462922736764966,
+          "secondaryError": -0.0005866344369458432,
+          "width": 0.026452982377414003,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 52,
+          "primaryError": 0.0010908573454564419,
+          "secondaryError": 0.0015170825001860067,
+          "width": 0.021094126399063384,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 53,
+          "primaryError": 0.00017716410312829112,
+          "secondaryError": -0.0043477456630611755,
+          "width": 0.028219087430329637,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 54,
+          "primaryError": -0.0010967266267556397,
+          "secondaryError": 0.001046165980085334,
+          "width": 0.02590862793258708,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 55,
+          "primaryError": 0.0005482924200173045,
+          "secondaryError": -0.00042672316341096916,
+          "width": 0.024448045410828456,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 56,
+          "primaryError": 0.0032915455293398566,
+          "secondaryError": 0.0010388468369164627,
+          "width": 0.021113913014694674,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 57,
+          "primaryError": 0.001285770639473327,
+          "secondaryError": 0.00810582250703007,
+          "width": 0.02538295286093728,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 58,
+          "primaryError": 0.002243072777119437,
+          "secondaryError": 0.007194957854192552,
+          "width": 0.025698856348100207,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 59,
+          "primaryError": 0.0022555309216976127,
+          "secondaryError": 0.005569065328067779,
+          "width": 0.02559216800950992,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 60,
+          "primaryError": 0.00028661838498145187,
+          "secondaryError": 0.0048235384657218106,
+          "width": 0.020689121206167727,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 61,
+          "primaryError": 0.00024982078786095485,
+          "secondaryError": 0.0025960975493823923,
+          "width": 0.026558397786203614,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 62,
+          "primaryError": 0.0004963744076054155,
+          "secondaryError": -0.002574972517493279,
+          "width": 0.02154085446561993,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 63,
+          "primaryError": -0.003911859728400913,
+          "secondaryError": -0.0041932334270669,
+          "width": 0.022996911341458315,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 64,
+          "primaryError": -0.0002658614349684285,
+          "secondaryError": -0.006143094171441987,
+          "width": 0.025854419587929556,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 65,
+          "primaryError": 0.001883556186584201,
+          "secondaryError": -0.006256256287421991,
+          "width": 0.02268590607202725,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 66,
+          "primaryError": -0.002471476662877947,
+          "secondaryError": -0.0051294071948788655,
+          "width": 0.02361535249396951,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 67,
+          "primaryError": 0.003703533141806048,
+          "secondaryError": -0.0024974544024054524,
+          "width": 0.026085220538099918,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 68,
+          "primaryError": 0.0006937959763799739,
+          "secondaryError": -0.004975664949522951,
+          "width": 0.021106909453671108,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 69,
+          "primaryError": -0.0024973091831448357,
+          "secondaryError": -0.006299112682061292,
+          "width": 0.026361394697616447,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 70,
+          "primaryError": 0.000514075429988381,
+          "secondaryError": 0.0020841013706522915,
+          "width": 0.023929752734112242,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 71,
+          "primaryError": 0.003510528242603783,
+          "secondaryError": 0.013621238852056905,
+          "width": 0.024717266487684242,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 72,
+          "primaryError": 0.0009979146796084137,
+          "secondaryError": 0.009680245630608653,
+          "width": 0.021821192789779786,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 73,
+          "primaryError": -0.00018208881501280416,
+          "secondaryError": 0.009649418539083854,
+          "width": 0.022556461337138956,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 74,
+          "primaryError": -0.001667912128915816,
+          "secondaryError": -0.00503850070271028,
+          "width": 0.022663089991340257,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 75,
+          "primaryError": 0.0002798003817794381,
+          "secondaryError": -0.006583914600692964,
+          "width": 0.025534618562588207,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 76,
+          "primaryError": -0.0022904201478581854,
+          "secondaryError": -0.004585780232307712,
+          "width": 0.025082050202470896,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 77,
+          "primaryError": 0.0006259603847897921,
+          "secondaryError": -0.006576939170713558,
+          "width": 0.024408633250857292,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 78,
+          "primaryError": -0.00387560040171131,
+          "secondaryError": 0.006019400239324568,
+          "width": 0.023667101318096684,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 79,
+          "primaryError": 0.0003259533180663965,
+          "secondaryError": -0.003987590684747744,
+          "width": 0.024658344373115426,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        }
+      ]
+    },
+    {
+      "id": "reverse-order-frequencies",
+      "amplitude": 0.14,
+      "primaryHz": 17.12,
+      "secondaryHz": 7.86,
+      "rho": -0.35,
+      "positive": true,
+      "trials": 80,
+      "accepted": 80,
+      "accurate": 80,
+      "jointlyCovered": 74,
+      "observedRate": 1,
+      "wilson95": [
+        0.9541818704644728,
+        0.9999999999999999
+      ],
+      "conditionalJointCoverage": 0.925,
+      "unconditionalJointCoverage": 0.925,
+      "targetMet": true,
+      "reasons": {},
+      "estimates": [
+        {
+          "trial": 0,
+          "primaryError": -0.0026027443972651554,
+          "secondaryError": 0.002711292009953681,
+          "width": 0.0199010778404336,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 1,
+          "primaryError": -0.000022500597403052325,
+          "secondaryError": -0.0012699255867323345,
+          "width": 0.018372480898168675,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 2,
+          "primaryError": -0.00010131751956876656,
+          "secondaryError": 0.001705846071555328,
+          "width": 0.02045290819494916,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 3,
+          "primaryError": 0.00022852636788783798,
+          "secondaryError": 0.007713057747598562,
+          "width": 0.017196678151336187,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 4,
+          "primaryError": 0.0014488083737411728,
+          "secondaryError": -0.0013706536477231523,
+          "width": 0.019704447788294388,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 5,
+          "primaryError": -0.0036820466038349764,
+          "secondaryError": -0.000057603447638499006,
+          "width": 0.02281434728349474,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 6,
+          "primaryError": -0.0019541100378148712,
+          "secondaryError": 0.00006805122074116099,
+          "width": 0.02125350632415035,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 7,
+          "primaryError": -0.0000402060063251497,
+          "secondaryError": 0.005113306995743194,
+          "width": 0.019588613476491545,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 8,
+          "primaryError": 0.0011316132223377906,
+          "secondaryError": 0.0012530408773390178,
+          "width": 0.023232887546139835,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 9,
+          "primaryError": 0.002665885762279885,
+          "secondaryError": 0.0033439260132031023,
+          "width": 0.018166446149585624,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 10,
+          "primaryError": 0.0015195806249934662,
+          "secondaryError": 0.013522540637155522,
+          "width": 0.01815540062001375,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 11,
+          "primaryError": 0.0012751973326494692,
+          "secondaryError": -0.006010529670174236,
+          "width": 0.01885793582123263,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 12,
+          "primaryError": 0.0013629638287113721,
+          "secondaryError": -0.0036827786787450023,
+          "width": 0.01741711901040688,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 13,
+          "primaryError": -0.003369115434956882,
+          "secondaryError": -0.01167541072839473,
+          "width": 0.021844957955051925,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 14,
+          "primaryError": 0.0007521444003515398,
+          "secondaryError": 0.004171784810591106,
+          "width": 0.0193617429915367,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 15,
+          "primaryError": -0.0008997115585387405,
+          "secondaryError": 0.004277957835616242,
+          "width": 0.02001273265835124,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 16,
+          "primaryError": 0.0040799293473732234,
+          "secondaryError": -0.0037913698784173278,
+          "width": 0.019435767335124865,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 17,
+          "primaryError": -0.004173667989359586,
+          "secondaryError": -0.00777005636872552,
+          "width": 0.016619909692803247,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 18,
+          "primaryError": -0.001466069326408359,
+          "secondaryError": -0.0023676034913755473,
+          "width": 0.02102718087033928,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 19,
+          "primaryError": 0.001914796970126531,
+          "secondaryError": -0.00024279519832681729,
+          "width": 0.019051638053127817,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 20,
+          "primaryError": -0.0008486879797615643,
+          "secondaryError": -0.0025372662473417407,
+          "width": 0.02191996649703576,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 21,
+          "primaryError": -0.0011049192678314057,
+          "secondaryError": 0.005180052533931168,
+          "width": 0.01633858316345993,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 22,
+          "primaryError": -0.0016401672522050603,
+          "secondaryError": 0.0020109221777095954,
+          "width": 0.02211188636542083,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 23,
+          "primaryError": -0.00007778187973883632,
+          "secondaryError": -0.0037523974468118837,
+          "width": 0.02029861605171135,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 24,
+          "primaryError": 0.0008238905735389324,
+          "secondaryError": -0.0023226499722861504,
+          "width": 0.023149875326755165,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 25,
+          "primaryError": -0.0012244581166775959,
+          "secondaryError": -0.004005610680292371,
+          "width": 0.01742752828378613,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 26,
+          "primaryError": 0.0016487911649321063,
+          "secondaryError": -0.0010273233409163751,
+          "width": 0.019485231395963254,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 27,
+          "primaryError": -0.001997695101209729,
+          "secondaryError": 0.008303420134076589,
+          "width": 0.021917465318601614,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 28,
+          "primaryError": -0.0012935355835423934,
+          "secondaryError": 0.00432974871055869,
+          "width": 0.019755541113660513,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 29,
+          "primaryError": -0.0010549254325944446,
+          "secondaryError": 0.007648507019994533,
+          "width": 0.0186299301923043,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 30,
+          "primaryError": -0.0032115009493089985,
+          "secondaryError": 0.004673598700104975,
+          "width": 0.021827648797559718,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 31,
+          "primaryError": -0.0006138289861716828,
+          "secondaryError": 0.005351000585960719,
+          "width": 0.018678733481763743,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 32,
+          "primaryError": -0.0020630605019107406,
+          "secondaryError": 0.0028002995278120224,
+          "width": 0.02192632231782987,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 33,
+          "primaryError": -0.0020433334923630753,
+          "secondaryError": -0.0007414159247023377,
+          "width": 0.022281217875709913,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 34,
+          "primaryError": -0.0027627377606265213,
+          "secondaryError": 0.004205226871664358,
+          "width": 0.02351467375034666,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 35,
+          "primaryError": 0.0014283726758641535,
+          "secondaryError": -0.008550906859262852,
+          "width": 0.019118493873069298,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 36,
+          "primaryError": -0.0020979172877773067,
+          "secondaryError": 0.0019850943203012505,
+          "width": 0.02340185507193837,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 37,
+          "primaryError": -0.0015628540487391263,
+          "secondaryError": -0.0006418512135768495,
+          "width": 0.018755275974337238,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 38,
+          "primaryError": -0.0007044550102079938,
+          "secondaryError": 0.003742691654021968,
+          "width": 0.02145826855118038,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 39,
+          "primaryError": 0.0013319197124133098,
+          "secondaryError": 0.007672764388495068,
+          "width": 0.019119490175144804,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 40,
+          "primaryError": -0.0017303279011393613,
+          "secondaryError": -0.0004170792040509852,
+          "width": 0.02017113929312231,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 41,
+          "primaryError": 0.0006385409099607386,
+          "secondaryError": -0.0016683085417534826,
+          "width": 0.0181733938432469,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 42,
+          "primaryError": 0.00015171561448212856,
+          "secondaryError": -0.004400475664009029,
+          "width": 0.01807822397170078,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 43,
+          "primaryError": -0.0011400500639204836,
+          "secondaryError": -0.001433520185377013,
+          "width": 0.02123813914119843,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 44,
+          "primaryError": -0.004274301756453269,
+          "secondaryError": 0.00549727979399961,
+          "width": 0.020037879810391956,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 45,
+          "primaryError": -0.0005046663767380721,
+          "secondaryError": -0.001057555915816799,
+          "width": 0.01934128569858551,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 46,
+          "primaryError": -0.000590650777887447,
+          "secondaryError": 0.0013566736430945525,
+          "width": 0.01916552356248502,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 47,
+          "primaryError": -0.0017111263875797533,
+          "secondaryError": -0.0003847579589697503,
+          "width": 0.021178764720383825,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 48,
+          "primaryError": 0.0032053117367887296,
+          "secondaryError": -0.000942137674923238,
+          "width": 0.018882329073813153,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 49,
+          "primaryError": 0.00019242416514231309,
+          "secondaryError": 0.005932799953355605,
+          "width": 0.01881249491831305,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 50,
+          "primaryError": 0.001664095545304889,
+          "secondaryError": -0.003200253978662637,
+          "width": 0.020305574383577607,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 51,
+          "primaryError": 0.002583739054713874,
+          "secondaryError": 0.0010291315428192505,
+          "width": 0.020394253707596732,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 52,
+          "primaryError": 0.0012749616351683812,
+          "secondaryError": -0.0017988570730853581,
+          "width": 0.020732577394543483,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 53,
+          "primaryError": -0.002816887955724212,
+          "secondaryError": 0.004529192507210844,
+          "width": 0.01764164714778005,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 54,
+          "primaryError": 0.0022505287704888133,
+          "secondaryError": -0.004432126922083945,
+          "width": 0.020070025223102306,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 55,
+          "primaryError": 0.0012747819280640726,
+          "secondaryError": -0.013678179165364845,
+          "width": 0.022914591756205027,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 56,
+          "primaryError": 0.002364670989244644,
+          "secondaryError": 0.001061487125520344,
+          "width": 0.02009495838141717,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 57,
+          "primaryError": -0.00017196863832680265,
+          "secondaryError": -0.0010630632523707106,
+          "width": 0.01987128002921601,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 58,
+          "primaryError": -0.0021490906874959137,
+          "secondaryError": 0.000059145513176872555,
+          "width": 0.018156314709230514,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 59,
+          "primaryError": 0.001248410585368731,
+          "secondaryError": -0.0038069089715122573,
+          "width": 0.01981957802329859,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 60,
+          "primaryError": 0.0009710195258243459,
+          "secondaryError": 0.005547371703441328,
+          "width": 0.023982890899151954,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 61,
+          "primaryError": -0.0010853018387670943,
+          "secondaryError": 0.005130818630978418,
+          "width": 0.019960395338854298,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 62,
+          "primaryError": -0.0011521009864807752,
+          "secondaryError": 0.003977224000497159,
+          "width": 0.019120359799131847,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 63,
+          "primaryError": -0.00018113825198540212,
+          "secondaryError": 0.005167469579276052,
+          "width": 0.022874319153702416,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 64,
+          "primaryError": -0.0007602280469640732,
+          "secondaryError": -0.01078752651540782,
+          "width": 0.018710401161895263,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 65,
+          "primaryError": 0.00011990159646302345,
+          "secondaryError": 0.0010453596400390452,
+          "width": 0.02017408470606341,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 66,
+          "primaryError": -0.001520517811876232,
+          "secondaryError": 0.009471163543570249,
+          "width": 0.023039494817911788,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 67,
+          "primaryError": 0.00245471705454392,
+          "secondaryError": 0.00007495356325293301,
+          "width": 0.018920070986814252,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 68,
+          "primaryError": -0.0025043450745521056,
+          "secondaryError": 0.007194001095049529,
+          "width": 0.018577014823355498,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 69,
+          "primaryError": -0.00020986554651969413,
+          "secondaryError": -0.0017084312232773513,
+          "width": 0.01875612159489748,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 70,
+          "primaryError": -0.00006070695302895501,
+          "secondaryError": 0.004679495579285486,
+          "width": 0.017216796943413826,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 71,
+          "primaryError": 0.00019522271580285633,
+          "secondaryError": 0.0011908334182066938,
+          "width": 0.02169380558406786,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 72,
+          "primaryError": -0.0006585899899178571,
+          "secondaryError": 0.00775083224584705,
+          "width": 0.017518251159158282,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 73,
+          "primaryError": 0.0016363604729292547,
+          "secondaryError": -0.000687099827140436,
+          "width": 0.023167980969169832,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 74,
+          "primaryError": 0.00037069494372587997,
+          "secondaryError": 0.0011011490307550886,
+          "width": 0.01740277847933136,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 75,
+          "primaryError": 0.0014442009552340096,
+          "secondaryError": -0.009963165495856074,
+          "width": 0.018369012492454928,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 76,
+          "primaryError": 0.00008278092773039702,
+          "secondaryError": 0.0020533299052845067,
+          "width": 0.01656596030548485,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 77,
+          "primaryError": -0.0019500275015111868,
+          "secondaryError": 0.010143930820537328,
+          "width": 0.018197309279573304,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": false,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 78,
+          "primaryError": -0.0017453620164964434,
+          "secondaryError": 0.009273995525096446,
+          "width": 0.01981826830641964,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        },
+        {
+          "trial": 79,
+          "primaryError": -0.0005920218636141783,
+          "secondaryError": -0.0011515771162748933,
+          "width": 0.019475922310565608,
+          "noToneP": 0.015,
+          "primaryOnlyP": 0.015,
+          "jointlyCovered": true,
+          "bootstrapRetained": 199
+        }
+      ]
+    },
+    {
+      "id": "regular-folded-harmonic",
+      "amplitude": 0.15,
+      "primaryHz": 14,
+      "secondaryHz": 18,
+      "trials": 200,
+      "accepted": 0,
+      "accurate": 0,
+      "jointlyCovered": 0,
+      "observedRate": 0,
+      "wilson95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "conditionalJointCoverage": null,
+      "unconditionalJointCoverage": null,
+      "targetMet": true,
+      "reasons": {
+        "CARRIER_OR_SIDEBAND_AMBIGUITY": 200
+      },
+      "estimates": []
+    }
+  ]
+}

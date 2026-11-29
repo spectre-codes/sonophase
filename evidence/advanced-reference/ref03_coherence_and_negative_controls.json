@@ -1,0 +1,111 @@
+{
+  "reference_test": "ref03_coherence_and_negative_controls",
+  "wall_ms": 1082.82,
+  "modulated_pixel_scene": {
+    "f_lock_hz": 87.3963,
+    "K_segments": 7,
+    "cv_aud": 0.0864,
+    "coherence_regime": "MODULATED_WELCH_MSC",
+    "goodman_99_null_threshold": 0.5358,
+    "zones": {
+      "z1_buzz": {
+        "pixel_count": 986,
+        "mean_amp_px": 0.3292,
+        "mean_gamma2": 0.7627,
+        "p90_gamma2": 0.9165
+      },
+      "z2_silent": {
+        "pixel_count": 986,
+        "mean_amp_px": 0.012,
+        "mean_gamma2": 0.0801,
+        "p90_gamma2": 0.1479
+      },
+      "z3_flicker": {
+        "pixel_count": 986,
+        "mean_amp_px": 0.019,
+        "mean_gamma2": 0.0417,
+        "p90_gamma2": 0.0922
+      },
+      "z4_common_driver": {
+        "pixel_count": 2346,
+        "mean_amp_px": 0.2547,
+        "mean_gamma2": 0.6876,
+        "p90_gamma2": 0.902
+      },
+      "bg": {
+        "pixel_count": 6690,
+        "mean_amp_px": 0.0648,
+        "mean_gamma2": 0.0464,
+        "p90_gamma2": 0.0994
+      }
+    }
+  },
+  "stationary_tone_scene": {
+    "f_lock_hz": 87.397,
+    "cv_aud": 0.0005,
+    "coherence_regime": "STATIONARY_TONE_FREQUENCY_MATCH_ONLY",
+    "zones": {
+      "z1_buzz": {
+        "pixel_count": 986,
+        "mean_amp_px": 0.5268
+      },
+      "z2_silent": {
+        "pixel_count": 986,
+        "mean_amp_px": 0.012
+      },
+      "z3_flicker": {
+        "pixel_count": 986,
+        "mean_amp_px": 0.019
+      },
+      "z4_common_driver": {
+        "pixel_count": 2346,
+        "mean_amp_px": 0.4035
+      },
+      "bg": {
+        "pixel_count": 6690,
+        "mean_amp_px": 0.0666
+      }
+    }
+  },
+  "av_lag_45ms_scene": {
+    "f_lock_hz": 87.3964,
+    "coherence_regime": "MODULATED_WELCH_MSC",
+    "zones": {
+      "z1_buzz": {
+        "pixel_count": 986,
+        "mean_amp_px": 0.3292,
+        "mean_gamma2": 0.7353,
+        "p90_gamma2": 0.8831
+      },
+      "z2_silent": {
+        "pixel_count": 986,
+        "mean_amp_px": 0.012,
+        "mean_gamma2": 0.0635,
+        "p90_gamma2": 0.1178
+      },
+      "z3_flicker": {
+        "pixel_count": 986,
+        "mean_amp_px": 0.019,
+        "mean_gamma2": 0.041,
+        "p90_gamma2": 0.0886
+      },
+      "z4_common_driver": {
+        "pixel_count": 2346,
+        "mean_amp_px": 0.2547,
+        "mean_gamma2": 0.6531,
+        "p90_gamma2": 0.8579
+      },
+      "bg": {
+        "pixel_count": 6690,
+        "mean_amp_px": 0.0648,
+        "mean_gamma2": 0.0511,
+        "p90_gamma2": 0.1137
+      }
+    },
+    "true_interzone_phase_deg": 68.755,
+    "measured_interzone_phase_nolag_deg": 68.883,
+    "measured_interzone_phase_45ms_lag_deg": 68.884,
+    "lag_invariance_delta_deg": 0.0007
+  },
+  "epistemic_finding": "Zone 4 (silent common-driver linkage sharing envelope with Z1) gets high gamma^2_VA just like Z1, proving Welch MSC measures coupled modulation (association), NOT causal sound radiation."
+}

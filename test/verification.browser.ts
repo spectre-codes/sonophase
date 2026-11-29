@@ -144,3 +144,81 @@ test('round-trips source-oriented AVC video and delayed audio where encoder supp
     expect(Math.abs(time - (result.sidecar?.timestampsUs[i] ?? Number.NaN))).toBeLessThanOrEqual(10)
   })
 })
+
+test('matches Canvas2D orientation and luma parity via copyTo pixel extraction', async ({ page }) => {
+  await page.goto('/harness/')
+  const parity = await page.evaluate(async () => {
+    const mediaPath = '/src/media/index.ts'
+    const mbPath = '/node_modules/mediabunny/dist/modules/src/index.js'
+    const { openMedia } = await import(/* @vite-ignore */ mediaPath)
+    const mb: typeof import('mediabunny') = await import(/* @vite-ignore */ mbPath)
+    const measure = async (url: string, detail: boolean) => {
+      const blob = await (await fetch(url)).blob()
+      const source = await openMedia(blob)
+      try {
+        const frame = await source.frame(0)
+        const window = await source.analysisWindow({ startIndex: 0, endIndex: 0, detail })
+        const input = new mb.Input({ source: new mb.BlobSource(blob), formats: mb.ALL_FORMATS })
+        try {
+          const track = await input.getPrimaryVideoTrack()
+          if (!track) throw new Error('missing track')
+          const sink = new mb.VideoSampleSink(track)
+          let refRgba = new Uint8ClampedArray(0)
+          let refLuma = new Uint8Array(0)
+          for await (const sample of sink.samples()) {
+            try {
+              const colorCanvas = new OffscreenCanvas(frame.width, frame.height)
+              const colorCtx = colorCanvas.getContext('2d', { willReadFrequently: true })!
+              sample.draw(colorCtx, 0, 0, frame.width, frame.height)
+              refRgba = colorCtx.getImageData(0, 0, frame.width, frame.height).data
+              colorCanvas.width = colorCanvas.height = 0
+
+              const aw = window.analysisSize.width
+              const ah = window.analysisSize.height
+              const lumaCanvas = new OffscreenCanvas(aw, ah)
+              const lumaCtx = lumaCanvas.getContext('2d', { willReadFrequently: true })!
+              sample.draw(lumaCtx, 0, 0, aw, ah)
+              const img = lumaCtx.getImageData(0, 0, aw, ah).data
+              refLuma = new Uint8Array(aw * ah)
+              for (let p = 0; p < refLuma.length; p++) {
+                refLuma[p] = Math.round(0.2126 * img[p * 4] + 0.7152 * img[p * 4 + 1] + 0.0722 * img[p * 4 + 2])
+              }
+              lumaCanvas.width = lumaCanvas.height = 0
+              break
+            } finally { sample.close() }
+          }
+          let maxRgbDiff = 0
+          let sumRgbDiff = 0
+          for (let i = 0; i < frame.rgba.length; i++) {
+            const diff = Math.abs(frame.rgba[i] - refRgba[i])
+            if (diff > maxRgbDiff) maxRgbDiff = diff
+            sumRgbDiff += diff
+          }
+          const gotLuma = window.frames[0].luma
+          let sumLumaDiff = 0
+          for (let i = 0; i < gotLuma.length; i++) sumLumaDiff += Math.abs(gotLuma[i] - refLuma[i])
+          return {
+            size: [frame.width, frame.height],
+            analysisSize: [window.analysisSize.width, window.analysisSize.height],
+            maxRgbDiff,
+            meanRgbDiff: sumRgbDiff / frame.rgba.length,
+            meanLumaDiff: sumLumaDiff / gotLuma.length
+          }
+        } finally { input.dispose() }
+      } finally { source.dispose() }
+    }
+    return {
+      rotated: await measure('/test/fixtures/verification/av-rotated.mp4', false),
+      vfr1080p: await measure('/test/fixtures/media/long-vfr-1080p.webm', true)
+    }
+  })
+  expect(parity.rotated.size).toEqual([90, 160])
+  expect(parity.rotated.maxRgbDiff).toBeLessThanOrEqual(2)
+  expect(parity.rotated.meanRgbDiff).toBeLessThan(0.5)
+  expect(parity.rotated.meanLumaDiff).toBeLessThan(0.5)
+  expect(parity.vfr1080p.size).toEqual([1920, 1080])
+  expect(parity.vfr1080p.analysisSize).toEqual([480, 270])
+  expect(parity.vfr1080p.maxRgbDiff).toBeLessThanOrEqual(2)
+  expect(parity.vfr1080p.meanRgbDiff).toBeLessThan(0.5)
+  expect(parity.vfr1080p.meanLumaDiff).toBeLessThan(1.5)
+})

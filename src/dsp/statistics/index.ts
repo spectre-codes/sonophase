@@ -1,4 +1,5 @@
 import { seededRandom } from './random.ts';
+import { fitOuNoise, sampleOuNoise, supportsExactTime } from './irregular.ts';
 import {
   cleanTrace, dot, fitToneData, makeToneBasis, makeTrendBasis, orthogonalizeTrend,
   type SignalTrace, type ToneBasis,
@@ -10,7 +11,10 @@ export interface BootstrapOptions {
   phaseSystematicBoundDegrees?: number | null;
 }
 export interface JointUncertainty {
-  status: 'AVAILABLE' | 'INSUFFICIENT_SAMPLES' | 'SINGULAR_TONE_BASIS' | 'UNSTABLE_FREQUENCY';
+  status: 'AVAILABLE' | 'INSUFFICIENT_SAMPLES' | 'SINGULAR_TONE_BASIS' | 'UNSTABLE_FREQUENCY' |
+    'UNSUPPORTED_TIMING' | 'UNSUPPORTED_NOISE_MODEL';
+  readonly method?: 'CIRCULAR_BLOCK' | 'EXACT_TIME_OU';
+  readonly noiseTimeCorrelation?: number;
   frequencyInterpretation: 'BASEBAND' | 'CONDITIONAL_ALIAS_BRANCH' | null;
   frequencyHz: number | null;
   frequencyCi95Hz: [number, number] | null;
@@ -99,7 +103,7 @@ function pairedData(first: SignalTrace, second: SignalTrace | null) {
   return data && other ? { data, secondValues: other.values } : null;
 }
 
-/** Circular block residual bootstrap on a discovered frequency branch. */
+/** Bootstrap on a discovered branch, using exact-time innovations for irregular sampling. */
 export function jointBootstrap(
   first: SignalTrace, second: SignalTrace | null, selectedFrequencyHz: number, options: BootstrapOptions = {},
 ): JointUncertainty {
@@ -127,7 +131,9 @@ export function jointBootstrap(
   const { data, secondValues } = input;
   const { timestampsUs, values, durationSeconds, sampleRateHz } = data;
   const n = values.length;
-  if (n < 36 || n > 300 || n / first.values.length < 0.7 || data.maxGapPeriods > 3) return result;
+  if (n < 36 || n > 300 || n / first.values.length < 0.7) return result;
+  const irregular = !data.uniformGrid;
+  if (irregular && !supportsExactTime(data)) return { ...result, status: 'UNSUPPORTED_TIMING' };
   const duration = durationSeconds;
   const fold = Math.round(selectedFrequencyHz / sampleRateHz);
   const baseband = Math.abs(selectedFrequencyHz - fold * sampleRateHz);
@@ -139,7 +145,9 @@ export function jointBootstrap(
   const origin = first.timestampsUs[0];
   const halfBand = Math.min(1.2 / duration, 0.8 * baseband, 0.8 * (sampleRateHz / 2 - baseband));
   if (!(halfBand > 1e-8)) return { ...result, status: 'SINGULAR_TONE_BASIS' };
-  const frequencies = Float64Array.from({ length: 17 }, (_, i) => selectedFrequencyHz + (i / 8 - 1) * halfBand);
+  const subdivisions = irregular ? 32 : 8;
+  const frequencies = Float64Array.from({ length: 2 * subdivisions + 1 },
+    (_, i) => selectedFrequencyHz + (i / subdivisions - 1) * halfBand);
   const grid: SearchGrid = {
     frequencies,
     bases: Array.from(frequencies, (f) => makeToneBasis(timestampsUs, f, origin, undefined, trend)),
@@ -149,6 +157,8 @@ export function jointBootstrap(
   const fitA = fitToneData(timestampsUs, values, observed.frequencyHz, origin);
   const fitB = secondValues ? fitToneData(timestampsUs, secondValues, observed.frequencyHz, origin) : null;
   if (!fitA || (secondValues && !fitB)) return { ...result, status: 'SINGULAR_TONE_BASIS' };
+  const noise = irregular ? fitOuNoise(data, fitA.residual, fitB?.residual ?? null) : null;
+  if (irregular && !noise) return { ...result, status: 'UNSUPPORTED_NOISE_MODEL' };
   const blockLength = Math.max(8, Math.min(Math.floor(n / 4), Math.ceil(2 * sampleRateHz / baseband)));
   const rng = seededRandom(options.seed ?? 0x554e4345);
   const resampledA = new Float64Array(n);
@@ -159,12 +169,15 @@ export function jointBootstrap(
   let onBoundary = 0;
   for (let j = 0; j < REPLICATES; j++) {
     options.signal?.throwIfAborted();
-    let start = 0;
-    for (let i = 0; i < n; i++) {
-      if (i % blockLength === 0) start = Math.floor(rng.uniform() * n);
-      const k = (start + i % blockLength) % n;
-      resampledA[i] = fitA.fitted[i] + fitA.residual[k];
-      if (resampledB && fitB) resampledB[i] = fitB.fitted[i] + fitB.residual[k];
+    if (noise) sampleOuNoise(noise, rng, fitA.fitted, fitB?.fitted ?? null, resampledA, resampledB);
+    else {
+      let start = 0;
+      for (let i = 0; i < n; i++) {
+        if (i % blockLength === 0) start = Math.floor(rng.uniform() * n);
+        const k = (start + i % blockLength) % n;
+        resampledA[i] = fitA.fitted[i] + fitA.residual[k];
+        if (resampledB && fitB) resampledB[i] = fitB.fitted[i] + fitB.residual[k];
+      }
     }
     const estimate = jointPeak(grid, resampledA, resampledB, trend);
     if (estimate.onBoundary) onBoundary++;
@@ -176,15 +189,17 @@ export function jointBootstrap(
     if (b) phaseSamples.push(wrapDegrees((b.phaseRadians - a.phaseRadians) * 180 / Math.PI));
   }
   result.replicateCount = frequencySamples.length;
-  result.blockLength = blockLength;
+  result.blockLength = noise ? null : blockLength;
   if (frequencySamples.length < REPLICATES * 0.95 || onBoundary > REPLICATES * 0.05) {
     return { ...result, status: 'UNSTABLE_FREQUENCY' };
   }
   const frequencyReplicatesHz = Float64Array.from(frequencySamples);
-  const inflation = Math.sqrt(n / (n - 4));
+  const inflation = Math.sqrt(n / (n - (noise ? 5 : 4)));
   const outcome: JointUncertainty = {
     ...result,
     status: 'AVAILABLE',
+    method: noise ? 'EXACT_TIME_OU' : 'CIRCULAR_BLOCK',
+    ...(noise ? { noiseTimeCorrelation: noise.rho } : {}),
     frequencyHz: observed.frequencyHz,
     frequencyCi95Hz: nominalInterval(frequencyReplicatesHz, observed.frequencyHz, inflation),
     amplitude: fitA.amplitude,

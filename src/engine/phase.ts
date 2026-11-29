@@ -116,7 +116,8 @@ export function measurePhasePair(
   return {
     summary: { ...summary, status: 'AVAILABLE', reason: null, readout: { mode: readout.mode, axis: readout.axis,
       applied: readout.applied, correctionDeg: correction.correctionDeg, systematicDeg: correction.systematicBoundDeg } },
-    metric: { ...metric, value, reason: null, interval95: [value - half, value + half], systematicDeg: correction.systematicBoundDeg },
+    metric: { ...metric, value, reason: null, interval95: [value - half, value + half],
+      systematicDeg: correction.systematicBoundDeg, ...(raw.method ? { uncertaintyMethod: raw.method } : {}) },
     raw
   }
 }

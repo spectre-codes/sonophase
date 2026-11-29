@@ -1,0 +1,273 @@
+{
+  "mode": "hardening-uncertainty",
+  "method": "Production exact-time regression with AR(1) sensitivity and paired joint circular block residual bootstrap",
+  "calibrationSeed": "0xd293871c",
+  "nominalThreshold": 0.05,
+  "timingUnits": "integer-presentation-microseconds",
+  "hashes": {
+    "src/dsp/spectral/index.ts": "15fa5f32397430ddd2a12b58dbd84029a79a2f66b043c0b4c5d7d51c26a83216",
+    "src/dsp/spectral/tone.ts": "dfd39df60b72ca1dbb78d71110e8a6ccf2ccfd4e37f17936a2ac9e7e3e76c320",
+    "src/dsp/spectral/fft.ts": "80f203636fc271fd145e77a6f8055dbb30512105a408b15f88d0539683b3b5cc",
+    "src/dsp/acoustic/index.ts": "9c0dbad7dbfcc1c73e91aac16ffd64b81c22ed8072c1f02cc4cec97a6cc17692",
+    "src/dsp/statistics/index.ts": "c01bf460c067c955e5da99e4b4d8398cd30a4fcf7da66278e26d2c761c930e39",
+    "src/dsp/statistics/random.ts": "730a0301c0f439ddf3e98b208e9f5785f23b333ed82c023967486c14426791b8"
+  },
+  "runtime": "v22.23.4",
+  "pairedResidualJointCoverage": [
+    {
+      "snrDb": 6,
+      "phaseDeg": 57,
+      "trials": 120,
+      "frequencyHz": 14.37,
+      "frequencyCovered": 115,
+      "phaseCovered": 110,
+      "frequencyAvailable": 120,
+      "phaseAvailable": 120,
+      "frequencyAbstained": 0,
+      "phaseAbstained": 0,
+      "toneDetected": 120,
+      "abstentionReasons": {},
+      "unconditionalFrequencyCoverage": 0.9583333333333334,
+      "unconditionalPhaseCoverage": 0.9166666666666666,
+      "frequencyCoverage": 0.9583333333333334,
+      "phaseCoverage": 0.9166666666666666,
+      "frequencyCoverageWilson95": [
+        0.9061591476629647,
+        0.9820732831198906
+      ],
+      "phaseCoverageWilson95": [
+        0.8533776783593434,
+        0.9541063496250703
+      ],
+      "phaseHalfWidthMeanDeg": 5.134615083563649
+    },
+    {
+      "snrDb": 9,
+      "phaseDeg": 57,
+      "trials": 120,
+      "frequencyHz": 14.37,
+      "frequencyCovered": 117,
+      "phaseCovered": 113,
+      "frequencyAvailable": 120,
+      "phaseAvailable": 120,
+      "frequencyAbstained": 0,
+      "phaseAbstained": 0,
+      "toneDetected": 120,
+      "abstentionReasons": {},
+      "unconditionalFrequencyCoverage": 0.975,
+      "unconditionalPhaseCoverage": 0.9416666666666667,
+      "frequencyCoverage": 0.975,
+      "phaseCoverage": 0.9416666666666667,
+      "frequencyCoverageWilson95": [
+        0.9290699666721339,
+        0.9914618252300978
+      ],
+      "phaseCoverageWilson95": [
+        0.8844740796636988,
+        0.9714589899997798
+      ],
+      "phaseHalfWidthMeanDeg": 3.5880322643730795
+    },
+    {
+      "snrDb": 12,
+      "phaseDeg": 57,
+      "trials": 120,
+      "frequencyHz": 14.37,
+      "frequencyCovered": 114,
+      "phaseCovered": 117,
+      "frequencyAvailable": 120,
+      "phaseAvailable": 120,
+      "frequencyAbstained": 0,
+      "phaseAbstained": 0,
+      "toneDetected": 120,
+      "abstentionReasons": {},
+      "unconditionalFrequencyCoverage": 0.95,
+      "unconditionalPhaseCoverage": 0.975,
+      "frequencyCoverage": 0.95,
+      "phaseCoverage": 0.975,
+      "frequencyCoverageWilson95": [
+        0.8951971146376326,
+        0.9768856355855343
+      ],
+      "phaseCoverageWilson95": [
+        0.9290699666721339,
+        0.9914618252300978
+      ],
+      "phaseHalfWidthMeanDeg": 2.5915984523001723
+    },
+    {
+      "snrDb": 18,
+      "phaseDeg": 57,
+      "trials": 120,
+      "frequencyHz": 14.37,
+      "frequencyCovered": 113,
+      "phaseCovered": 116,
+      "frequencyAvailable": 120,
+      "phaseAvailable": 120,
+      "frequencyAbstained": 0,
+      "phaseAbstained": 0,
+      "toneDetected": 120,
+      "abstentionReasons": {},
+      "unconditionalFrequencyCoverage": 0.9416666666666667,
+      "unconditionalPhaseCoverage": 0.9666666666666667,
+      "frequencyCoverage": 0.9416666666666667,
+      "phaseCoverage": 0.9666666666666667,
+      "frequencyCoverageWilson95": [
+        0.8844740796636988,
+        0.9714589899997798
+      ],
+      "phaseCoverageWilson95": [
+        0.917419662440894,
+        0.9869624489016494
+      ],
+      "phaseHalfWidthMeanDeg": 1.302016026319756
+    },
+    {
+      "snrDb": 24,
+      "phaseDeg": 57,
+      "trials": 120,
+      "frequencyHz": 14.37,
+      "frequencyCovered": 113,
+      "phaseCovered": 113,
+      "frequencyAvailable": 120,
+      "phaseAvailable": 120,
+      "frequencyAbstained": 0,
+      "phaseAbstained": 0,
+      "toneDetected": 120,
+      "abstentionReasons": {},
+      "unconditionalFrequencyCoverage": 0.9416666666666667,
+      "unconditionalPhaseCoverage": 0.9416666666666667,
+      "frequencyCoverage": 0.9416666666666667,
+      "phaseCoverage": 0.9416666666666667,
+      "frequencyCoverageWilson95": [
+        0.8844740796636988,
+        0.9714589899997798
+      ],
+      "phaseCoverageWilson95": [
+        0.8844740796636988,
+        0.9714589899997798
+      ],
+      "phaseHalfWidthMeanDeg": 0.6504519094093684
+    },
+    {
+      "snrDb": 15,
+      "phaseDeg": 179.2,
+      "trials": 160,
+      "frequencyHz": 14.37,
+      "frequencyCovered": 152,
+      "phaseCovered": 153,
+      "frequencyAvailable": 160,
+      "phaseAvailable": 160,
+      "frequencyAbstained": 0,
+      "phaseAbstained": 0,
+      "toneDetected": 160,
+      "abstentionReasons": {},
+      "unconditionalFrequencyCoverage": 0.95,
+      "unconditionalPhaseCoverage": 0.95625,
+      "frequencyCoverage": 0.95,
+      "phaseCoverage": 0.95625,
+      "frequencyCoverageWilson95": [
+        0.9044490208244798,
+        0.9744494035211655
+      ],
+      "phaseCoverageWilson95": [
+        0.9124569584575362,
+        0.9786483884484656
+      ],
+      "phaseHalfWidthMeanDeg": 1.8411475375940196
+    },
+    {
+      "snrDb": -23,
+      "phaseDeg": 45,
+      "trials": 120,
+      "frequencyHz": 14.37,
+      "frequencyCovered": 0,
+      "phaseCovered": 0,
+      "frequencyAvailable": 0,
+      "phaseAvailable": 0,
+      "frequencyAbstained": 120,
+      "phaseAbstained": 120,
+      "toneDetected": 0,
+      "abstentionReasons": {
+        "GLOBAL_NULL_NOT_REJECTED": 120
+      },
+      "unconditionalFrequencyCoverage": 0,
+      "unconditionalPhaseCoverage": 0,
+      "frequencyCoverage": null,
+      "phaseCoverage": null,
+      "frequencyCoverageWilson95": null,
+      "phaseCoverageWilson95": null,
+      "phaseHalfWidthMeanDeg": null
+    },
+    {
+      "id": "independent-reproduction-irregular-pair",
+      "snrDb": 15.41,
+      "phaseDeg": 72,
+      "trials": 160,
+      "toneHz": 17.41,
+      "amplitude": 0.5,
+      "jitter": 0.24,
+      "missing": 0.12,
+      "frequencyHz": 17.41,
+      "frequencyCovered": 148,
+      "phaseCovered": 153,
+      "frequencyAvailable": 159,
+      "phaseAvailable": 159,
+      "frequencyAbstained": 1,
+      "phaseAbstained": 1,
+      "toneDetected": 159,
+      "abstentionReasons": {
+        "TIMESTAMP_GAPS": 1
+      },
+      "unconditionalFrequencyCoverage": 0.925,
+      "unconditionalPhaseCoverage": 0.95625,
+      "frequencyCoverage": 0.9308176100628931,
+      "phaseCoverage": 0.9622641509433962,
+      "frequencyCoverageWilson95": [
+        0.8803754538082783,
+        0.960933639049037
+      ],
+      "phaseCoverageWilson95": [
+        0.9201259459710065,
+        0.982592569722609
+      ],
+      "phaseHalfWidthMeanDeg": 1.8794724876668627
+    },
+    {
+      "id": "irregular-colored-pair",
+      "snrDb": 12,
+      "phaseDeg": -174.4,
+      "trials": 160,
+      "toneHz": 13.83,
+      "amplitude": 0.5,
+      "jitter": 0.26,
+      "missing": 0.09,
+      "exactRho": 0.61,
+      "frequencyHz": 13.83,
+      "frequencyCovered": 146,
+      "phaseCovered": 151,
+      "frequencyAvailable": 159,
+      "phaseAvailable": 159,
+      "frequencyAbstained": 1,
+      "phaseAbstained": 1,
+      "toneDetected": 159,
+      "abstentionReasons": {
+        "NULL_MODEL_UNSUPPORTED": 1
+      },
+      "unconditionalFrequencyCoverage": 0.9125,
+      "unconditionalPhaseCoverage": 0.94375,
+      "frequencyCoverage": 0.9182389937106918,
+      "phaseCoverage": 0.949685534591195,
+      "frequencyCoverageWilson95": [
+        0.8651476225253621,
+        0.9515977011974329
+      ],
+      "phaseCoverageWilson95": [
+        0.9038674226737572,
+        0.9742873238853381
+      ],
+      "phaseHalfWidthMeanDeg": 2.1153415168468714
+    }
+  ],
+  "wallMs": 106381
+}

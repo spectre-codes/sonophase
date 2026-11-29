@@ -23,3 +23,7 @@ Trace offsets are oriented analysis pixels. Frequencies are Hz. Relative phase i
 - Use `getAnalysisSummary`, `getCandidateCatalog`, `getRegionAnalysis`, `getAcousticSpectrum`, `getFieldInfo` and `getFieldTile` for targeted reads. The aggregate `getAnalysis` remains available to existing callers. Tile limits and revision ownership apply to the new reads.
 - Use `exportCapabilities(slot)` before choosing container, codec, and audio policy. Runtime configuration decides which choices are available.
 - Cloud previews use the versioned, anonymous `sonophase.assist.v2` payload. The exact JSON and its single-use SHA-256 confirmation remain the consent boundary.
+
+## Advanced integration (Engine 0.3.0)
+
+The `sonophase.product.v1` and `sonophase.evidence.product.v2` discriminators are retained across `0.2.0` and `0.3.0`. New summaries carry engine version `0.3.0`. Additive contract features include `AnalysisSettings.secondaryOpticalRegionId`, `AnalysisSummary.secondaryOptical`, `Metric.uncertaintyMethod` (`CIRCULAR_BLOCK | EXACT_TIME_OU | NESTED_JOINT`), `CandidateInfo.fieldEligible`, `EngineSnapshot.activeOperation` (with event `operationId`), `mediaInfo`, `getTimelinePage`, `frameAt`, `processedFrameAt`, `getRegionPlots`, `getFieldContours`, `waveform`, and `getAssistantAvailability`. `parseEvidence` strictly enforces `0.3.0` secondary-mode and `uncertaintyMethod` invariants while continuing to validate archived `0.1.0` and `0.2.0` records. [Frontend integration](FRONTEND_INTEGRATION_HANDOFF.md)

@@ -146,6 +146,12 @@ export function validAuditClaims(value: Record<string, unknown>, analyses: reado
     item.regionId === expected[index].regionId && item.revision === expected[index].revision && item.text === expected[index].text)
 }
 
+export interface AssistantAvailability {
+  readonly deterministic: 'AVAILABLE'
+  readonly local: 'UNCONFIGURED' | 'RUNTIME_CHECK_REQUIRED' | 'CONTRACT_ONLY' | 'UNVERIFIED_PROVIDER'
+  readonly cloud: 'UNCONFIGURED' | 'AUTHORIZATION_AND_CONSENT_REQUIRED' | 'CONTRACT_ONLY' | 'UNVERIFIED_PROVIDER'
+}
+
 export class EvidenceAssistant {
   #busy = false
   #generation = 0
@@ -153,6 +159,16 @@ export class EvidenceAssistant {
   readonly #session = crypto.randomUUID()
 
   constructor(private readonly cloud?: CloudProvider, private readonly local?: IsolatedLocalProvider) {}
+
+  availability(): AssistantAvailability {
+    return {
+      deterministic: 'AVAILABLE',
+      local: !this.local ? 'UNCONFIGURED' : canReceivePrivateFrame(this.local) ? 'RUNTIME_CHECK_REQUIRED' :
+        this.local.implementation === 'test' ? 'CONTRACT_ONLY' : 'UNVERIFIED_PROVIDER',
+      cloud: !this.cloud ? 'UNCONFIGURED' : isOfficialCloudProvider(this.cloud) ? 'AUTHORIZATION_AND_CONSENT_REQUIRED' :
+        this.cloud.implementation === 'test' ? 'CONTRACT_ONLY' : 'UNVERIFIED_PROVIDER'
+    }
+  }
 
   invalidate(): void { this.#generation++; this.#preview = null }
 
