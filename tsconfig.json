@@ -5,5 +5,5 @@
     "strict": true, "allowImportingTsExtensions": true, "skipLibCheck": true, "noEmit": true, "resolveJsonModule": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["src/**/*.ts", "test/**/*.ts", "harness/**/*.ts", "*.config.ts"]
+  "include": ["src/**/*.ts", "frontend/**/*.ts", "test/**/*.ts", "harness/**/*.ts", "*.config.ts"]
 }

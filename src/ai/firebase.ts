@@ -12,11 +12,24 @@ const makeSchema = (Schema: typeof FirebaseSchema) => Schema.object({
       items: Schema.object({ properties: {
         template: Schema.enumString({ enum: [...claimTemplates] }),
         metricIds: Schema.array({ items: Schema.string(), maxItems: 4 }),
-        suggestion: Schema.enumString({ enum: ['', ...suggestionCodes] })
+        suggestion: Schema.enumString({ enum: ['NONE', ...suggestionCodes] })
       } })
     })
   }
 })
+
+function normalizeNoSuggestion(raw: string): string {
+  try {
+    const parsed = JSON.parse(raw) as { claims?: Array<{ suggestion?: unknown }> }
+    if (!parsed || !Array.isArray(parsed.claims)) return raw
+    for (const claim of parsed.claims) {
+      if (claim && typeof claim === 'object' && claim.suggestion === 'NONE') claim.suggestion = ''
+    }
+    return JSON.stringify(parsed)
+  } catch {
+    return raw
+  }
+}
 
 export interface FirebaseCloudOptions {
   readonly app: FirebaseApp
@@ -47,12 +60,12 @@ export function createFirebaseCloudProvider(options: FirebaseCloudOptions): Clou
         mode: InferenceMode.ONLY_IN_CLOUD,
         inCloudParams: {
           model,
-          generationConfig: { responseMimeType: 'application/json', responseSchema: makeSchema(Schema), maxOutputTokens: 600 },
-          systemInstruction: 'Structured evidence metrics are [id, value, unit, kind, interpretation, anonymous region, nominal interval, phase systematic bound]. Takes are [revision, status, timing, quality flags, withholding reasons]. Cite supplied metric IDs. Use an empty suggestion for interpretation, limitation and comparison. For questions or hypotheses return only an applicable analytical suggestion code. The comparison metric d may appear only in the comparison template. Use no independent numerical or causal claims.'
+          generationConfig: { responseMimeType: 'application/json', responseSchema: makeSchema(Schema), maxOutputTokens: 1024 },
+          systemInstruction: 'Return JSON with 1 to 6 grounded claims matching these exact rules: Metrics are tuples [id, value, unit, kind, interpretation, region, interval95, systematicDeg]. Takes are [revision, status, timing, qualityFlags, withholdingReasons]. (1) For INTERPRETATION, LIMITATION, and COMPARE, suggestion MUST be NONE. (2) COMPARE must cite metricIds: ["d"] ONLY (never add other IDs) and only when metric d exists. (3) INTERPRETATION must cite 1-4 supplied metric IDs excluding d. (4) LIMITATION may cite 0-4 supplied metric IDs with suggestion NONE. (5) For QUESTION, use ONLY a code whose condition holds: REVIEW_COMPARISON_ASSUMPTIONS (when comparison is non-null), REVIEW_FREQUENCY_INTERPRETATION (cite a metric with interpretation conditional-audio), REVIEW_PHASE_BOUNDS (cite a relative-phase metric with systematicDeg > 0), CHECK_ANALYSIS_TIMING (only if qualityFlags has TIMING_ASSUMED or withholdingReasons has TIMESTAMP_GAPS), REVIEW_REGION_SUPPORT (only if qualityFlags has MOTION_CONFIDENCE_LIMITED). (6) Use HYPOTHESIS with REVIEW_SHARED_EXCITATION only when citing a metric with kind association. Never duplicate a metricId within one claim.'
         }
       })
       const result = await cloud.generateContent(canonicalEvidence)
-      return { source: result.response.inferenceSource, response: result.response.text() }
+      return { source: result.response.inferenceSource, response: normalizeNoSuggestion(result.response.text()) }
     }
   })
   registerCloudProvider(provider)

@@ -11,6 +11,7 @@ export default defineConfig({
       preserveEntrySignatures: 'strict',
       output: { entryFileNames: '[name].js' },
       input: {
+        workstation: fileURLToPath(new URL('./index.html', import.meta.url)),
         harness: fileURLToPath(new URL('./harness/index.html', import.meta.url)),
         engine: fileURLToPath(new URL('./src/index.ts', import.meta.url))
       }
